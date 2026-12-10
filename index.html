@@ -1258,28 +1258,38 @@
           break;
         }
         case 'car': {
-          // 2.5D family sedan with rounded body, windshields, mirrors, lights & wheels
-          px(g, x0 + 3, y0 + fh - 1, fw - 6, 5, 'rgba(20, 24, 28, 0.30)');
-          // Four tires
-          px(g, x0 + 1, y0 + 8, 3, 8, '#181a1c');
-          px(g, x0 + fw - 4, y0 + 8, 3, 8, '#181a1c');
-          px(g, x0 + 1, y0 + fh - 14, 3, 8, '#181a1c');
-          px(g, x0 + fw - 4, y0 + fh - 14, 3, 8, '#181a1c');
-          // Sedan body
-          px(g, x0 + 3, y0 + 1, fw - 6, fh - 2, '#242930');
-          px(g, x0 + 4, y0 + 2, fw - 8, fh - 4, '#d8e0e8');
-          px(g, x0 + 5, y0 + 3, fw - 10, 4, '#eef3f7');
-          // Cabin roof & front/rear windshields
-          px(g, x0 + 6, y0 + 12, fw - 12, fh - 24, '#c2ccd6');
-          px(g, x0 + 7, y0 + 13, fw - 14, 4, '#ffffff');
-          px(g, x0 + 6, y0 + 7, fw - 12, 6, '#4f7a9e');
-          px(g, x0 + 7, y0 + 8, 5, 2, '#9ec9eb');
-          px(g, x0 + 6, y0 + fh - 13, fw - 12, 5, '#3d5e7a');
-          // Headlights & red taillights
-          px(g, x0 + 5, y0 + 2, 4, 2, '#fff099');
-          px(g, x0 + fw - 9, y0 + 2, 4, 2, '#fff099');
-          px(g, x0 + 5, y0 + fh - 4, 4, 2, '#d9483b');
-          px(g, x0 + fw - 9, y0 + fh - 4, 4, 2, '#d9483b');
+          // True 2.5D top-down oblique family sedan with raised roof cabin, side panels, mirrors & wheels
+          px(g, x0 + 2, y0 + fh - 1, fw - 4, 6, 'rgba(20, 24, 28, 0.34)');
+          // Four protruding rubber tires with hubcaps
+          for (const [tx, ty] of [[x0, y0 + 7], [x0 + fw - 4, y0 + 7], [x0, y0 + fh - 15], [x0 + fw - 4, y0 + fh - 15]]) {
+            px(g, tx, ty, 4, 9, '#181a1c');
+            px(g, tx + 1, ty + 2, 2, 5, '#474e57');
+          }
+          // Side mirrors
+          px(g, x0, y0 + 14, 3, 3, '#242930');
+          px(g, x0 + fw - 3, y0 + 14, 3, 3, '#242930');
+          // Lower chassis & 2.5D front bumper
+          px(g, x0 + 2, y0 + 1, fw - 4, fh - 1, '#242930');
+          px(g, x0 + 3, y0 + 2, fw - 6, fh - 3, '#b8c4d0');
+          // Hood & trunk planes
+          px(g, x0 + 4, y0 + 2, fw - 8, fh - 6, '#e2e9f0');
+          px(g, x0 + 5, y0 + 3, fw - 10, 4, '#ffffff');
+          // Angled 2.5D front & rear windshields
+          px(g, x0 + 5, y0 + 8, fw - 10, 7, '#2d465c');
+          px(g, x0 + 6, y0 + 9, fw - 12, 5, '#5b8fb8');
+          px(g, x0 + 7, y0 + 10, 6, 2, '#b8e2ff');
+          px(g, x0 + 5, y0 + fh - 14, fw - 10, 5, '#2d465c');
+          px(g, x0 + 6, y0 + fh - 13, fw - 12, 3, '#466f91');
+          // Elevated 2.5D cabin roof with bevel highlight
+          px(g, x0 + 5, y0 + 14, fw - 10, fh - 28, '#8d9ba8');
+          px(g, x0 + 6, y0 + 14, fw - 12, fh - 30, '#f5f8fa');
+          px(g, x0 + 7, y0 + 15, fw - 14, 3, '#ffffff');
+          // Headlights, grille & taillights
+          px(g, x0 + 4, y0 + 2, 5, 3, '#fff099');
+          px(g, x0 + fw - 9, y0 + 2, 5, 3, '#fff099');
+          px(g, x0 + 11, y0 + 3, fw - 22, 2, '#3d444d');
+          px(g, x0 + 4, y0 + fh - 5, 5, 2, '#d9483b');
+          px(g, x0 + fw - 9, y0 + fh - 5, 5, 2, '#d9483b');
           break;
         }
         default: {
@@ -2113,6 +2123,16 @@
             px(fg, lx * TILE + 3, 15 * TILE + 4, 10, 2, '#e06760');
             px(fg, lx * TILE + 3, 15 * TILE + 8, 10, 2, '#5e9ed6');
           }
+
+          // Bathroom bath mat (Z02_BATH: x=7, y=15)
+          px(fg, 7 * TILE + 2, 15 * TILE + 3, 28, 11, '#4f7a96');
+          px(fg, 7 * TILE + 3, 15 * TILE + 4, 26, 9, '#8bc2e0');
+          px(fg, 7 * TILE + 5, 15 * TILE + 6, 22, 5, '#d6effa');
+
+          // WFH Office woven rug (Z04_OFFICE: x=16, y=17)
+          px(fg, 16 * TILE + 2, 17 * TILE + 2, 60, 44, '#5c4b3b');
+          px(fg, 16 * TILE + 3, 17 * TILE + 3, 58, 42, '#b8a388');
+          px(fg, 16 * TILE + 6, 17 * TILE + 6, 52, 36, '#d9ccb8');
         }
 
         // Layer 2: Cutaway Walls & Tall North Interior Wall Elevations + Curtained Windows
@@ -2303,19 +2323,157 @@
             });
           }
 
+          // Helper for 2.5D potted indoor plant
+          const drawIndoorPlant25D = (pxX, pxY) => {
+            px(ctx, pxX + 3, pxY + 13, 10, 3, 'rgba(28, 18, 12, 0.24)');
+            px(ctx, pxX + 4, pxY + 8, 8, 6, '#241812');
+            px(ctx, pxX + 5, pxY + 9, 6, 4, '#c76846');
+            px(ctx, pxX + 4, pxY + 7, 8, 2, '#e0825f');
+            px(ctx, pxX + 3, pxY + 2, 4, 5, '#3d7330');
+            px(ctx, pxX + 9, pxY + 2, 4, 5, '#3d7330');
+            px(ctx, pxX + 5, pxY, 6, 6, '#5ca346');
+            px(ctx, pxX + 6, pxY + 1, 3, 2, '#87cf6b');
+          };
+
+          // Master Bedroom: 2.5D Vanity Dresser + Mirror (x=4, y=9), Corner Armchair (x=13, y=10) & Plant (x=13, y=7)
           queue.push({
-            sortY: 5 * TILE + 15,
+            sortY: 10 * TILE + 12,
             draw: () => {
-              // Left & right 2.5D bedside nightstands flanking Master Bed (x=5..9)
-              drawNightstand25D(4 * TILE, 4 * TILE, 'lamp');
-              drawNightstand25D(9 * TILE, 4 * TILE, 'plant');
-              // Wall clock above wardrobe
-              px(ctx, 11 * TILE + 3, 3 * TILE + 7, 8, 8, '#3b2c25');
-              px(ctx, 11 * TILE + 4, 3 * TILE + 8, 6, 6, '#fffdf7');
-              px(ctx, 11 * TILE + 7, 3 * TILE + 9, 1, 3, '#241812');
-              px(ctx, 11 * TILE + 7, 3 * TILE + 11, 2, 1, '#241812');
+              const vx = 4 * TILE, vy = 9 * TILE;
+              px(ctx, vx + 1, vy + 2, 14, 24, '#241812');
+              px(ctx, vx + 2, vy + 3, 12, 22, '#8f5934');
+              px(ctx, vx + 3, vy + 4, 10, 18, '#bd8352');
+              px(ctx, vx + 5, vy + 6, 6, 12, '#a8dcf7');
+              px(ctx, vx + 6, vy + 7, 2, 5, '#ffffff');
+              drawIndoorPlant25D(13 * TILE, 7 * TILE);
             }
           });
+          queue.push({
+            sortY: 11 * TILE + 12,
+            draw: () => {
+              const ax = 12 * TILE + 4, ay = 10 * TILE;
+              px(ctx, ax, ay + 2, 18, 16, '#241812');
+              px(ctx, ax + 1, ay + 3, 16, 14, '#8f5934');
+              px(ctx, ax + 3, ay + 4, 12, 11, '#d98a7c');
+              px(ctx, ax + 4, ay + 5, 10, 3, '#f0aca0');
+            }
+          });
+
+          // Bathroom: 2.5D Double Wash Basin & Mirror (x=5..7, y=19)
+          queue.push({
+            sortY: 20 * TILE + 12,
+            draw: () => {
+              const bx = 5 * TILE, by = 19 * TILE + 2;
+              px(ctx, bx, by, 44, 14, '#241812');
+              px(ctx, bx + 1, by + 1, 42, 12, '#8f5934');
+              px(ctx, bx + 2, by + 2, 40, 7, '#f2f7fa');
+              px(ctx, bx + 5, by + 3, 12, 5, '#9ec4d6');
+              px(ctx, bx + 25, by + 3, 12, 5, '#9ec4d6');
+              px(ctx, bx + 10, by + 2, 2, 3, '#dce6ed');
+              px(ctx, bx + 30, by + 2, 2, 3, '#dce6ed');
+            }
+          });
+
+          // WFH Office: 2.5D Reference Bookshelf & Filing Cabinet (x=15, y=14) & Plant (x=21, y=14)
+          queue.push({
+            sortY: 16 * TILE + 10,
+            draw: () => {
+              const ox = 15 * TILE, oy = 14 * TILE;
+              px(ctx, ox + 1, oy, 14, 28, '#241812');
+              px(ctx, ox + 2, oy + 1, 12, 26, '#7d4f2d');
+              px(ctx, ox + 3, oy + 3, 10, 6, '#4d88bd');
+              px(ctx, ox + 3, oy + 11, 10, 6, '#e3ad42');
+              px(ctx, ox + 3, oy + 19, 10, 6, '#529c64');
+              drawIndoorPlant25D(21 * TILE, 14 * TILE);
+            }
+          });
+
+          // Kids Bedroom: 2.5D Study Desk & Chairs (x=10..12, y=30) + Toy Chest (x=8, y=28)
+          queue.push({
+            sortY: 31 * TILE + 14,
+            draw: () => {
+              const kx = 10 * TILE, ky = 30 * TILE + 2;
+              px(ctx, kx, ky, 44, 16, '#241812');
+              px(ctx, kx + 1, ky + 1, 42, 14, '#8f5934');
+              px(ctx, kx + 2, ky + 2, 40, 8, '#deb57e');
+              px(ctx, kx + 6, ky + 3, 8, 5, '#5698cc');
+              px(ctx, kx + 26, ky + 3, 8, 5, '#e86a5e');
+              // Toy chest at (x=8, y=28)
+              px(ctx, 8 * TILE + 1, 28 * TILE + 2, 14, 12, '#241812');
+              px(ctx, 8 * TILE + 2, 28 * TILE + 3, 12, 10, '#e69d3c');
+              px(ctx, 8 * TILE + 3, 28 * TILE + 4, 10, 3, '#ffd166');
+            }
+          });
+
+          // Kitchen Prep Cart (x=24, y=9) & Living Room Corner Plants
+          queue.push({
+            sortY: 11 * TILE + 10,
+            draw: () => {
+              const ix = 24 * TILE, iy = 9 * TILE;
+              px(ctx, ix + 1, iy + 2, 14, 24, '#241812');
+              px(ctx, ix + 2, iy + 3, 12, 22, '#8f5934');
+              px(ctx, ix + 3, iy + 4, 10, 18, '#f2ead8');
+              px(ctx, ix + 5, iy + 7, 6, 5, '#e86a5e');
+              px(ctx, ix + 5, iy + 14, 6, 5, '#5ca346');
+              drawIndoorPlant25D(24 * TILE, 16 * TILE);
+              drawIndoorPlant25D(35 * TILE, 16 * TILE);
+            }
+          });
+
+          // Playroom: Art Easel (x=34, y=28) & Plush Toy Basket (x=24, y=32)
+          queue.push({
+            sortY: 30 * TILE + 10,
+            draw: () => {
+              const ex = 34 * TILE + 2, ey = 28 * TILE + 2;
+              px(ctx, ex + 2, ey + 14, 2, 8, '#5c3920');
+              px(ctx, ex + 10, ey + 14, 2, 8, '#5c3920');
+              px(ctx, ex, ey + 2, 14, 13, '#241812');
+              px(ctx, ex + 1, ey + 3, 12, 11, '#fffdf9');
+              px(ctx, ex + 3, ey + 5, 4, 4, '#ff8fa3');
+              px(ctx, ex + 7, ey + 7, 4, 4, '#5698cc');
+              // Toy basket at (x=24, y=32)
+              px(ctx, 24 * TILE + 2, 32 * TILE + 3, 14, 11, '#241812');
+              px(ctx, 24 * TILE + 3, 32 * TILE + 5, 12, 8, '#b87d4e');
+              px(ctx, 24 * TILE + 4, 32 * TILE + 2, 4, 4, '#d97a8c');
+              px(ctx, 24 * TILE + 9, 32 * TILE + 2, 4, 4, '#ebb744');
+            }
+          });
+
+          // Front Porch & Driveway: Family Bicycle (x=12, y=39), Clothesline (x=25, y=39) & Porch Chairs (x=14, y=36)
+          queue.push({
+            sortY: 40 * TILE + 12,
+            draw: () => {
+              // Red Bicycle at (x=12, y=39)
+              const bx = 12 * TILE + 2, by = 39 * TILE + 4;
+              px(ctx, bx, by + 6, 7, 7, '#181a1c');
+              px(ctx, bx + 2, by + 8, 3, 3, '#cbd5e1');
+              px(ctx, bx + 17, by + 6, 7, 7, '#181a1c');
+              px(ctx, bx + 19, by + 8, 3, 3, '#cbd5e1');
+              px(ctx, bx + 4, by + 4, 16, 3, '#d9483b');
+              px(ctx, bx + 7, by + 1, 4, 2, '#241812');
+              px(ctx, bx + 16, by + 1, 4, 2, '#241812');
+
+              // Outdoor Clothesline at (x=25, y=39)
+              const cx = 25 * TILE + 2, cy = 39 * TILE;
+              px(ctx, cx, cy + 2, 3, 14, '#4a2e1b');
+              px(ctx, cx + 38, cy + 2, 3, 14, '#4a2e1b');
+              px(ctx, cx + 2, cy + 3, 37, 1, '#f8f1e1');
+              px(ctx, cx + 6, cy + 4, 6, 7, '#5e9ed6');
+              px(ctx, cx + 15, cy + 4, 6, 6, '#ff8fa3');
+              px(ctx, cx + 24, cy + 4, 6, 7, '#ebb744');
+            }
+          });
+          queue.push({
+            sortY: 37 * TILE + 10,
+            draw: () => {
+              // Porch patio chairs & side table at (x=14, y=36)
+              px(ctx, 14 * TILE + 2, 36 * TILE + 2, 12, 11, '#241812');
+              px(ctx, 14 * TILE + 3, 36 * TILE + 3, 10, 9, '#bd8352');
+              px(ctx, 15 * TILE + 4, 36 * TILE + 4, 8, 8, '#241812');
+              px(ctx, 15 * TILE + 5, 36 * TILE + 5, 6, 6, '#e8dfc9');
+            }
+          });
+
           queue.push({
             sortY: 25 * TILE + 15,
             draw: () => {
@@ -2610,21 +2768,41 @@
         this.clamp();
       }
 
-      stepZoom(delta) {
-        const minZ = Math.max(0.25, this.fitZoom);
-        const steps = [minZ, 0.75, 1, 1.5, 2, 3, 4].filter((z, i, arr) => z >= minZ - 0.001 && arr.indexOf(z) === i);
-        let idx = steps.findIndex(z => Math.abs(z - this.zoom) < 0.03);
-        if (idx === -1) idx = 0;
-        idx = Math.max(0, Math.min(steps.length - 1, idx + delta));
-        this.zoom = steps[idx];
+      stepZoom(delta, anchorScreenX = null, anchorScreenY = null) {
+        const vw = this.canvas.width || 1280;
+        const vh = this.canvas.height || 720;
+        const oldZoom = this.zoom;
+        const minZ = Math.min(0.5, this.fitZoom);
+        const steps = [minZ, this.fitZoom, 1, 1.5, 2, 3, 4]
+          .filter((z, i, arr) => z >= minZ - 0.001 && arr.indexOf(z) === i)
+          .sort((a, b) => a - b);
+        let idx = steps.findIndex(z => Math.abs(z - this.zoom) < 0.04);
+        if (idx === -1) {
+          idx = steps.findIndex(z => z > this.zoom);
+          if (idx === -1) idx = steps.length - 1;
+          else if (delta < 0) idx = Math.max(0, idx - 1);
+        } else {
+          idx = Math.max(0, Math.min(steps.length - 1, idx + delta));
+        }
+        const newZoom = steps[idx];
+        if (anchorScreenX !== null && anchorScreenY !== null && oldZoom > 0) {
+          const wx = (anchorScreenX - vw / 2) / oldZoom + this.x;
+          const wy = (anchorScreenY - vh / 2) / oldZoom + this.y;
+          this.zoom = newZoom;
+          this.x = wx - (anchorScreenX - vw / 2) / newZoom;
+          this.y = wy - (anchorScreenY - vh / 2) / newZoom;
+        } else {
+          this.zoom = newZoom;
+        }
         this.clamp();
       }
 
       clamp() {
         const vw = this.canvas.width || 1280;
         const vh = this.canvas.height || 720;
-        const halfW = (vw / 2) / this.zoom;
-        const halfH = (vh / 2) / this.zoom;
+        const margin = 96; // Allow smooth edge panning around yard margins
+        const halfW = Math.max(0, (vw / 2) / this.zoom - margin);
+        const halfH = Math.max(0, (vh / 2) / this.zoom - margin);
         if (this.worldW <= halfW * 2) this.x = this.worldW / 2;
         else this.x = Math.max(halfW, Math.min(this.worldW - halfW, this.x));
         if (this.worldH <= halfH * 2) this.y = this.worldH / 2;
@@ -3134,15 +3312,41 @@
     let dragStart = null;
     let camStart = null;
     let movedDist = 0;
+    const activePointers = new Map();
+    let lastPinchDist = null;
 
     canvas.addEventListener('pointerdown', (e) => {
       canvas.setPointerCapture(e.pointerId);
-      dragStart = { x: e.clientX, y: e.clientY };
-      camStart = { x: camera.x, y: camera.y };
-      movedDist = 0;
+      activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      if (activePointers.size === 1) {
+        dragStart = { x: e.clientX, y: e.clientY };
+        camStart = { x: camera.x, y: camera.y };
+        movedDist = 0;
+      } else if (activePointers.size === 2) {
+        dragStart = null;
+        const pts = Array.from(activePointers.values());
+        lastPinchDist = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
+      }
     });
 
     canvas.addEventListener('pointermove', (e) => {
+      if (activePointers.has(e.pointerId)) {
+        activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      }
+
+      if (activePointers.size === 2) {
+        const pts = Array.from(activePointers.values());
+        const dist = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
+        if (lastPinchDist && dist > 0) {
+          const minZ = Math.min(0.5, camera.fitZoom);
+          camera.zoom = Math.max(minZ, Math.min(4.0, camera.zoom * (dist / lastPinchDist)));
+          camera.clamp();
+          updateHUD();
+        }
+        lastPinchDist = dist;
+        return;
+      }
+
       const { wx, wy } = screenToWorld(e.clientX, e.clientY);
       const tx = wx / TILE;
       const ty = wy / TILE;
@@ -3163,7 +3367,7 @@
         const dx = e.clientX - dragStart.x;
         const dy = e.clientY - dragStart.y;
         movedDist = Math.hypot(dx, dy);
-        if (movedDist > 4) {
+        if (movedDist > 3) {
           camera.followId = null;
           const bFollow = document.getElementById('btn-follow');
           if (bFollow) bFollow.classList.remove('active');
@@ -3181,7 +3385,9 @@
       if (canvas.hasPointerCapture(e.pointerId)) {
         canvas.releasePointerCapture(e.pointerId);
       }
-      const wasClick = dragStart && movedDist <= 4;
+      activePointers.delete(e.pointerId);
+      if (activePointers.size < 2) lastPinchDist = null;
+      const wasClick = dragStart && movedDist <= 3 && activePointers.size === 0;
       dragStart = null;
       camStart = null;
       if (!wasClick) return;
@@ -3224,13 +3430,18 @@
       if (canvas.hasPointerCapture(e.pointerId)) {
         canvas.releasePointerCapture(e.pointerId);
       }
+      activePointers.delete(e.pointerId);
+      if (activePointers.size < 2) lastPinchDist = null;
       dragStart = null;
       camStart = null;
     });
 
     canvas.addEventListener('wheel', (e) => {
       e.preventDefault();
-      camera.stepZoom(e.deltaY < 0 ? 1 : -1);
+      const rect = canvas.getBoundingClientRect();
+      const sx = ((e.clientX - rect.left) / rect.width) * canvas.width;
+      const sy = ((e.clientY - rect.top) / rect.height) * canvas.height;
+      camera.stepZoom(e.deltaY < 0 ? 1 : -1, sx, sy);
       updateHUD();
     }, { passive: false });
 
