@@ -1282,140 +1282,6 @@
           px(g, x0 + fw - 9, y0 + fh - 4, 4, 2, '#d9483b');
           break;
         }
-        case 'fridge': {
-          px(g, x0, y0, fw, fh, '#282e36');
-          px(g, x0 + 1, y0 + 1, fw - 2, fh - 2, '#dfe6ed');
-          px(g, x0 + 2, y0 + 2, fw - 4, 8, '#eef3f7');
-          px(g, x0 + 2, y0 + 11, fw - 4, fh - 13, '#cfd8e3');
-          px(g, x0 + 3, y0 + 4, 2, 4, '#8d99a6');
-          px(g, x0 + 3, y0 + 13, 2, 6, '#8d99a6');
-          break;
-        }
-        case 'counter':
-        case 'sink': {
-          px(g, x0, y0, fw, fh, '#2b211a');
-          px(g, x0 + 1, y0 + 1, fw - 2, fh - 2, '#8f5d34');
-          px(g, x0 + 1, y0 + 1, fw - 2, 6, '#e6decb');
-          if (f.kind === 'sink') {
-            px(g, x0 + 5, y0 + 2, Math.max(6, fw - 10), 4, '#88a4b8');
-            px(g, x0 + Math.floor(fw / 2) - 1, y0 + 1, 2, 3, '#dce6ed');
-          } else {
-            px(g, x0 + 4, y0 + 2, 4, 3, '#679c4b');
-            px(g, x0 + fw - 8, y0 + 2, 4, 3, '#d97b43');
-          }
-          break;
-        }
-        case 'stove': {
-          px(g, x0, y0, fw, fh, '#242426');
-          px(g, x0 + 1, y0 + 1, fw - 2, fh - 2, '#474a50');
-          px(g, x0 + 2, y0 + 2, fw - 4, 6, '#2b2d30');
-          for (const bx of [x0 + 4, x0 + fw - 8]) {
-            for (const by of [y0 + 3, y0 + 6]) {
-              px(g, bx, by, 3, 2, '#141414');
-            }
-          }
-          px(g, x0 + 3, y0 + 10, fw - 6, fh - 12, '#34373c');
-          break;
-        }
-        case 'dining_table': {
-          px(g, x0, y0, fw, fh, '#382214');
-          px(g, x0 + 1, y0 + 1, fw - 2, fh - 2, '#9c683e');
-          px(g, x0 + 3, y0 + 3, fw - 6, fh - 6, '#bd8555');
-          px(g, x0 + 4, y0 + 4, fw - 8, 2, '#d6a374');
-          px(g, x0 + Math.floor(fw / 2) - 4, y0 + 2, 8, fh - 4, '#e8dcc4');
-          px(g, x0 + 8, y0 + 5, 4, 4, '#fffdf9');
-          px(g, x0 + fw - 12, y0 + fh - 9, 4, 4, '#fffdf9');
-          break;
-        }
-        case 'shower': {
-          px(g, x0, y0, fw, fh, '#354854');
-          px(g, x0 + 1, y0 + 1, fw - 2, fh - 2, '#b9dce8');
-          px(g, x0 + 3, y0 + 3, fw - 6, fh - 6, '#8ac4db');
-          px(g, x0 + Math.floor(fw / 2) - 2, y0 + 2, 4, 3, '#dce8ed');
-          break;
-        }
-        case 'toilet': {
-          px(g, x0 + 2, y0, fw - 4, 7, '#2d373d');
-          px(g, x0 + 3, y0 + 1, fw - 6, 5, '#f2f6f8');
-          px(g, x0 + 3, y0 + 8, fw - 6, fh - 9, '#e2eaed');
-          px(g, x0 + 5, y0 + 10, fw - 10, fh - 13, '#b6ced9');
-          break;
-        }
-        case 'desk': {
-          px(g, x0, y0, fw, fh, '#2e1d12');
-          px(g, x0 + 1, y0 + 1, fw - 2, fh - 2, '#8f5d34');
-          px(g, x0 + 2, y0 + 2, fw - 4, 5, '#b57e4e');
-          px(g, x0 + 5, y0 + 1, 7, 5, '#252a30');
-          px(g, x0 + 6, y0 + 2, 5, 3, '#63a4d9');
-          px(g, x0 + 15, y0 + 1, 7, 5, '#252a30');
-          px(g, x0 + 16, y0 + 2, 5, 3, '#72b884');
-          px(g, x0 + 10, y0 + 8, 7, 2, '#d8dee6');
-          break;
-        }
-        case 'chair': {
-          px(g, x0 + 2, y0 + 2, fw - 4, fh - 4, '#2d2018');
-          px(g, x0 + 3, y0 + 3, fw - 6, fh - 6, f.color || '#56789c');
-          break;
-        }
-        case 'train_track': {
-          px(g, x0 + 2, y0 + 2, fw - 4, fh - 4, 'rgba(235, 196, 125, 0.25)');
-          px(g, x0 + 6, y0 + 6, fw - 12, fh - 12, '#694429');
-          px(g, x0 + 8, y0 + 8, fw - 16, fh - 16, '#edd5a6');
-          break;
-        }
-        case 'slide': {
-          px(g, x0, y0, fw, fh, '#263845');
-          px(g, x0 + 1, y0 + 1, fw - 2, fh - 2, '#4c88b8');
-          px(g, x0 + 3, y0 + 2, 8, fh - 4, '#f0c348');
-          px(g, x0 + 5, y0 + 3, 4, fh - 6, '#fae082');
-          break;
-        }
-        case 'swing': {
-          px(g, x0, y0 + 2, fw, 4, '#546270');
-          px(g, x0 + 1, y0 + 2, 3, fh - 3, '#3c4752');
-          px(g, x0 + fw - 4, y0 + 2, 3, fh - 3, '#3c4752');
-          break;
-        }
-        case 'bbq_grill': {
-          px(g, x0 + 2, y0 + 3, fw - 4, fh - 4, '#242426');
-          px(g, x0 + 3, y0 + 4, fw - 6, 8, '#3b3e42');
-          px(g, x0 + 5, y0 + 6, 3, 2, '#d96b38');
-          px(g, x0 + 10, y0 + 6, 3, 2, '#d96b38');
-          px(g, x0 + 5, y0 + 12, 2, 4, '#6e737a');
-          px(g, x0 + fw - 7, y0 + 12, 2, 4, '#6e737a');
-          break;
-        }
-        case 'picnic_table': {
-          px(g, x0, y0 + 4, fw, fh - 8, '#382214');
-          px(g, x0 + 1, y0 + 5, fw - 2, fh - 10, '#ad7546');
-          px(g, x0 + 2, y0 + 6, fw - 4, 2, '#c99161');
-          px(g, x0 + 2, y0 + 1, fw - 4, 3, '#8f5d34');
-          px(g, x0 + 2, y0 + fh - 4, fw - 4, 3, '#8f5d34');
-          break;
-        }
-        case 'cat_house': {
-          px(g, x0 + 2, y0 + 5, fw - 4, fh - 6, '#3a2416');
-          px(g, x0 + 3, y0 + 6, fw - 6, fh - 8, '#ba8252');
-          px(g, x0 + 1, y0 + 1, fw - 2, 6, '#c75b4c');
-          px(g, x0 + Math.floor(fw / 2) - 3, y0 + 10, 6, 6, '#26170e');
-          break;
-        }
-        case 'chicken_coop': {
-          px(g, x0 + 1, y0 + 5, fw - 2, fh - 6, '#3a2416');
-          px(g, x0 + 2, y0 + 6, fw - 4, fh - 8, '#c99663');
-          px(g, x0, y0 + 1, fw, 6, '#875532');
-          px(g, x0 + 4, y0 + 10, 6, 6, '#2b1b10');
-          break;
-        }
-        case 'car': {
-          px(g, x0 + 2, y0 + 2, fw - 4, fh - 4, '#242930');
-          px(g, x0 + 3, y0 + 3, fw - 6, fh - 6, '#dce3eb');
-          px(g, x0 + 5, y0 + 7, fw - 10, 5, '#5b82a6');
-          px(g, x0 + 5, y0 + fh - 11, fw - 10, 4, '#466887');
-          px(g, x0 + 4, y0 + 3, 3, 2, '#fff3a1');
-          px(g, x0 + fw - 7, y0 + 3, 3, 2, '#fff3a1');
-          break;
-        }
         default: {
           px(g, x0, y0, fw, fh, '#2e1d12');
           px(g, x0 + 1, y0 + 1, fw - 2, fh - 2, f.color || '#8c6239');
@@ -1428,26 +1294,39 @@
     }
 
     /* ========================================================================
-     * 3. CHARACTER & ANIMAL SPRITE RENDERER (4-Directional + Poses + Limbs)
+     * 3. CHARACTER & ANIMAL SPRITE RENDERER (2.5D Outlined Chibi + Poses)
      * ======================================================================== */
     function drawHead(g, ent, hx, hy, dir) {
       const skin = ent.skin || '#f2c49b';
       const hair = ent.hair || '#2b1d14';
       const hijab = ent.hijab;
       const r = ent.isBaby ? 5 : 6;
+      const outCol = '#241812';
 
       // Ground/neck shadow under head
       px(g, hx - r + 2, hy + r - 1, r * 2 - 4, 2, 'rgba(36, 25, 18, 0.25)');
 
+      // Crisp 1px dark 2.5D perimeter outline around head
+      px(g, hx - r + 1, hy - r - 1, (r - 1) * 2, r * 2 + 2, outCol);
+      px(g, hx - r - 1, hy - r + 2, r * 2 + 2, (r - 2) * 2, outCol);
+      px(g, hx - r, hy - r, r * 2, r * 2, outCol);
+
       if (dir === 'up') {
         px(g, hx - r + 1, hy - r, (r - 1) * 2, r * 2, hijab || hair);
         px(g, hx - r, hy - r + 2, r * 2, (r - 2) * 2, hijab || hair);
-        if (hijab) px(g, hx - r + 1, hy + r - 2, (r - 1) * 2, 3, hijab);
+        px(g, hx - r + 2, hy - r + 1, (r - 2) * 2, 2, 'rgba(255,255,255,0.22)');
+        if (hijab) {
+          px(g, hx - r, hy + r - 2, r * 2, 4, outCol);
+          px(g, hx - r + 1, hy + r - 2, (r - 1) * 2, 3, hijab);
+        }
         if (ent.pigtails) {
-          px(g, hx - r - 2, hy - 1, 3, 5, hair);
-          px(g, hx + r - 1, hy - 1, 3, 5, hair);
+          px(g, hx - r - 3, hy - 2, 4, 7, outCol);
+          px(g, hx - r - 2, hy - 1, 2, 5, hair);
+          px(g, hx + r - 1, hy - 2, 4, 7, outCol);
+          px(g, hx + r, hy - 1, 2, 5, hair);
         }
         if (ent.kopiah) {
+          px(g, hx - r + 1, hy - r - 2, (r - 1) * 2, 4, outCol);
           px(g, hx - r + 2, hy - r - 1, (r - 2) * 2, 3, '#f5f2eb');
         }
         return;
@@ -1460,15 +1339,19 @@
       if (hijab) {
         px(g, hx - r + 1, hy - r, (r - 1) * 2, 4, hijab);
         px(g, hx - r, hy - r + 2, r * 2, 3, hijab);
+        px(g, hx - r + 2, hy - r + 1, (r - 2) * 2, 1, 'rgba(255,255,255,0.32)');
         if (dir === 'left') {
           px(g, hx - r, hy - r + 2, 3, r * 2 - 1, hijab);
+          px(g, hx - r, hy + r - 1, r + 2, 4, outCol);
           px(g, hx - r + 1, hy + r - 1, r + 1, 3, hijab);
         } else if (dir === 'right') {
           px(g, hx + r - 3, hy - r + 2, 3, r * 2 - 1, hijab);
+          px(g, hx - 3, hy + r - 1, r + 2, 4, outCol);
           px(g, hx - 2, hy + r - 1, r + 1, 3, hijab);
         } else {
           px(g, hx - r, hy - r + 2, 3, r * 2 - 1, hijab);
           px(g, hx + r - 3, hy - r + 2, 3, r * 2 - 1, hijab);
+          px(g, hx - r, hy + r - 1, r * 2, 4, outCol);
           px(g, hx - r + 1, hy + r - 1, (r - 1) * 2, 3, hijab);
         }
       } else {
@@ -1483,11 +1366,15 @@
           px(g, hx - r, hy - r + 2, 2, 4, hair);
           px(g, hx + r - 2, hy - r + 2, 2, 4, hair);
         }
+        px(g, hx - r + 2, hy - r + 1, (r - 2) * 2, 1, 'rgba(255,255,255,0.22)');
         if (ent.pigtails) {
-          px(g, hx - r - 2, hy - 1, 3, 5, hair);
-          px(g, hx + r - 1, hy - 1, 3, 5, hair);
+          px(g, hx - r - 3, hy - 2, 4, 7, outCol);
+          px(g, hx - r - 2, hy - 1, 2, 5, hair);
+          px(g, hx + r - 1, hy - 2, 4, 7, outCol);
+          px(g, hx + r, hy - 1, 2, 5, hair);
         }
         if (ent.kopiah) {
+          px(g, hx - r + 1, hy - r - 2, (r - 1) * 2, 4, outCol);
           px(g, hx - r + 2, hy - r - 1, (r - 2) * 2, 3, '#f5f2eb');
         }
       }
@@ -1497,12 +1384,12 @@
       const blink = Math.sin(performance.now() * 0.002 + hx) > 0.985;
       if (dir !== 'left') {
         const ex1 = hx - 2 + eyeShift;
-        if (blink) px(g, ex1, hy + 1, 2, 1, '#241812');
+        if (blink) px(g, ex1, hy + 1, 2, 1, outCol);
         else { px(g, ex1, hy, 2, 2, '#1c1410'); px(g, ex1, hy, 1, 1, '#ffffff'); }
       }
       if (dir !== 'right') {
         const ex2 = hx + 1 + eyeShift;
-        if (blink) px(g, ex2, hy + 1, 2, 1, '#241812');
+        if (blink) px(g, ex2, hy + 1, 2, 1, outCol);
         else { px(g, ex2, hy, 2, 2, '#1c1410'); px(g, ex2, hy, 1, 1, '#ffffff'); }
       }
 
@@ -1529,12 +1416,26 @@
       const skin = ent.skin || '#f2c49b';
       const shirt = ent.shirt || '#4a7cb5';
       const pants = ent.pants || '#3b4a5e';
+      const outCol = '#241812';
 
+      // Tucked-in 2.5D sleep pose
       if (ent.state === 'sleep') {
+        px(g, x - 10, y - 5, 20, 10, outCol);
         px(g, x - 9, y - 4, 18, 8, '#3b2416');
         px(g, x - 8, y - 3, 16, 6, shirt);
         px(g, x - 1, y - 3, 9, 6, ent.hijab || pants);
         drawHead(g, ent, x - 5, y - 2, 'right');
+        return;
+      }
+
+      // Water-clipped 2.5D swimming pose
+      if (ent.state === 'swim') {
+        const wave = Math.sin(animTime * 5 + ent.id.length) * 1.2;
+        px(g, x - 6, y - 6 + wave, 12, 5, outCol);
+        px(g, x - 5, y - 5 + wave, 10, 4, shirt);
+        drawHead(g, ent, x, y - 10 + wave, dir);
+        px(g, x - 9, y - 2, 18, 2, 'rgba(255,255,255,0.75)');
+        px(g, x - 6, y + 1, 12, 1, 'rgba(180,235,255,0.65)');
         return;
       }
 
@@ -1548,26 +1449,34 @@
       const legOffsetY = sitting ? -2 : 0;
       const bodyY = y - 10 - bob + (sitting ? 2 : 0);
 
-      // Legs & shoes
+      // Legs & shoes with 1px dark outline
       if (!ent.isBaby) {
         const lSwing = moving ? stride * 3 : 0;
         const rSwing = moving ? -stride * 3 : 0;
-        px(g, x - 4, y - 5 + legOffsetY + Math.min(0, lSwing), 3, 5 + Math.abs(lSwing) * 0.5, pants);
-        px(g, x + 1, y - 5 + legOffsetY + Math.min(0, rSwing), 3, 5 + Math.abs(rSwing) * 0.5, pants);
-        px(g, x - 4, y - 1 + legOffsetY + lSwing * 0.6, 3, 2, '#2b2018');
-        px(g, x + 1, y - 1 + legOffsetY + rSwing * 0.6, 3, 2, '#2b2018');
+        const ly1 = y - 5 + legOffsetY + Math.min(0, lSwing);
+        const ry1 = y - 5 + legOffsetY + Math.min(0, rSwing);
+        const lh1 = 5 + Math.abs(lSwing) * 0.5;
+        const rh1 = 5 + Math.abs(rSwing) * 0.5;
+        px(g, x - 5, ly1 - 1, 5, lh1 + 3, outCol);
+        px(g, x, ry1 - 1, 5, rh1 + 3, outCol);
+        px(g, x - 4, ly1, 3, lh1, pants);
+        px(g, x + 1, ry1, 3, rh1, pants);
+        px(g, x - 4, y - 1 + legOffsetY + lSwing * 0.6, 3, 2, '#1c120c');
+        px(g, x + 1, y - 1 + legOffsetY + rSwing * 0.6, 3, 2, '#1c120c');
       } else {
+        px(g, x - 4, y - 5, 8, 6, outCol);
         px(g, x - 3, y - 4, 2, 4, pants);
         px(g, x + 1, y - 4, 2, 4, pants);
       }
 
-      // Torso
+      // Torso with 1px dark outline & 2.5D shoulder highlight
       const torsoW = dir === 'left' || dir === 'right' ? 7 : (ent.isBaby ? 7 : 9);
       const torsoX = x - Math.floor(torsoW / 2);
-      px(g, torsoX - 1, bodyY, torsoW + 2, 6, '#241812');
+      px(g, torsoX - 1, bodyY - 1, torsoW + 2, 8, outCol);
       px(g, torsoX, bodyY, torsoW, 6, shirt);
+      px(g, torsoX + 1, bodyY, torsoW - 2, 1, 'rgba(255,255,255,0.28)');
 
-      // Arms & hands
+      // Outlined Arms & Hands
       const armSwing = moving ? -stride * 2.5 : 0;
       let leftArmY = bodyY + 1 + armSwing * 0.5;
       let rightArmY = bodyY + 1 - armSwing * 0.5;
@@ -1581,18 +1490,21 @@
       } else if (ent.state === 'eat') {
         rightArmX = torsoX + torsoW - 2;
         rightArmY = bodyY - 1;
+        px(g, x + 2, bodyY - 3, 6, 5, outCol);
         px(g, x + 3, bodyY - 2, 4, 3, '#fffdf9');
       } else if (ent.state === 'pet') {
         rightArmY = bodyY + 3 + Math.sin(animTime * 8) * 1.5;
       }
 
       if (dir !== 'right') {
-        px(g, leftArmX, leftArmY, 3, 4, shirt);
-        px(g, leftArmX, leftArmY + 3, 3, 2, skin);
+        px(g, leftArmX - 1, leftArmY - 1, 4, 7, outCol);
+        px(g, leftArmX, leftArmY, 2, 4, shirt);
+        px(g, leftArmX, leftArmY + 3, 2, 2, skin);
       }
       if (dir !== 'left') {
-        px(g, rightArmX, rightArmY, 3, 4, shirt);
-        px(g, rightArmX, rightArmY + 3, 3, 2, skin);
+        px(g, rightArmX, rightArmY - 1, 4, 7, outCol);
+        px(g, rightArmX + 1, rightArmY, 2, 4, shirt);
+        px(g, rightArmX + 1, rightArmY + 3, 2, 2, skin);
       }
 
       drawHead(g, ent, x, bodyY - (ent.isBaby ? 4 : 5), dir);
@@ -1600,12 +1512,15 @@
 
     function drawAnimalSprite(g, ent, x, y, animTime = 0) {
       const hop = Math.abs(Math.sin(animTime * 7 + ent.id.length)) * 2;
+      const outCol = '#241812';
       g.fillStyle = 'rgba(24, 18, 12, 0.25)';
       g.beginPath();
       g.ellipse(x, y + 1, 6, 2.5, 0, 0, Math.PI * 2);
       g.fill();
 
       if (ent.species === 'cat') {
+        px(g, x - 6, y - 8 - hop, 12, 7, outCol);
+        px(g, x - 4, y - 12 - hop, 9, 6, outCol);
         px(g, x - 4, y - 3 - hop * 0.4, 2, 3, '#c97a38');
         px(g, x + 2, y - 3 - hop * 0.4, 2, 3, '#ffffff');
         px(g, x - 5, y - 7 - hop, 10, 5, '#d98841');
@@ -1616,6 +1531,8 @@
         px(g, x + 2, y - 9 - hop, 1, 1, '#1c1410');
         px(g, x + 5, y - 8 - hop * 0.6, 3, 2, '#d98841');
       } else if (ent.species === 'chicken') {
+        px(g, x - 5, y - 8 - hop, 10, 7, outCol);
+        px(g, x + 1, y - 11 - hop, 6, 6, outCol);
         px(g, x - 3, y - 3 - hop * 0.5, 1, 3, '#e89b3c');
         px(g, x + 2, y - 3 - hop * 0.5, 1, 3, '#e89b3c');
         px(g, x - 4, y - 7 - hop, 8, 5, '#f7f3eb');
@@ -1623,6 +1540,8 @@
         px(g, x + 3, y - 12 - hop, 2, 2, '#d9483b');
         px(g, x + 6, y - 9 - hop, 2, 1, '#e89b3c');
       } else {
+        px(g, x - 5, y - 7 - hop * 0.4, 10, 7, outCol);
+        px(g, x + 1, y - 10 - hop * 0.4, 6, 6, outCol);
         px(g, x - 4, y - 6 - hop * 0.4, 8, 5, '#f5ebd6');
         px(g, x + 2, y - 9 - hop * 0.4, 4, 4, '#fffdf7');
         px(g, x + 6, y - 8 - hop * 0.4, 2, 2, '#f29e38');
@@ -1734,6 +1653,40 @@
 
       const pond = isP4 ? { x: 55, y: 34, w: 8, h: 7 } : null;
 
+      // Authoritative 2.5D Furniture Interaction Slots (Approach Tile + Pose Anchor)
+      const activitySlots = isP4 ? [
+        { id: 'slot_master_l',  roles: ['papa'], approach: { x: 4.5, y: 6.5 }, anchor: { x: 6.2, y: 5.5 }, dir: 'down', pose: 'sleep', roleText: 'Sleeping in Master Bed', cat: 'sleep', need: 'Energy' },
+        { id: 'slot_master_r',  roles: ['mama'], approach: { x: 9.5, y: 6.5 }, anchor: { x: 7.8, y: 5.5 }, dir: 'down', pose: 'sleep', roleText: 'Sleeping in Master Bed', cat: 'sleep', need: 'Energy' },
+        { id: 'slot_kids_1',    roles: ['isaac', 'zaef'], approach: { x: 7.5, y: 25.5 }, anchor: { x: 6.0, y: 25.5 }, dir: 'down', pose: 'sleep', roleText: 'Sleeping in Kids Bed', cat: 'sleep', need: 'Energy' },
+        { id: 'slot_kids_2',    roles: ['hayyan', 'alina'], approach: { x: 11.5, y: 25.5 }, anchor: { x: 13.0, y: 25.5 }, dir: 'down', pose: 'sleep', roleText: 'Sleeping in Kids Bed', cat: 'sleep', need: 'Energy' },
+        { id: 'slot_wfh_desk',  roles: ['papa'], approach: { x: 18.5, y: 16.5 }, anchor: { x: 18.5, y: 16.3 }, dir: 'up', pose: 'work', roleText: 'Working at WFH Office', cat: 'work', need: 'Fun' },
+        { id: 'slot_stove',     roles: ['mama', 'tokma'], approach: { x: 28.5, y: 6.5 }, anchor: { x: 28.5, y: 6.3 }, dir: 'up', pose: 'cook', roleText: 'Cooking Family Meal', cat: 'eat', need: 'Hunger' },
+        { id: 'slot_sink',      roles: ['mama', 'tokma', 'papa'], approach: { x: 32.5, y: 6.5 }, anchor: { x: 32.5, y: 6.3 }, dir: 'up', pose: 'cook', roleText: 'Washing Dishes', cat: 'eat', need: 'Hunger' },
+        { id: 'slot_dine_n1',   roles: ['papa', 'mama', 'isaac', 'hayyan', 'atok', 'atok_bas', 'tokpa', 'tokma', 'mummy_ngah', 'zaef', 'alina'], approach: { x: 27.5, y: 8.5 }, anchor: { x: 27.5, y: 8.6 }, dir: 'down', pose: 'eat', roleText: 'Eating at Dining Table', cat: 'eat', need: 'Hunger' },
+        { id: 'slot_dine_n2',   roles: ['papa', 'mama', 'isaac', 'hayyan', 'atok', 'atok_bas', 'tokpa', 'tokma', 'mummy_ngah', 'zaef', 'alina'], approach: { x: 28.5, y: 8.5 }, anchor: { x: 28.5, y: 8.6 }, dir: 'down', pose: 'eat', roleText: 'Eating at Dining Table', cat: 'eat', need: 'Hunger' },
+        { id: 'slot_dine_n3',   roles: ['papa', 'mama', 'isaac', 'hayyan', 'atok', 'atok_bas', 'tokpa', 'tokma', 'mummy_ngah', 'zaef', 'alina'], approach: { x: 29.5, y: 8.5 }, anchor: { x: 29.5, y: 8.6 }, dir: 'down', pose: 'eat', roleText: 'Eating at Dining Table', cat: 'eat', need: 'Hunger' },
+        { id: 'slot_dine_n4',   roles: ['papa', 'mama', 'isaac', 'hayyan', 'atok', 'atok_bas', 'tokpa', 'tokma', 'mummy_ngah', 'zaef', 'alina'], approach: { x: 30.5, y: 8.5 }, anchor: { x: 30.5, y: 8.6 }, dir: 'down', pose: 'eat', roleText: 'Eating at Dining Table', cat: 'eat', need: 'Hunger' },
+        { id: 'slot_dine_s1',   roles: ['papa', 'mama', 'isaac', 'hayyan', 'atok', 'atok_bas', 'tokpa', 'tokma', 'mummy_ngah', 'zaef', 'alina'], approach: { x: 27.5, y: 12.5 }, anchor: { x: 27.5, y: 12.4 }, dir: 'up', pose: 'eat', roleText: 'Eating at Dining Table', cat: 'eat', need: 'Hunger' },
+        { id: 'slot_dine_s2',   roles: ['papa', 'mama', 'isaac', 'hayyan', 'atok', 'atok_bas', 'tokpa', 'tokma', 'mummy_ngah', 'zaef', 'alina'], approach: { x: 28.5, y: 12.5 }, anchor: { x: 28.5, y: 12.4 }, dir: 'up', pose: 'eat', roleText: 'Eating at Dining Table', cat: 'eat', need: 'Hunger' },
+        { id: 'slot_dine_s3',   roles: ['papa', 'mama', 'isaac', 'hayyan', 'atok', 'atok_bas', 'tokpa', 'tokma', 'mummy_ngah', 'zaef', 'alina'], approach: { x: 29.5, y: 12.5 }, anchor: { x: 29.5, y: 12.4 }, dir: 'up', pose: 'eat', roleText: 'Eating at Dining Table', cat: 'eat', need: 'Hunger' },
+        { id: 'slot_dine_s4',   roles: ['papa', 'mama', 'isaac', 'hayyan', 'atok', 'atok_bas', 'tokpa', 'tokma', 'mummy_ngah', 'zaef', 'alina'], approach: { x: 30.5, y: 12.5 }, anchor: { x: 30.5, y: 12.4 }, dir: 'up', pose: 'eat', roleText: 'Eating at Dining Table', cat: 'eat', need: 'Hunger' },
+        { id: 'slot_sofa_1',    roles: ['papa', 'mama', 'atok', 'atok_bas', 'tokpa', 'tokma', 'mummy_ngah', 'isaac', 'hayyan'], approach: { x: 28.5, y: 23.5 }, anchor: { x: 28.6, y: 22.1 }, dir: 'up', pose: 'sit', roleText: 'Relaxing on Family Sofa', cat: 'social', need: 'Fun' },
+        { id: 'slot_sofa_2',    roles: ['papa', 'mama', 'atok', 'atok_bas', 'tokpa', 'tokma', 'mummy_ngah', 'isaac', 'hayyan'], approach: { x: 30.5, y: 23.5 }, anchor: { x: 30.4, y: 22.1 }, dir: 'up', pose: 'sit', roleText: 'Watching TV Together', cat: 'social', need: 'Fun' },
+        { id: 'slot_chair_l',   roles: ['atok', 'atok_bas', 'tokpa', 'tokma', 'mummy_ngah', 'papa', 'mama'], approach: { x: 27.3, y: 20.0 }, anchor: { x: 26.2, y: 20.0 }, dir: 'right', pose: 'sit', roleText: 'Chatting in Living Rm', cat: 'social', need: 'Social' },
+        { id: 'slot_chair_r',   roles: ['atok', 'atok_bas', 'tokpa', 'tokma', 'mummy_ngah', 'papa', 'mama'], approach: { x: 32.7, y: 20.0 }, anchor: { x: 33.8, y: 20.0 }, dir: 'left', pose: 'sit', roleText: 'Chatting in Living Rm', cat: 'social', need: 'Social' },
+        { id: 'slot_train_1',   roles: ['isaac', 'hayyan', 'zaef', 'alina'], approach: { x: 27.5, y: 31.0 }, anchor: { x: 27.5, y: 31.0 }, dir: 'right', pose: 'play', roleText: 'Playing with Toy Train', cat: 'play', need: 'Fun' },
+        { id: 'slot_train_2',   roles: ['isaac', 'hayyan', 'zaef', 'alina'], approach: { x: 33.5, y: 31.0 }, anchor: { x: 33.5, y: 31.0 }, dir: 'left', pose: 'play', roleText: 'Playing with Toy Train', cat: 'play', need: 'Fun' },
+        { id: 'slot_swing_1',   roles: ['isaac', 'hayyan', 'zaef', 'alina'], approach: { x: 47.0, y: 8.5 }, anchor: { x: 47.0, y: 7.4 }, dir: 'down', pose: 'sit', roleText: 'Swinging at Playground', cat: 'play', need: 'Fun' },
+        { id: 'slot_swing_2',   roles: ['isaac', 'hayyan', 'zaef', 'alina'], approach: { x: 49.0, y: 8.5 }, anchor: { x: 49.0, y: 7.4 }, dir: 'down', pose: 'sit', roleText: 'Swinging at Playground', cat: 'play', need: 'Fun' },
+        { id: 'slot_bbq_grill', roles: ['tokpa', 'papa', 'atok_bas'], approach: { x: 43.0, y: 19.5 }, anchor: { x: 43.0, y: 19.3 }, dir: 'up', pose: 'cook', roleText: 'Grilling at BBQ Patio', cat: 'eat', need: 'Hunger' },
+        { id: 'slot_picnic_1',  roles: ['atok', 'atok_bas', 'tokpa', 'tokma', 'mummy_ngah', 'papa', 'mama', 'zaef', 'alina'], approach: { x: 47.5, y: 18.5 }, anchor: { x: 47.5, y: 19.3 }, dir: 'down', pose: 'eat', roleText: 'Dining at BBQ Patio', cat: 'social', need: 'Social' },
+        { id: 'slot_picnic_2',  roles: ['atok', 'atok_bas', 'tokpa', 'tokma', 'mummy_ngah', 'papa', 'mama', 'zaef', 'alina'], approach: { x: 47.5, y: 22.5 }, anchor: { x: 47.5, y: 21.7 }, dir: 'up', pose: 'eat', roleText: 'Dining at BBQ Patio', cat: 'social', need: 'Social' },
+        { id: 'slot_pool_1',    roles: ['isaac', 'hayyan', 'zaef', 'alina', 'papa'], approach: { x: 54.5, y: 8.5 }, anchor: { x: 57.5, y: 8.5 }, dir: 'right', pose: 'swim', roleText: 'Swimming in Pool', cat: 'swim', need: 'Fun' },
+        { id: 'slot_pool_2',    roles: ['isaac', 'hayyan', 'zaef', 'alina', 'mama'], approach: { x: 54.5, y: 11.5 }, anchor: { x: 61.5, y: 11.5 }, dir: 'left', pose: 'swim', roleText: 'Swimming in Pool', cat: 'swim', need: 'Fun' },
+        { id: 'slot_pet_cat',   roles: ['hayyan', 'alina', 'mama'], approach: { x: 43.0, y: 33.5 }, anchor: { x: 43.0, y: 33.5 }, dir: 'up', pose: 'pet', roleText: 'Petting Tamtam', cat: 'pet', need: 'Social' },
+        { id: 'slot_duck_pond', roles: ['kwek_kwek'], approach: { x: 55.5, y: 37.5 }, anchor: { x: 58.8, y: 37.5 }, dir: 'right', pose: 'swim', roleText: 'Floating in Duck Pond', cat: 'swim', need: 'Fun' }
+      ] : [];
+
       return {
         phase,
         W,
@@ -1746,6 +1699,7 @@
         trees,
         lamps,
         pond,
+        activitySlots,
         gateTile: { x: 20, y: H - 1 }
       };
     }
@@ -1777,9 +1731,12 @@
           state: 'idle',
           path: [],
           targetPos: null,
+          activeSlot: null,
+          pendingSlot: null,
+          activityTimer: 0,
           speech: null,
           speechTimer: 0,
-          aiTimer: 2 + Math.random() * 5,
+          aiTimer: 1.5 + Math.random() * 4,
           needs: {
             Energy: 75 + Math.floor(Math.random() * 20),
             Hunger: 72 + Math.floor(Math.random() * 22),
@@ -2135,6 +2092,27 @@
           px(fg, 38 * TILE + 3, 5 * TILE + 3, 8, 9, '#4c88b8');
           px(fg, 38 * TILE + 2, 6 * TILE + 2, 10, 11, '#2b472c');
           px(fg, 38 * TILE + 3, 6 * TILE + 3, 8, 9, '#5aa366');
+
+          // Wooden "FAMILY HOME" signboard beside front gate (x=21..23, y=48)
+          px(fg, 21 * TILE + 2, 48 * TILE + 2, 28, 12, '#241812');
+          px(fg, 21 * TILE + 4, 48 * TILE + 10, 3, 5, '#4a2e1b');
+          px(fg, 21 * TILE + 25, 48 * TILE + 10, 3, 5, '#4a2e1b');
+          px(fg, 21 * TILE + 3, 48 * TILE + 3, 26, 8, '#b87d4e');
+          px(fg, 21 * TILE + 4, 48 * TILE + 4, 24, 6, '#f5e8cc');
+          px(fg, 21 * TILE + 6, 48 * TILE + 6, 20, 1, '#5c3920');
+          px(fg, 21 * TILE + 8, 48 * TILE + 8, 16, 1, '#8f5934');
+
+          // Poolside ladder & sun loungers on swimming pool deck (x=54..65, y=4..15)
+          px(fg, 54 * TILE + 11, 8 * TILE + 3, 6, 2, '#dce6ed');
+          px(fg, 54 * TILE + 11, 8 * TILE + 11, 6, 2, '#dce6ed');
+          px(fg, 54 * TILE + 15, 8 * TILE + 2, 2, 12, '#ffffff');
+          // Two striped poolside towels/loungers along south pool deck (y=15)
+          for (const lx of [57, 61]) {
+            px(fg, lx * TILE + 1, 15 * TILE + 2, 14, 11, '#4a2e1b');
+            px(fg, lx * TILE + 2, 15 * TILE + 3, 12, 9, '#f2e8d5');
+            px(fg, lx * TILE + 3, 15 * TILE + 4, 10, 2, '#e06760');
+            px(fg, lx * TILE + 3, 15 * TILE + 8, 10, 2, '#5e9ed6');
+          }
         }
 
         // Layer 2: Cutaway Walls & Tall North Interior Wall Elevations + Curtained Windows
@@ -2192,6 +2170,20 @@
           }
         }
 
+        // 2.5D Wooden Door Jambs & Open Door Leaves on Phase 4 Doorways
+        if (map.phase === 4) {
+          const doorJambs = [
+            [15, 8], [15, 19], [15, 30], [23, 11], [23, 21], [23, 31],
+            [19, 13], [8, 22], [29, 15], [29, 27], [19, 34]
+          ];
+          for (const [dx, dy] of doorJambs) {
+            px(wg, dx * TILE, dy * TILE, 2, 3, '#4a2e1b');
+            px(wg, (dx + 2) * TILE - 2, dy * TILE, 2, 3, '#4a2e1b');
+            px(wg, dx * TILE + 1, dy * TILE + 1, 2, 8, '#8f5934');
+            px(wg, dx * TILE + 2, dy * TILE + 2, 1, 6, '#bd8352');
+          }
+        }
+
         this.floorCanvas = fc;
         this.wallCanvas = wc;
       }
@@ -2216,12 +2208,18 @@
         ctx.drawImage(this.floorCanvas, 0, 0);
         ctx.drawImage(this.wallCanvas, 0, 0);
 
-        // Animated water shimmer on Swimming Pool
+        // Animated water shimmer & floating swim ring on Swimming Pool
         for (const z of map.outdoorZones) {
           if (z.kind === 'pool') {
             const rippleOffset = Math.sin(animTime * 2.5) * 3;
             px(ctx, (z.x + 2) * TILE + rippleOffset, (z.y + 3) * TILE, 14, 2, 'rgba(255,255,255,0.28)');
             px(ctx, (z.x + 5) * TILE - rippleOffset, (z.y + 7) * TILE, 18, 2, 'rgba(255,255,255,0.22)');
+            // Bobbing pastel pool float ring
+            const fx = Math.round((z.x + 3) * TILE + Math.cos(animTime * 1.1) * 4);
+            const fy = Math.round((z.y + 5) * TILE + Math.sin(animTime * 1.4) * 3);
+            px(ctx, fx - 5, fy - 4, 10, 8, '#241812');
+            px(ctx, fx - 4, fy - 3, 8, 6, '#ff8fa3');
+            px(ctx, fx - 2, fy - 1, 4, 2, PAL.waterPool);
           }
         }
 
@@ -2273,8 +2271,38 @@
           }
         };
 
-        // Non-blocking cozy room accents (2.5D bedside nightstands, clock & living room coffee table)
+        // Helper for 2.5D wooden dining stool / chair matching the 2.5D oak table
+        const drawDiningStool25D = (sx, sy, isNorthRow) => {
+          px(ctx, sx + 3, sy + 11, 10, 3, 'rgba(28, 18, 12, 0.24)');
+          // Four wooden legs
+          px(ctx, sx + 3, sy + 9, 2, 4, '#3b2314');
+          px(ctx, sx + 11, sy + 9, 2, 4, '#3b2314');
+          // Low backrest lip on north row for 2.5D depth
+          if (isNorthRow) {
+            px(ctx, sx + 2, sy + 1, 12, 4, '#241812');
+            px(ctx, sx + 3, sy + 2, 10, 2, '#8f5934');
+          }
+          // Rounded padded oak seat
+          px(ctx, sx + 2, sy + 4, 12, 7, '#241812');
+          px(ctx, sx + 3, sy + 5, 10, 5, '#bd8352');
+          px(ctx, sx + 4, sy + 5, 8, 2, '#e3b384');
+          px(ctx, sx + 3, sy + 9, 10, 1, '#7c4c2b');
+        };
+
+        // Non-blocking cozy room accents (2.5D bedside nightstands, dining stools, clock & coffee table)
         if (map.phase === 4) {
+          // 8-Seat 2.5D Wooden Dining Stools around F_DINING (x=27..31, y=9..12)
+          for (let dx = 27; dx <= 31; dx++) {
+            queue.push({
+              sortY: 8 * TILE + 12,
+              draw: () => drawDiningStool25D(dx * TILE, 8 * TILE, true)
+            });
+            queue.push({
+              sortY: 12 * TILE + 13,
+              draw: () => drawDiningStool25D(dx * TILE, 12 * TILE, false)
+            });
+          }
+
           queue.push({
             sortY: 5 * TILE + 15,
             draw: () => {
@@ -2378,6 +2406,19 @@
               }
               if (ent.isAnimal) drawAnimalSprite(ctx, ent, ex, ey, animTime);
               else drawHumanSprite(ctx, ent, ex, ey, animTime);
+
+              // Diegetic 2.5D floating activity emotes (Zzz for sleep, heart for pet/social)
+              if (ent.state === 'sleep') {
+                const zOff = (animTime * 6) % 6;
+                px(ctx, ex + 6, ey - 14 - zOff, 3, 1, '#ffffff');
+                px(ctx, ex + 7, ey - 13 - zOff, 1, 1, '#ffffff');
+                px(ctx, ex + 6, ey - 12 - zOff, 3, 1, '#ffffff');
+              } else if (ent.state === 'pet') {
+                const hOff = Math.sin(animTime * 4) * 1.5;
+                px(ctx, ex - 2, ey - 20 + hOff, 2, 2, '#ff6b8b');
+                px(ctx, ex + 1, ey - 20 + hOff, 2, 2, '#ff6b8b');
+                px(ctx, ex - 1, ey - 18 + hOff, 3, 2, '#ff6b8b');
+              }
             }
           });
         }
@@ -2905,11 +2946,54 @@
         sim.walkRing.life = Math.max(0, sim.walkRing.life - dt);
       }
 
+      const hour = sim.minutes / 60;
+      const isWeekend = (dow === 0 || dow === 1); // SAT or SUN
+
+      // Release an entity's occupied furniture slot cleanly to its walkable approach tile
+      const releaseEntitySlot = (ent) => {
+        if (ent.activeSlot) {
+          ent.x = ent.activeSlot.approach.x;
+          ent.y = ent.activeSlot.approach.y;
+          ent.activeSlot = null;
+        }
+        ent.pendingSlot = null;
+        ent.activityTimer = 0;
+      };
+
       for (const ent of entities) {
+        // Weekend visitor schedule (Sat–Sun 09:00–20:00)
+        if (ent.visitor) {
+          const shouldVisit = isWeekend && hour >= 9 && hour < 20;
+          if (!shouldVisit && ent.active) {
+            releaseEntitySlot(ent);
+            ent.active = false;
+            continue;
+          } else if (shouldVisit && !ent.active) {
+            ent.active = true;
+            ent.x = 20.5;
+            ent.y = 46.5;
+            ent.state = 'idle';
+            say(ent, 'social');
+          }
+        }
         if (!ent.active) continue;
+
         if (ent.speechTimer > 0) {
           ent.speechTimer = Math.max(0, ent.speechTimer - dt);
           if (ent.speechTimer === 0) ent.speech = null;
+        }
+
+        // Active furniture occupancy tick
+        if (ent.activeSlot) {
+          ent.activityTimer -= dt * sim.speed;
+          const needKey = ent.activeSlot.need || 'Fun';
+          ent.needs[needKey] = Math.min(100, (ent.needs[needKey] || 70) + dt * 2.4 * sim.speed);
+          if (ent.activityTimer <= 0) {
+            releaseEntitySlot(ent);
+            ent.state = 'idle';
+            ent.aiTimer = 1.5 + Math.random() * 2.5;
+          }
+          continue;
         }
 
         ent.needs.Energy = Math.max(15, ent.needs.Energy - dt * 0.25 * sim.speed);
@@ -2930,8 +3014,27 @@
             }
             ent.path.shift();
             if (ent.path.length === 0) {
-              ent.state = 'idle';
-              if (Math.random() < 0.35) say(ent, 'social');
+              if (ent.pendingSlot) {
+                const slot = ent.pendingSlot;
+                const taken = entities.some(o => o !== ent && o.active && o.activeSlot && o.activeSlot.id === slot.id);
+                if (!taken) {
+                  ent.activeSlot = slot;
+                  ent.pendingSlot = null;
+                  ent.x = slot.anchor.x;
+                  ent.y = slot.anchor.y;
+                  ent.dir = slot.dir;
+                  ent.state = slot.pose;
+                  ent.role = slot.roleText;
+                  ent.activityTimer = 7 + Math.random() * 8;
+                  say(ent, slot.cat);
+                } else {
+                  ent.pendingSlot = null;
+                  ent.state = 'idle';
+                }
+              } else {
+                ent.state = 'idle';
+                if (Math.random() < 0.35) say(ent, 'social');
+              }
             }
           } else {
             const nx = ent.x + (dx / dist) * spd * dt;
@@ -2944,13 +3047,48 @@
               else ent.dir = dy < 0 ? 'up' : 'down';
             } else {
               ent.path = [];
+              ent.pendingSlot = null;
               ent.state = 'idle';
             }
           }
         } else {
           ent.aiTimer -= dt * sim.speed;
           if (ent.aiTimer <= 0) {
-            ent.aiTimer = 6 + Math.random() * 8;
+            ent.aiTimer = 4 + Math.random() * 6;
+            const slots = currentMap.activitySlots || [];
+            const isBedtime = (ent.id === 'isaac' || ent.id === 'hayyan') ? (hour >= 21 || hour < 6) : (hour >= 22.5 || hour < 6);
+            const isWorkTime = !isWeekend && hour >= 8 && hour < 18;
+            const isMealTime = (hour >= 7 && hour < 8.5) || (hour >= 12.5 && hour < 14) || (hour >= 19.5 && hour < 21);
+
+            const eligible = slots.filter(s =>
+              s.roles.includes(ent.id) &&
+              !entities.some(o => o.active && ((o.activeSlot && o.activeSlot.id === s.id) || (o.pendingSlot && o.pendingSlot.id === s.id)))
+            );
+
+            let chosen = null;
+            if (isBedtime) {
+              chosen = eligible.find(s => s.pose === 'sleep') || null;
+            } else if (isWorkTime && ent.id === 'papa') {
+              chosen = eligible.find(s => s.id === 'slot_wfh_desk') || null;
+            } else if (isMealTime) {
+              const mealPool = eligible.filter(s => s.pose === 'eat' || s.pose === 'cook');
+              if (mealPool.length > 0) chosen = mealPool[Math.floor(Math.random() * mealPool.length)];
+            } else {
+              const dayPool = eligible.filter(s => s.pose !== 'sleep');
+              if (dayPool.length > 0 && Math.random() < 0.78) {
+                chosen = dayPool[Math.floor(Math.random() * dayPool.length)];
+              }
+            }
+
+            if (chosen) {
+              const p = findPath(currentGrid, ent.x, ent.y, chosen.approach.x, chosen.approach.y);
+              if (p.length > 0) {
+                ent.pendingSlot = chosen;
+                ent.path = p;
+                continue;
+              }
+            }
+
             const near = currentGrid.findNearestWalkable(
               ent.x + (Math.random() * 8 - 4),
               ent.y + (Math.random() * 8 - 4)
@@ -3061,6 +3199,13 @@
 
       const sel = entities.find(e => e.id === sim.selectedId);
       if (sel && currentGrid) {
+        if (sel.activeSlot) {
+          sel.x = sel.activeSlot.approach.x;
+          sel.y = sel.activeSlot.approach.y;
+          sel.activeSlot = null;
+        }
+        sel.pendingSlot = null;
+        sel.state = 'idle';
         const tx = wx / TILE;
         const ty = wy / TILE;
         const goal = currentGrid.findNearestWalkable(tx, ty);
@@ -3068,6 +3213,7 @@
           const p = findPath(currentGrid, sel.x, sel.y, goal.x, goal.y);
           if (p.length > 0) {
             sel.path = p;
+            sel.role = `Walking to ${detectZoneName(goal.x, goal.y)}`;
             sim.walkRing = { x: goal.x, y: goal.y, life: 1.0, maxLife: 1.0 };
           }
         }
