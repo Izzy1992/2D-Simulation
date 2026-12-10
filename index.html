@@ -3,30 +3,461 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Virtual Family Life Simulation</title>
-  <link rel="stylesheet" href="styles.css" />
+  <title>Virtual Family Life — 16-Bit Pixel-Art Simulation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --wood-dark: #4a3121;
+      --wood-mid: #6b472f;
+      --wood-light: #936545;
+      --cream-bg: #f6eedc;
+      --cream-panel: #fff8eb;
+      --border-dark: #261b14;
+      --ink: #2b211a;
+      --gold: #eab543;
+      --green-accent: #4c9a5e;
+      --blue-accent: #3d7bbd;
+      --red-accent: #d9534f;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; -webkit-user-select: none; }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #111b11;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: "Silkscreen", "Courier New", Courier, monospace;
+      color: var(--ink);
+      touch-action: none;
+    }
+
+    /* Strict 16:9 Responsive Stage */
+    #viewport {
+      position: relative;
+      width: min(100vw, calc(100vh * 16 / 9));
+      height: min(100vh, calc(100vw * 9 / 16));
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+      background: #23381f;
+      border: 3px solid var(--border-dark);
+      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.72);
+    }
+
+    #game-canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      image-rendering: pixelated;
+      image-rendering: crisp-edges;
+      cursor: grab;
+    }
+
+    #game-canvas:active { cursor: grabbing; }
+
+    .cozy-panel {
+      background: var(--cream-bg);
+      border: 2px solid var(--border-dark);
+      box-shadow: inset 0 0 0 2px var(--wood-light), 0 4px 0 rgba(0, 0, 0, 0.42);
+      border-radius: 6px;
+    }
+
+    /* Top Telemetry HUD */
+    #hud-top {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      right: 8px;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding: 5px 8px;
+    }
+
+    .hud-section {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+
+    .game-logo {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--wood-dark);
+      letter-spacing: 0.4px;
+      margin-right: 4px;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .stat-pill {
+      background: var(--cream-panel);
+      border: 2px solid var(--wood-mid);
+      border-radius: 4px;
+      padding: 3px 7px;
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+
+    .stat-pill.funds {
+      background: #e1f3e4;
+      border-color: #367847;
+      color: #194725;
+    }
+
+    .stat-pill.phase-badge {
+      background: linear-gradient(180deg, #ffe799 0%, #eab543 100%);
+      border-color: #6b472f;
+      color: #2b1a0e;
+      letter-spacing: 0.3px;
+    }
+
+    .ui-btn {
+      font-family: inherit;
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--cream-panel);
+      background: linear-gradient(180deg, var(--wood-mid) 0%, var(--wood-dark) 100%);
+      border: 2px solid var(--border-dark);
+      border-radius: 4px;
+      padding: 4px 7px;
+      cursor: pointer;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), 0 2px 0 rgba(0, 0, 0, 0.3);
+      transition: transform 0.06s ease, filter 0.1s ease;
+    }
+
+    .ui-btn:hover { filter: brightness(1.12); }
+    .ui-btn:active { transform: translateY(1px); }
+    .ui-btn.icon-btn { min-width: 24px; padding: 4px 6px; text-align: center; }
+
+    .ui-btn.active {
+      background: linear-gradient(180deg, #f3c95b 0%, #d49424 100%);
+      color: var(--border-dark);
+      border-color: var(--border-dark);
+    }
+
+    .floating-expand {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      z-index: 25;
+    }
+
+    /* Bottom Compact Dock */
+    #hud-dock {
+      position: absolute;
+      bottom: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 7px;
+    }
+
+    .dock-btn {
+      font-family: inherit;
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--wood-dark);
+      background: var(--cream-panel);
+      border: 2px solid var(--wood-mid);
+      border-radius: 4px;
+      padding: 5px 9px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      transition: transform 0.08s ease, background 0.12s ease;
+    }
+
+    .dock-btn:hover { background: #fff0cc; transform: translateY(-1px); }
+    .dock-btn.active {
+      background: var(--gold);
+      border-color: var(--border-dark);
+      color: var(--border-dark);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4);
+    }
+
+    .px-ico { width: 12px; height: 12px; image-rendering: pixelated; flex-shrink: 0; }
+
+    /* Contextual Side Drawer */
+    #side-drawer {
+      position: absolute;
+      top: 56px;
+      right: 10px;
+      width: 305px;
+      max-width: calc(100% - 20px);
+      max-height: calc(100% - 124px);
+      z-index: 25;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .drawer-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 7px 9px;
+      background: var(--wood-dark);
+      color: var(--cream-panel);
+      font-size: 11px;
+      border-bottom: 2px solid var(--border-dark);
+    }
+
+    #drawer-body {
+      padding: 9px;
+      overflow-y: auto;
+      font-size: 10px;
+      line-height: 1.45;
+    }
+
+    .roster-card {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 7px;
+      margin-bottom: 5px;
+      background: var(--cream-panel);
+      border: 2px solid var(--wood-mid);
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    .roster-card:hover { background: #fff1d0; }
+    .roster-card.selected {
+      border-color: var(--blue-accent);
+      background: #e4f1fc;
+    }
+
+    .roster-portrait {
+      width: 28px;
+      height: 28px;
+      background: #f8f1df;
+      border: 2px solid var(--border-dark);
+      border-radius: 4px;
+      image-rendering: pixelated;
+      flex-shrink: 0;
+    }
+
+    .roster-meta { flex: 1; min-width: 0; }
+    .roster-name { font-weight: 700; font-size: 10px; }
+    .roster-sub { font-size: 9px; color: #634f40; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    .need-row { margin-bottom: 7px; }
+    .need-label { display: flex; justify-content: space-between; font-size: 9px; font-weight: 700; margin-bottom: 2px; }
+    .need-track { height: 10px; background: #dfd4be; border: 2px solid var(--border-dark); border-radius: 3px; overflow: hidden; }
+    .need-fill { height: 100%; transition: width 0.25s ease; }
+
+    .action-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; margin-top: 6px; }
+    .section-label {
+      font-size: 9px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--wood-mid);
+      margin: 8px 0 4px;
+      border-bottom: 1px dashed var(--wood-light);
+      padding-bottom: 2px;
+    }
+
+    .setting-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 5px 0;
+      border-bottom: 1px solid #e4d8c0;
+      font-size: 10px;
+    }
+
+    .memory-item {
+      background: var(--cream-panel);
+      border-left: 3px solid var(--gold);
+      padding: 5px 7px;
+      margin-bottom: 5px;
+      border-radius: 2px;
+      font-size: 9px;
+    }
+
+    /* Compact Selected Character Pill (Bottom-Left) */
+    #selected-pill {
+      position: absolute;
+      bottom: 10px;
+      left: 10px;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding: 4px 9px 4px 5px;
+      cursor: pointer;
+      max-width: 220px;
+      transition: transform 0.08s ease;
+    }
+
+    #selected-pill:hover {
+      transform: translateY(-1px);
+      background: #fff9eb;
+    }
+
+    #selected-pill-name {
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--wood-dark);
+      line-height: 1.2;
+    }
+
+    #selected-pill-act {
+      font-size: 8px;
+      color: #5c493a;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 155px;
+    }
+
+    /* Subtle Hovered Room / Object Indicator (Bottom-Right) */
+    #room-pill {
+      position: absolute;
+      bottom: 12px;
+      right: 10px;
+      z-index: 18;
+      background: rgba(28, 22, 18, 0.88);
+      color: #fff8eb;
+      border: 2px solid var(--wood-light);
+      border-radius: 4px;
+      padding: 4px 8px;
+      font-size: 9px;
+      letter-spacing: 0.4px;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.14s ease;
+    }
+
+    #room-pill.visible { opacity: 1; }
+
+    /* Floating Money Delta Popups (+RM / -RM) */
+    #float-popups {
+      position: absolute;
+      top: 48px;
+      left: 205px;
+      z-index: 36;
+      pointer-events: none;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .money-float {
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 4px;
+      border: 2px solid var(--border-dark);
+      box-shadow: 0 2px 0 rgba(0, 0, 0, 0.35);
+      animation: moneyRise 2.1s ease-out forwards;
+      white-space: nowrap;
+    }
+
+    .money-float.pos { background: #d9f7e0; color: #165e2b; }
+    .money-float.neg { background: #fde0df; color: #8f1d1b; }
+
+    @keyframes moneyRise {
+      0% { opacity: 0; transform: translateY(8px); }
+      15% { opacity: 1; transform: translateY(0); }
+      75% { opacity: 1; transform: translateY(-10px); }
+      100% { opacity: 0; transform: translateY(-20px); }
+    }
+
+    /* Toast Notification */
+    #toast-box {
+      position: absolute;
+      top: 56px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 35;
+      pointer-events: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .toast {
+      background: rgba(34, 24, 18, 0.92);
+      color: #fff8eb;
+      border: 2px solid var(--gold);
+      border-radius: 4px;
+      padding: 4px 10px;
+      font-size: 10px;
+      font-weight: 700;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.4);
+      animation: fadeToast 3.2s ease forwards;
+    }
+
+    @keyframes fadeToast {
+      0% { opacity: 0; transform: translateY(-6px); }
+      10% { opacity: 1; transform: translateY(0); }
+      85% { opacity: 1; }
+      100% { opacity: 0; transform: translateY(-4px); }
+    }
+
+    .hidden { display: none !important; }
+
+    @media (max-width: 720px) {
+      .game-logo { display: none; }
+      #hud-top { padding: 4px 6px; gap: 4px; }
+      .dock-btn { padding: 5px 7px; font-size: 9px; gap: 3px; }
+      #hud-dock { width: calc(100% - 16px); justify-content: space-between; }
+      #selected-pill { bottom: 54px; left: 8px; }
+      #room-pill { display: none; }
+      #side-drawer { top: 62px; max-height: calc(100% - 130px); }
+    }
+  </style>
 </head>
 <body>
   <div id="viewport">
     <canvas id="game-canvas"></canvas>
 
-    <!-- Cozy 16-Bit Top Telemetry Bar -->
+    <!-- Cozy 16-Bit Top Telemetry HUD -->
     <header id="hud-top" class="cozy-panel">
-      <div class="hud-section brand-section">
-        <span class="game-logo">VIRTUAL FAMILY LIFE</span>
-        <span id="clock-pill" class="stat-pill">SAT • 10:30 AM</span>
-        <span id="funds-pill" class="stat-pill funds">RM 1,500</span>
+      <div class="hud-section">
+        <span class="game-logo">
+          <svg class="px-ico" viewBox="0 0 12 12">
+            <rect x="5" y="1" width="2" height="1" fill="#d9534f"/>
+            <rect x="3" y="2" width="6" height="2" fill="#d9534f"/>
+            <rect x="1" y="4" width="10" height="2" fill="#b83b37"/>
+            <rect x="2" y="6" width="8" height="5" fill="#f6eedc"/>
+            <rect x="5" y="8" width="2" height="3" fill="#6b472f"/>
+          </svg>
+          VIRTUAL FAMILY LIFE
+        </span>
+        <span id="phase-badge" class="stat-pill phase-badge" title="Current House Phase">PHASE 4 ★</span>
+        <span id="clock-pill" class="stat-pill">SAT D1 • 09:00</span>
+        <span id="funds-pill" class="stat-pill funds">RM 30,000</span>
       </div>
 
-      <div class="hud-section speed-section" aria-label="Simulation Speed">
+      <div class="hud-section" aria-label="Simulation Speed">
         <button data-speed="0" class="ui-btn icon-btn" title="Pause">❚❚</button>
         <button data-speed="1" class="ui-btn icon-btn active" title="1x Speed">1×</button>
         <button data-speed="2" class="ui-btn icon-btn" title="2x Speed">2×</button>
         <button data-speed="3" class="ui-btn icon-btn" title="3x Speed">3×</button>
       </div>
 
-      <div class="hud-section cam-section" aria-label="Camera Controls">
-        <button id="btn-fit" class="ui-btn" title="Fit-to-Property">FIT</button>
+      <div class="hud-section" aria-label="Camera Controls">
+        <button id="btn-fit" class="ui-btn" title="Fit Property">FIT</button>
         <button id="btn-zoom-out" class="ui-btn icon-btn" title="Zoom Out">−</button>
         <span id="zoom-label" class="stat-pill">1.0×</span>
         <button id="btn-zoom-in" class="ui-btn icon-btn" title="Zoom In">+</button>
@@ -35,18 +466,33 @@
       </div>
     </header>
 
-    <button id="btn-expand" class="ui-btn floating-expand hidden" title="Show HUD">▼ MENU</button>
+    <button id="btn-expand" class="ui-btn floating-expand hidden">▼ MENU</button>
 
     <!-- Bottom Compact Navigation Dock -->
     <nav id="hud-dock" class="cozy-panel" aria-label="Main Navigation">
-      <button data-tab="family" class="dock-btn">Family</button>
-      <button data-tab="needs" class="dock-btn">Needs</button>
-      <button data-tab="activities" class="dock-btn">Activities</button>
-      <button data-tab="inventory" class="dock-btn">Inventory</button>
-      <button data-tab="settings" class="dock-btn">Settings</button>
+      <button data-tab="family" class="dock-btn">
+        <svg class="px-ico" viewBox="0 0 12 12"><rect x="4" y="1" width="4" height="4" fill="#4a3222"/><rect x="2" y="6" width="8" height="5" fill="#3d7bbd"/></svg>
+        Family
+      </button>
+      <button data-tab="needs" class="dock-btn">
+        <svg class="px-ico" viewBox="0 0 12 12"><rect x="2" y="2" width="3" height="3" fill="#d9534f"/><rect x="7" y="2" width="3" height="3" fill="#d9534f"/><rect x="1" y="4" width="10" height="3" fill="#d9534f"/><rect x="3" y="7" width="6" height="2" fill="#d9534f"/><rect x="5" y="9" width="2" height="2" fill="#d9534f"/></svg>
+        Needs
+      </button>
+      <button data-tab="activities" class="dock-btn">
+        <svg class="px-ico" viewBox="0 0 12 12"><rect x="5" y="1" width="2" height="10" fill="#eab543"/><rect x="1" y="5" width="10" height="2" fill="#eab543"/><rect x="3" y="3" width="6" height="6" fill="#f7d354"/></svg>
+        Activities
+      </button>
+      <button data-tab="inventory" class="dock-btn">
+        <svg class="px-ico" viewBox="0 0 12 12"><rect x="2" y="3" width="8" height="7" fill="#8f5d32"/><rect x="1" y="2" width="10" height="3" fill="#b87e4d"/><rect x="5" y="5" width="2" height="2" fill="#f7d354"/></svg>
+        Inventory
+      </button>
+      <button data-tab="settings" class="dock-btn">
+        <svg class="px-ico" viewBox="0 0 12 12"><rect x="4" y="1" width="4" height="10" fill="#555b66"/><rect x="1" y="4" width="10" height="4" fill="#555b66"/><rect x="4" y="4" width="4" height="4" fill="#f6eedc"/></svg>
+        Settings
+      </button>
     </nav>
 
-    <!-- Contextual Side Drawer (Closed by Default) -->
+    <!-- Contextual Side Drawer -->
     <aside id="side-drawer" class="cozy-panel hidden">
       <div class="drawer-head">
         <strong id="drawer-title">FAMILY</strong>
@@ -55,31 +501,2446 @@
       <div id="drawer-body"></div>
     </aside>
 
-    <!-- Separate Developer Debug Toolbar (Hidden Unless Toggled in Settings) -->
-    <div id="dev-bar" class="cozy-panel dev-panel hidden">
-      <span class="dev-tag">DEV</span>
-      <span id="phase-badge" class="stat-pill">P4 (70×50)</span>
-      <div id="phase-controls" class="hud-section">
-        <button data-phase="1" class="ui-btn">P1</button>
-        <button data-phase="2" class="ui-btn">P2</button>
-        <button data-phase="3" class="ui-btn">P3</button>
-        <button data-phase="4" class="ui-btn active">P4</button>
+    <!-- Compact Selected Character Pill (Bottom-Left) -->
+    <div id="selected-pill" class="cozy-panel" title="Click to inspect needs">
+      <img id="selected-pill-img" class="roster-portrait" alt="Selected character" />
+      <div>
+        <div id="selected-pill-name">Papa</div>
+        <div id="selected-pill-act">Working at WFH Office</div>
       </div>
-      <button id="btn-debug" class="ui-btn">GRID</button>
-      <button id="btn-validator" class="ui-btn">AUDIT</button>
     </div>
 
-    <!-- Map Validator Drawer -->
-    <aside id="validator-drawer" class="cozy-panel hidden">
-      <div class="drawer-head">
-        <strong>MAP VALIDATOR AUDIT</strong>
-        <button id="btn-close-validator" class="ui-btn icon-btn">✕</button>
-      </div>
-      <div id="validator-summary"></div>
-      <ul id="validator-list"></ul>
-    </aside>
+    <!-- Subtle Hovered Room Indicator (Bottom-Right) -->
+    <div id="room-pill"></div>
+
+    <!-- Floating Money Delta Popups -->
+    <div id="float-popups"></div>
+
+    <!-- Toast Container -->
+    <div id="toast-box"></div>
   </div>
 
-  <script type="module" src="js/main.js"></script>
+<script>
+(() => {
+  'use strict';
+
+  /* ============================================================================
+   * 1. CORE CONSTANTS, PALETTE & AUTHORITATIVE ECONOMY
+   * ============================================================================ */
+  const TILE = 16;
+  const DAYS = ['MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT', 'SUN'];
+  const SAVE_KEY = 'vfls_save_v2';
+
+  const PHASE_ECONOMY = {
+    1: { name: 'Starter Studio',        upgradeCost: 0,     salaryMo: 4400,  billsMo: 1650 },
+    2: { name: 'Family Home Expansion', upgradeCost: 5500,  salaryMo: 6000,  billsMo: 2500 },
+    3: { name: 'Growing Family',        upgradeCost: 14000, salaryMo: 7900,  billsMo: 3450 },
+    4: { name: 'Complete Dream Home',   upgradeCost: 30000, salaryMo: 10600, billsMo: 4700 }
+  };
+
+  const BILINGUAL_LINES = {
+    work:   ['Siapkan laporan IT dulu.', 'Almost done with this sprint!', 'Kerja kuat untuk keluarga.'],
+    cook:   ['Masak sedap hari ni!', 'Bau nasi goreng sedapnya!', 'Jom makan sekejap lagi!'],
+    eat:    ['Bismillah, sedapnya!', 'Alhamdulillah kenyang!', 'Mama masak paling best!'],
+    play:   ['Choo choo! Kereta api!', 'Jom main sama-sama!', 'Seronoknya main!'],
+    swim:   ['Sejuknya air kolam!', 'Splash! Jom berenang!', 'Bestnya mandi kolam!'],
+    bbq:    ['BBQ hujung minggu!', 'Bau ayam bakar sedap!', 'Kumpul ramai-ramai best!'],
+    pet:    ['Comelnya Tamtam!', 'Good kitty!', 'Ciken nak makan?', 'Kwek kwek comel!'],
+    social: ['Assalamualaikum!', 'Apa khabar semua?', 'Sayang Papa & Mama!', 'Best cerita ni!'],
+    sleep:  ['Zzz...', 'Selamat malam...', 'Mengantuknya...']
+  };
+
+  /* ============================================================================
+   * 2. CALM WEB AUDIO SOUND ENGINE (Zero External URLs)
+   * ============================================================================ */
+  class CozyAudio {
+    constructor() {
+      this.ctx = null;
+      this.enabled = true;
+    }
+    init() {
+      if (!this.ctx && (window.AudioContext || window.webkitAudioContext)) {
+        this.ctx = new (window.AudioContext || window.webkitAudioContext)();
+      }
+      if (this.ctx && this.ctx.state === 'suspended') this.ctx.resume();
+    }
+    playTone(freq, dur = 0.08, type = 'triangle', vol = 0.04) {
+      if (!this.enabled) return;
+      try {
+        this.init();
+        if (!this.ctx) return;
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, this.ctx.currentTime);
+        gain.gain.setValueAtTime(vol, this.ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, this.ctx.currentTime + dur);
+        osc.connect(gain);
+        gain.connect(this.ctx.destination);
+        osc.start();
+        osc.stop(this.ctx.currentTime + dur);
+      } catch (_) {}
+    }
+    playClick()  { this.playTone(540, 0.05, 'triangle', 0.035); }
+    playPop()    { this.playTone(680, 0.07, 'sine', 0.03); }
+    playReward() {
+      this.playTone(523, 0.09, 'triangle', 0.04);
+      setTimeout(() => this.playTone(659, 0.09, 'triangle', 0.04), 85);
+      setTimeout(() => this.playTone(784, 0.14, 'triangle', 0.045), 170);
+    }
+    toggle() { this.enabled = !this.enabled; this.playClick(); }
+  }
+  const audio = new CozyAudio();
+
+  /* ============================================================================
+   * 3. PIXEL-ART HELPER & 16×16 SURFACE TILE BAKERY
+   * ============================================================================ */
+  function makeCanvas(w, h) {
+    const c = document.createElement('canvas');
+    c.width = w; c.height = h;
+    const g = c.getContext('2d');
+    g.imageSmoothingEnabled = false;
+    return { c, ctx: g };
+  }
+
+  function px(g, x, y, w, h, color) {
+    g.fillStyle = color;
+    g.fillRect(Math.round(x), Math.round(y), Math.round(w), Math.round(h));
+  }
+
+  const TILES = {};
+  function bakeTiles() {
+    // 8 Sunlit Grass Variants
+    TILES.grass = [];
+    for (let v = 0; v < 8; v++) {
+      const { c, ctx } = makeCanvas(TILE, TILE);
+      px(ctx, 0, 0, 16, 16, v % 2 === 0 ? '#79b55c' : '#73ae56');
+      for (let i = 0; i < 6; i++) {
+        const bx = (v * 5 + i * 7) % 14;
+        const by = (v * 3 + i * 5) % 14;
+        px(ctx, bx, by, 2, 1, i % 2 === 0 ? '#89c46a' : '#659e4b');
+      }
+      if (v === 1 || v === 5) {
+        const gx = (v * 3 + 3) % 11, gy = (v * 5 + 4) % 11;
+        px(ctx, gx, gy + 1, 1, 2, '#568d3e');
+        px(ctx, gx + 1, gy, 1, 3, '#97d176');
+        px(ctx, gx + 2, gy + 1, 1, 2, '#568d3e');
+      } else if (v === 3) {
+        px(ctx, 5, 6, 1, 1, '#fff6cc'); px(ctx, 6, 6, 1, 1, '#f7c948');
+        px(ctx, 11, 11, 1, 1, '#ffd4df'); px(ctx, 12, 11, 1, 1, '#fff6cc');
+      } else if (v === 6) {
+        px(ctx, 9, 4, 2, 1, '#639b48'); px(ctx, 8, 5, 2, 1, '#92cb72');
+      }
+      TILES.grass.push(c);
+    }
+
+    // Warm Sunlit Flagstones
+    TILES.stone = (() => {
+      const { c, ctx } = makeCanvas(TILE, TILE);
+      px(ctx, 0, 0, 16, 16, '#9c9586');
+      px(ctx, 1, 1, 7, 6, '#d8d0c0'); px(ctx, 1, 1, 7, 1, '#eae3d5'); px(ctx, 1, 6, 7, 1, '#bfb6a5');
+      px(ctx, 9, 1, 6, 6, '#cfc7b6'); px(ctx, 9, 1, 6, 1, '#e4ddd0');
+      px(ctx, 1, 8, 5, 7, '#d1c9b8'); px(ctx, 1, 8, 5, 1, '#e5ded0');
+      px(ctx, 7, 8, 8, 7, '#dbd3c3'); px(ctx, 7, 8, 8, 1, '#ede7da'); px(ctx, 7, 14, 8, 1, '#c0b7a6');
+      return c;
+    })();
+
+    // Hardwood Planks Factory (Oak, Maple, Walnut, Ash)
+    const makeWood = (base, light, dark, seam) => {
+      const { c, ctx } = makeCanvas(TILE, TILE);
+      px(ctx, 0, 0, 16, 16, base);
+      for (let y = 0; y < 16; y += 4) {
+        px(ctx, 0, y, 16, 1, light);
+        px(ctx, 0, y + 3, 16, 1, seam);
+        const joint = (y * 3 + 5) % 14;
+        px(ctx, joint, y, 1, 4, seam);
+        px(ctx, (joint + 5) % 13, y + 1, 3, 1, dark);
+      }
+      return c;
+    };
+    TILES.woodOak    = makeWood('#c79663', '#d7a976', '#b58452', '#8f6338');
+    TILES.woodMaple  = makeWood('#d9b17d', '#e6c391', '#c79e6a', '#a37b4b');
+    TILES.woodWalnut = makeWood('#9e724b', '#b0835b', '#8c613c', '#694527');
+    TILES.woodAsh    = makeWood('#b8ae9e', '#c9bfb0', '#a69c8c', '#857b6c');
+
+    // Cream Ceramic Kitchen/Hallway Tiles
+    TILES.ceramic = (() => {
+      const { c, ctx } = makeCanvas(TILE, TILE);
+      px(ctx, 0, 0, 16, 16, '#efe6d5');
+      px(ctx, 0, 0, 8, 8, '#f6efe0'); px(ctx, 8, 8, 8, 8, '#f6efe0');
+      px(ctx, 0, 7, 16, 1, '#d9ceb8'); px(ctx, 7, 0, 1, 16, '#d9ceb8');
+      px(ctx, 0, 15, 16, 1, '#d9ceb8'); px(ctx, 15, 0, 1, 16, '#d9ceb8');
+      px(ctx, 1, 1, 2, 1, '#ffffff'); px(ctx, 9, 9, 2, 1, '#ffffff');
+      return c;
+    })();
+
+    // Checkered Sky-Blue Bathroom Tiles
+    TILES.bath = (() => {
+      const { c, ctx } = makeCanvas(TILE, TILE);
+      px(ctx, 0, 0, 16, 16, '#e8f4fa');
+      px(ctx, 0, 0, 8, 8, '#b5dcf0'); px(ctx, 8, 8, 8, 8, '#b5dcf0');
+      px(ctx, 0, 7, 16, 1, '#9cc7de'); px(ctx, 7, 0, 1, 16, '#9cc7de');
+      px(ctx, 1, 1, 2, 1, '#daf0fc'); px(ctx, 9, 1, 2, 1, '#ffffff');
+      return c;
+    })();
+
+    // Playroom Warm Cork Floor
+    TILES.cork = (() => {
+      const { c, ctx } = makeCanvas(TILE, TILE);
+      px(ctx, 0, 0, 16, 16, '#e5cc99');
+      px(ctx, 2, 3, 2, 1, '#d4b881'); px(ctx, 10, 6, 2, 1, '#f0daac');
+      px(ctx, 6, 12, 2, 1, '#d4b881'); px(ctx, 13, 13, 1, 1, '#c4a46c');
+      return c;
+    })();
+
+    // Playground Wind-Rippled Sand
+    TILES.sand = (() => {
+      const { c, ctx } = makeCanvas(TILE, TILE);
+      px(ctx, 0, 0, 16, 16, '#ebd29d');
+      px(ctx, 2, 4, 4, 1, '#f5e1b5'); px(ctx, 9, 10, 5, 1, '#f5e1b5');
+      px(ctx, 4, 13, 3, 1, '#d9be86'); px(ctx, 12, 3, 2, 1, '#d9be86');
+      return c;
+    })();
+
+    // BBQ Timber Decking
+    TILES.deck = (() => {
+      const { c, ctx } = makeCanvas(TILE, TILE);
+      px(ctx, 0, 0, 16, 16, '#b07b4f');
+      for (let y = 0; y < 16; y += 4) {
+        px(ctx, 0, y, 16, 1, '#c48f62');
+        px(ctx, 0, y + 3, 16, 1, '#7a4f2d');
+        px(ctx, 2, y + 1, 1, 1, '#5c3a1e'); px(ctx, 13, y + 1, 1, 1, '#5c3a1e');
+      }
+      return c;
+    })();
+  }
+
+  /* ============================================================================
+   * 4. 2.5D OBLIQUE FURNITURE & OUTDOOR PROP SPRITE BAKERY
+   * ============================================================================ */
+  const PROP_CACHE = new Map();
+  function getPropSprite(kind, wTiles, hTiles) {
+    const key = `${kind}_${wTiles}_${hTiles}`;
+    if (PROP_CACHE.has(key)) return PROP_CACHE.get(key);
+
+    // oy = upward vertical overhang so 2.5D silhouettes rise cleanly above footprint
+    const oy = (kind === 'swing' || kind === 'slide' || kind === 'tv' || kind === 'wardrobe' ||
+                kind === 'fridge' || kind === 'cathouse' || kind === 'coop' || kind === 'desk' ||
+                kind === 'bbq') ? 10 : (kind === 'double_bed' || kind === 'single_bed' || kind === 'sofa' ? 6 : 4);
+    const pw = wTiles * TILE;
+    const ph = hTiles * TILE + oy;
+    const { c, ctx } = makeCanvas(pw, ph);
+    const O = '#241914'; // Crisp dark outline
+
+    // Soft grounded shadow
+    if (kind !== 'train') {
+      px(ctx, 2, ph - 3, pw - 4, 3, 'rgba(20, 14, 10, 0.24)');
+    }
+
+    if (kind === 'double_bed') {
+      // Headboard with corner finials
+      px(ctx, 2, 0, 3, 8, O); px(ctx, 3, 1, 1, 6, '#9c683d');
+      px(ctx, pw - 5, 0, 3, 8, O); px(ctx, pw - 4, 1, 1, 6, '#9c683d');
+      px(ctx, 3, 2, pw - 6, 8, O); px(ctx, 4, 3, pw - 8, 6, '#875731'); px(ctx, 5, 4, pw - 10, 2, '#a87246');
+      // Mattress & frame
+      px(ctx, 2, 9, pw - 4, ph - 12, O);
+      px(ctx, 3, 10, pw - 6, ph - 15, '#fff8eb');
+      // Two fluffy pillows
+      px(ctx, 5, 11, 17, 9, '#d6cbb8'); px(ctx, 6, 11, 15, 7, '#ffffff');
+      px(ctx, pw - 22, 11, 17, 9, '#d6cbb8'); px(ctx, pw - 21, 11, 15, 7, '#ffffff');
+      // Cozy rose duvet + folded top hem + knit foot throw
+      px(ctx, 3, 21, pw - 6, ph - 26, '#d16d7e');
+      px(ctx, 3, 21, pw - 6, 4, '#f0a6b2');
+      px(ctx, 3, ph - 13, pw - 6, 5, '#b84f62');
+      px(ctx, 3, ph - 12, pw - 6, 1, '#e68c9b');
+      // 2.5D Wooden footboard & legs
+      px(ctx, 2, ph - 7, pw - 4, 5, O);
+      px(ctx, 3, ph - 6, pw - 6, 3, '#7a4d2a');
+      px(ctx, 3, ph - 3, 4, 3, O); px(ctx, pw - 7, ph - 3, 4, 3, O);
+    } else if (kind === 'single_bed' || kind === 'single_bed_green') {
+      const col = kind === 'single_bed_green' ? '#5ea86b' : '#578fd1';
+      const lit = kind === 'single_bed_green' ? '#8fd19a' : '#8cb8ed';
+      const drk = kind === 'single_bed_green' ? '#40804c' : '#3a6ca6';
+      px(ctx, 2, 1, pw - 4, 8, O); px(ctx, 3, 2, pw - 6, 6, '#875731');
+      px(ctx, 2, 8, pw - 4, ph - 11, O);
+      px(ctx, 3, 9, pw - 6, ph - 14, '#fff8eb');
+      px(ctx, 6, 10, pw - 12, 8, '#ffffff');
+      px(ctx, 3, 19, pw - 6, ph - 24, col);
+      px(ctx, 3, 19, pw - 6, 4, lit);
+      px(ctx, 3, ph - 11, pw - 6, 4, drk);
+      // Cute star / stripe detail
+      px(ctx, 9, 26, 2, 2, '#ffe785'); px(ctx, 18, 30, 2, 2, '#ffe785');
+      px(ctx, 2, ph - 6, pw - 4, 4, O); px(ctx, 3, ph - 5, pw - 6, 2, '#7a4d2a');
+    } else if (kind === 'crib') {
+      px(ctx, 2, 2, pw - 4, ph - 4, O);
+      px(ctx, 3, 3, pw - 6, ph - 6, '#e6c391');
+      px(ctx, 5, 5, pw - 10, ph - 12, '#fff8eb');
+      px(ctx, 5, 13, pw - 10, ph - 20, '#8cc8f5');
+      for (let x = 5; x < pw - 5; x += 4) px(ctx, x, ph - 8, 2, 6, '#a37243');
+    } else if (kind === 'wardrobe') {
+      px(ctx, 1, 1, pw - 2, ph - 3, O);
+      px(ctx, 2, 2, pw - 4, 8, '#a87246'); // Top plane
+      px(ctx, 2, 10, pw - 4, ph - 14, '#875731'); // Front doors
+      px(ctx, Math.floor(pw / 2), 10, 1, ph - 14, O);
+      px(ctx, Math.floor(pw / 2) - 4, 19, 2, 4, '#f0c869');
+      px(ctx, Math.floor(pw / 2) + 3, 19, 2, 4, '#f0c869');
+      px(ctx, 2, ph - 5, pw - 4, 2, '#5c381c');
+    } else if (kind === 'dresser') {
+      px(ctx, 1, 2, pw - 2, ph - 4, O);
+      px(ctx, 2, 3, pw - 4, 5, '#b57e4e');
+      px(ctx, 2, 8, pw - 4, ph - 11, '#8c5a32');
+      px(ctx, 4, 10, pw - 8, 3, '#a66e41');
+      px(ctx, Math.floor(pw / 2) - 1, 11, 2, 1, '#f0c869');
+      // Little tabletop lamp
+      px(ctx, 5, 0, 5, 4, '#ffe599'); px(ctx, 7, 4, 1, 2, '#6b472f');
+    } else if (kind === 'bathtub') {
+      px(ctx, 1, 2, pw - 2, ph - 4, O);
+      px(ctx, 2, 3, pw - 4, ph - 6, '#e6f2f7');
+      px(ctx, 5, 6, pw - 10, ph - 13, '#8fd1ed');
+      px(ctx, 6, 7, pw - 12, 3, '#c7ecfc');
+      px(ctx, Math.floor(pw / 2) - 2, 3, 4, 3, '#9aa8b0'); // Faucet
+      px(ctx, 2, ph - 6, pw - 4, 3, '#c0d4de'); // 2.5D front apron
+    } else if (kind === 'vanity') {
+      px(ctx, 1, 2, pw - 2, ph - 4, O);
+      px(ctx, 2, 3, pw - 4, 12, '#eef5f7'); // Countertop
+      px(ctx, 6, 5, 12, 7, '#a8d9ed'); px(ctx, pw - 18, 5, 12, 7, '#a8d9ed');
+      px(ctx, 2, 15, pw - 4, ph - 18, '#b58457'); // Cabinet front
+      px(ctx, Math.floor(pw / 2), 15, 1, ph - 18, O);
+      px(ctx, Math.floor(pw / 2) - 3, 19, 2, 2, '#f0c869');
+      px(ctx, Math.floor(pw / 2) + 2, 19, 2, 2, '#f0c869');
+    } else if (kind === 'toilet') {
+      px(ctx, 2, 2, pw - 4, 9, O); px(ctx, 3, 3, pw - 6, 7, '#ffffff');
+      px(ctx, 3, 11, pw - 6, 12, O); px(ctx, 4, 12, pw - 8, 9, '#f0f6f8');
+      px(ctx, 5, 14, pw - 10, 5, '#cbe5f0');
+    } else if (kind === 'desk') {
+      // 2.5D WFH Desk + Dual Glowing Monitors
+      px(ctx, 1, 10, pw - 2, ph - 13, O);
+      px(ctx, 2, 11, pw - 4, 14, '#b88252'); // Desk surface
+      px(ctx, 2, 25, pw - 4, ph - 29, '#855732'); // Desk front panel
+      px(ctx, 3, ph - 6, 4, 4, O); px(ctx, pw - 7, ph - 6, 4, 4, O);
+      // Dual Monitors standing upright above desk
+      px(ctx, 6, 2, 16, 12, O); px(ctx, 7, 3, 14, 9, '#3d99c7'); px(ctx, 8, 5, 9, 2, '#a8e6ff'); px(ctx, 13, 14, 2, 3, O);
+      px(ctx, 25, 2, 16, 12, O); px(ctx, 26, 3, 14, 9, '#4cb87a'); px(ctx, 27, 5, 8, 2, '#c8f7d8'); px(ctx, 32, 14, 2, 3, O);
+      // Keyboard & Coffee Mug
+      px(ctx, 14, 18, 16, 4, '#2e343b'); px(ctx, 15, 19, 14, 2, '#6c7785');
+      px(ctx, 37, 17, 4, 4, '#ffffff'); px(ctx, 38, 18, 2, 2, '#6b4226');
+    } else if (kind === 'toy_shelf') {
+      px(ctx, 1, 2, pw - 2, ph - 4, O);
+      px(ctx, 2, 3, pw - 4, ph - 6, '#c7925b');
+      px(ctx, 4, 5, 11, 8, '#e3645b'); px(ctx, 18, 5, 11, 8, '#5ea86b'); px(ctx, 32, 5, 11, 8, '#578fd1');
+    } else if (kind === 'study_desk') {
+      px(ctx, 1, 4, pw - 2, ph - 7, O);
+      px(ctx, 2, 5, pw - 4, 13, '#c7925b');
+      px(ctx, 2, 18, pw - 4, ph - 22, '#916036');
+      px(ctx, 6, 7, 12, 8, '#ffffff'); px(ctx, 7, 9, 9, 1, '#7a9ec2'); // Open notebook
+      px(ctx, 24, 6, 8, 9, '#e3645b'); // Storybook
+    } else if (kind === 'kitchen_counter') {
+      px(ctx, 1, 2, pw - 2, ph - 4, O);
+      px(ctx, 2, 3, pw - 4, 16, '#ebe3d3'); // Countertop
+      px(ctx, 2, 19, pw - 4, ph - 22, '#b37d4e'); // Wood cabinets
+      for (let x = 16; x < pw - 6; x += 16) px(ctx, x, 19, 1, ph - 22, '#6b4527');
+      // Sink (left)
+      px(ctx, 8, 5, 18, 11, '#8c99a3'); px(ctx, 10, 7, 14, 7, '#a8d9ed'); px(ctx, 16, 4, 3, 3, '#dce4e8');
+      // Cutting board (mid)
+      px(ctx, 34, 6, 12, 9, '#d6a469'); px(ctx, 37, 8, 4, 4, '#5ea86b');
+      // 4-Burner Stove (right)
+      px(ctx, pw - 36, 4, 30, 14, '#2d3238');
+      px(ctx, pw - 32, 6, 8, 5, '#4b535c'); px(ctx, pw - 20, 6, 8, 5, '#4b535c');
+      px(ctx, pw - 32, 12, 8, 5, '#4b535c'); px(ctx, pw - 20, 12, 8, 5, '#e86f38'); // Active burner + pot
+      px(ctx, pw - 21, 9, 10, 7, '#c7cfd6'); px(ctx, pw - 20, 10, 8, 4, '#f0a643');
+    } else if (kind === 'fridge') {
+      px(ctx, 2, 1, pw - 4, ph - 3, O);
+      px(ctx, 3, 2, pw - 6, 6, '#eef5f7');
+      px(ctx, 3, 8, pw - 6, ph - 12, '#d5e4eb');
+      px(ctx, Math.floor(pw / 2), 8, 1, ph - 12, '#8fa3ad');
+      px(ctx, Math.floor(pw / 2) - 4, 14, 2, 8, '#6e7e87');
+      px(ctx, Math.floor(pw / 2) + 3, 14, 2, 8, '#6e7e87');
+      px(ctx, 6, 12, 4, 4, '#e3645b'); // Cute fridge magnet
+    } else if (kind === 'dining_table') {
+      // Chairs tucked along north & south edges
+      const cols = Math.max(2, wTiles);
+      for (let i = 0; i < cols; i++) {
+        const cx = i * TILE + 3;
+        px(ctx, cx, 0, 10, 6, O); px(ctx, cx + 1, 1, 8, 4, '#a87246');
+        px(ctx, cx, ph - 8, 10, 6, O); px(ctx, cx + 1, ph - 7, 8, 4, '#a87246');
+      }
+      // Tabletop & 2.5D apron
+      px(ctx, 1, 6, pw - 2, ph - 14, O);
+      px(ctx, 2, 7, pw - 4, ph - 20, '#b57b48');
+      px(ctx, 2, ph - 13, pw - 4, 4, '#7d502b');
+      // Table runner + shared dishes
+      px(ctx, 3, Math.floor(ph / 2) - 4, pw - 6, 7, '#f5ebd6');
+      px(ctx, Math.floor(pw / 2) - 6, Math.floor(ph / 2) - 3, 12, 5, '#e89c38'); // Serving dish
+      px(ctx, 8, 10, 6, 5, '#ffffff'); px(ctx, pw - 14, 10, 6, 5, '#ffffff');
+    } else if (kind === 'sofa') {
+      // 2.5D Plush Blue Family Sofa with Tufted Cushions & Draped Throw Blanket
+      px(ctx, 1, 1, pw - 2, ph - 3, O);
+      px(ctx, 2, 2, pw - 4, 9, '#4c75a6'); // Backrest top
+      px(ctx, 2, 11, pw - 4, ph - 18, '#5f8cc2'); // Seat cushions
+      px(ctx, 2, ph - 8, pw - 4, 5, '#3b5c85'); // Front base
+      // Armrests
+      px(ctx, 1, 5, 7, ph - 10, O); px(ctx, 2, 6, 5, ph - 12, '#4c75a6');
+      px(ctx, pw - 8, 5, 7, ph - 10, O); px(ctx, pw - 7, 6, 5, ph - 12, '#4c75a6');
+      // Cushion seams & throw pillows
+      px(ctx, Math.floor(pw / 3), 11, 1, ph - 19, '#3b5c85');
+      px(ctx, Math.floor(pw * 2 / 3), 11, 1, ph - 19, '#3b5c85');
+      px(ctx, 10, 9, 8, 6, '#f2c95c'); // Yellow throw pillow
+      px(ctx, pw - 19, 9, 9, 13, '#e37b6b'); // Cozy draped throw blanket
+    } else if (kind === 'armchair') {
+      px(ctx, 1, 2, pw - 2, ph - 4, O);
+      px(ctx, 2, 3, pw - 4, ph - 8, '#5f8cc2');
+      px(ctx, 2, ph - 6, pw - 4, 3, '#3b5c85');
+      px(ctx, 4, 8, pw - 8, 6, '#f2c95c');
+    } else if (kind === 'tv') {
+      // Media Console
+      px(ctx, 2, 16, pw - 4, ph - 18, O);
+      px(ctx, 3, 17, pw - 6, 9, '#9e6a3e');
+      px(ctx, 3, 26, pw - 6, ph - 29, '#734a28');
+      // Upright Flatscreen TV
+      px(ctx, 8, 1, pw - 16, 18, O);
+      px(ctx, 10, 3, pw - 20, 14, '#243547');
+      px(ctx, 12, 5, 14, 7, '#64b5e6'); // Bright TV scene
+      px(ctx, 28, 7, 10, 5, '#8fd182');
+      px(ctx, Math.floor(pw / 2) - 5, 19, 10, 3, O); // TV stand
+    } else if (kind === 'train') {
+      // Playroom Wooden Train Table + Mini Red Station
+      px(ctx, 1, 2, pw - 2, ph - 4, O);
+      px(ctx, 2, 3, pw - 4, ph - 6, '#7cb861');
+      // Oval wooden track
+      ctx.strokeStyle = '#c79663'; ctx.lineWidth = 4;
+      ctx.strokeRect(9, 10, pw - 18, ph - 20);
+      ctx.strokeStyle = '#6b472f'; ctx.lineWidth = 1;
+      ctx.strokeRect(7, 8, pw - 14, ph - 16);
+      // Mini station house in center
+      px(ctx, 22, 17, 18, 11, O);
+      px(ctx, 23, 18, 16, 4, '#d9534f');
+      px(ctx, 23, 22, 16, 5, '#fff5de');
+      px(ctx, 29, 24, 4, 3, '#6b472f');
+      // Tiny pond & tree on table
+      px(ctx, 43, 19, 8, 6, '#5ea8e6');
+    } else if (kind === 'slide') {
+      // Tall 2.5D Playground Slide
+      px(ctx, 4, 2, 12, ph - 4, O); px(ctx, 5, 3, 10, ph - 6, '#d9534f'); // Ladder frame
+      for (let y = 6; y < ph - 6; y += 5) px(ctx, 6, y, 8, 2, '#f2c95c');
+      // Diagonal yellow chute
+      for (let i = 0; i < 24; i++) {
+        px(ctx, 14 + i, 4 + Math.floor(i * 1.15), 8, 5, O);
+        px(ctx, 15 + i, 5 + Math.floor(i * 1.15), 6, 3, '#f7c948');
+      }
+    } else if (kind === 'swing') {
+      // Tall 2.5D A-Frame Swing Set (Seats animated separately in renderer)
+      px(ctx, 3, 2, pw - 6, 4, O); px(ctx, 4, 3, pw - 8, 2, '#c94c44'); // Top bar
+      px(ctx, 4, 6, 4, ph - 8, O); px(ctx, 5, 6, 2, ph - 8, '#a63a33'); // Left leg
+      px(ctx, pw - 8, 6, 4, ph - 8, O); px(ctx, pw - 7, 6, 2, ph - 8, '#a63a33'); // Right leg
+    } else if (kind === 'bbq') {
+      // 2.5D Upright Charcoal BBQ Grill
+      px(ctx, 4, 14, 3, ph - 16, O); px(ctx, pw - 7, 14, 3, ph - 16, O); // Legs
+      px(ctx, 2, 4, pw - 4, 13, O);
+      px(ctx, 3, 5, pw - 6, 10, '#363b42');
+      px(ctx, 5, 7, pw - 10, 6, '#222529'); // Grill grates
+      for (let x = 7; x < pw - 7; x += 4) px(ctx, x, 7, 2, 6, '#6e7680');
+      px(ctx, 8, 8, 5, 4, '#d95f38'); px(ctx, 17, 9, 6, 3, '#c74d2e'); // Glowing coals/food
+    } else if (kind === 'picnic') {
+      // Benches
+      px(ctx, 3, 1, pw - 6, 7, O); px(ctx, 4, 2, pw - 8, 5, '#9e683b');
+      px(ctx, 3, ph - 9, pw - 6, 7, O); px(ctx, 4, ph - 8, pw - 8, 5, '#9e683b');
+      // Table
+      px(ctx, 1, 10, pw - 2, ph - 21, O);
+      px(ctx, 2, 11, pw - 4, ph - 26, '#b87d4b');
+      px(ctx, 2, ph - 15, pw - 4, 4, '#7d502b');
+      // BBQ plates & drinks
+      px(ctx, 12, 16, 10, 8, '#ffffff'); px(ctx, 14, 18, 6, 4, '#d95f38');
+      px(ctx, 36, 18, 9, 7, '#e3f7e8'); px(ctx, 38, 20, 5, 3, '#5ea86b');
+    } else if (kind === 'cathouse') {
+      // Pitched-Roof Cozy Cat House
+      px(ctx, 4, 12, pw - 8, ph - 14, O);
+      px(ctx, 5, 13, pw - 10, ph - 16, '#d19860');
+      // Pitched terracotta roof
+      for (let i = 0; i < 11; i++) {
+        px(ctx, 1 + i, 12 - i, pw - 2 - i * 2, 2, i < 2 ? O : '#c95f49');
+      }
+      // Arched cat door
+      px(ctx, 11, ph - 13, 10, 11, '#261a14');
+      px(ctx, 12, ph - 14, 8, 2, '#261a14');
+    } else if (kind === 'coop') {
+      // Pitched-Roof Wooden Chicken Coop
+      px(ctx, 3, 12, pw - 6, ph - 14, O);
+      px(ctx, 4, 13, pw - 8, ph - 16, '#b87d4b');
+      for (let i = 0; i < 11; i++) {
+        px(ctx, 1 + i, 12 - i, pw - 2 - i * 2, 2, i < 2 ? O : '#9c4536');
+      }
+      px(ctx, 8, ph - 13, 10, 11, '#261a14'); // Coop door
+      px(ctx, 24, 18, 16, 10, '#3a424a'); // Wire mesh window
+      for (let x = 26; x < 39; x += 4) px(ctx, x, 18, 1, 10, '#b5c2cc');
+    } else if (kind === 'car') {
+      // Sleek 2.5D Oblique Family Sedan
+      px(ctx, 4, 3, pw - 8, ph - 6, O);
+      px(ctx, 5, 4, pw - 10, ph - 8, '#dce3ea'); // Pearl silver body
+      px(ctx, 7, 14, pw - 14, 34, '#c2ccd6'); // Roof cabin
+      px(ctx, 8, 10, pw - 16, 9, '#4a7596'); // Rear window
+      px(ctx, 9, 11, 8, 3, '#8ac3eb'); // Glass sheen
+      px(ctx, 8, 44, pw - 16, 11, '#4a7596'); // Front windshield
+      px(ctx, 9, 46, 10, 4, '#8ac3eb');
+      // Headlights & Taillights
+      px(ctx, 6, ph - 8, 7, 3, '#ffe785'); px(ctx, pw - 13, ph - 8, 7, 3, '#ffe785');
+      px(ctx, 6, 4, 7, 3, '#d9534f'); px(ctx, pw - 13, 4, 7, 3, '#d9534f');
+      // Wheel arches
+      px(ctx, 2, 12, 3, 11, '#1e2226'); px(ctx, pw - 5, 12, 3, 11, '#1e2226');
+      px(ctx, 2, ph - 22, 3, 11, '#1e2226'); px(ctx, pw - 5, ph - 22, 3, 11, '#1e2226');
+    } else if (kind === 'bike') {
+      px(ctx, 4, 10, 7, 7, O); px(ctx, 5, 11, 5, 5, '#b8c4cc');
+      px(ctx, pw - 11, 10, 7, 7, O); px(ctx, pw - 10, 11, 5, 5, '#b8c4cc');
+      px(ctx, 8, 8, pw - 16, 3, '#d9534f');
+      px(ctx, 11, 5, 5, 2, '#2b211a');
+    } else if (kind === 'clothesline') {
+      px(ctx, 2, 3, 3, ph - 5, O); px(ctx, pw - 5, 3, 3, ph - 5, O);
+      px(ctx, 4, 5, pw - 8, 1, '#5c544d');
+      px(ctx, 9, 6, 8, 8, '#f08a9b'); px(ctx, 20, 6, 8, 9, '#64b5e6'); px(ctx, 31, 6, 8, 7, '#f7d354');
+    }
+
+    const res = { canvas: c, oy };
+    PROP_CACHE.set(key, res);
+    return res;
+  }
+
+  /* ============================================================================
+   * 5. EXPRESSIVE 4-DIRECTIONAL CHIBI HUMAN & ANIMAL SPRITES (WITH HANDS & LEGS)
+   * ============================================================================ */
+  function drawHead(ctx, ent, cx, hy, bob, dir) {
+    const isSide = dir === 'left' || dir === 'right';
+    const flip = dir === 'left' ? -1 : 1;
+    const isUp = dir === 'up';
+    const isElder = ent.age >= 55;
+    const hair = ent.hair || '#261b14';
+    const skin = ent.skin || '#f2c7a5';
+
+    // Outer head silhouette
+    px(ctx, cx - 5, hy + bob, 10, 10, '#1e1612');
+    px(ctx, cx - 4, hy + 1 + bob, 8, 8, ent.hijab ? ent.hijab : skin);
+
+    if (ent.hijab) {
+      // Hijab wrap & side drape
+      px(ctx, cx - 5, hy + 1 + bob, 10, 8, ent.hijab);
+      px(ctx, cx - 4, hy + 1 + bob, 8, 2, 'rgba(255,255,255,0.22)');
+      if (!isUp) {
+        if (isSide) {
+          px(ctx, flip > 0 ? cx - 1 : cx - 4, hy + 3 + bob, 5, 6, skin);
+        } else {
+          px(ctx, cx - 3, hy + 3 + bob, 6, 6, skin);
+        }
+      }
+    } else {
+      // Hair cap
+      px(ctx, cx - 5, hy + bob, 10, isUp ? 9 : 4, hair);
+      if (ent.pigtails) {
+        px(ctx, cx - 7, hy + 2 + bob, 2, 4, hair);
+        px(ctx, cx + 5, hy + 2 + bob, 2, 4, hair);
+      }
+      if (ent.kopiah) {
+        px(ctx, cx - 4, hy - 1 + bob, 8, 3, '#ffffff');
+        px(ctx, cx - 4, hy + 1 + bob, 8, 1, '#d8d8d8');
+      }
+      if (isSide && !isUp) {
+        px(ctx, flip > 0 ? cx - 5 : cx + 1, hy + 2 + bob, 4, 6, hair);
+      }
+    }
+
+    // Face eyes, natural blink & glasses
+    if (!isUp) {
+      const blink = ((Math.floor(performance.now() / 160) + ent.id.length * 7) % 29) === 0;
+      const eyeY = hy + 5 + bob;
+      if (isSide) {
+        const ex = flip > 0 ? cx + 2 : cx - 3;
+        if (!blink) {
+          px(ctx, ex, eyeY, 1, 2, '#1a1412');
+          px(ctx, ex, eyeY, 1, 1, '#ffffff');
+        } else {
+          px(ctx, ex, eyeY + 1, 2, 1, '#1a1412');
+        }
+        if (ent.glasses) px(ctx, ex - 1, eyeY, 3, 2, 'rgba(40,60,90,0.6)');
+      } else {
+        if (!blink) {
+          px(ctx, cx - 2, eyeY, 1, 2, '#1a1412');
+          px(ctx, cx + 1, eyeY, 1, 2, '#1a1412');
+          px(ctx, cx - 2, eyeY, 1, 1, '#ffffff');
+          px(ctx, cx + 1, eyeY, 1, 1, '#ffffff');
+        } else {
+          px(ctx, cx - 2, eyeY + 1, 2, 1, '#1a1412');
+          px(ctx, cx + 1, eyeY + 1, 2, 1, '#1a1412');
+        }
+        // Subtle rosy cheeks
+        px(ctx, cx - 3, eyeY + 2, 1, 1, 'rgba(235,120,120,0.45)');
+        px(ctx, cx + 2, eyeY + 2, 1, 1, 'rgba(235,120,120,0.45)');
+        if (ent.glasses) {
+          px(ctx, cx - 3, eyeY, 3, 2, 'rgba(28,38,52,0.55)');
+          px(ctx, cx + 0, eyeY, 3, 2, 'rgba(28,38,52,0.55)');
+          px(ctx, cx - 1, eyeY, 2, 1, '#1e1612');
+        }
+        if (isElder && ent.gender === 'M') {
+          px(ctx, cx - 2, eyeY + 2, 4, 1, '#cfd4d8'); // Elder mustache
+        }
+      }
+    }
+  }
+
+  function drawHumanSprite(ctx, ent, wx, wy, animTime) {
+    const cx = Math.round(wx);
+    const cy = Math.round(wy);
+    const dir = ent.dir || 'down';
+    const isMoving = ent.path && ent.path.length > 0;
+    const isChild = ent.isChild || ent.isBaby;
+    const step = isMoving ? Math.sin(animTime * 11) : 0;
+    const bob = isMoving ? (Math.abs(step) > 0.5 ? -1 : 0) : (Math.sin(animTime * 2.5 + ent.id.length) > 0.7 ? -1 : 0);
+    const skin = ent.skin || '#f2c7a5';
+    const shirt = ent.shirt || '#3a6ea5';
+    const pants = ent.pants || '#334152';
+
+    ctx.save();
+
+    // Actual Lying-Down Tucked-In Sleep Pose
+    if (ent.pose === 'sleep') {
+      px(ctx, cx - 5, cy - 12, 10, 10, '#1e1612');
+      drawHead(ctx, ent, cx, cy - 12, 0, 'down');
+      // Closed sleeping eyes
+      px(ctx, cx - 2, cy - 6, 2, 1, '#1e1612');
+      px(ctx, cx + 1, cy - 6, 2, 1, '#1e1612');
+      // Tucked hands resting over blanket edge
+      px(ctx, cx - 4, cy - 2, 2, 2, skin);
+      px(ctx, cx + 2, cy - 2, 2, 2, skin);
+      ctx.restore();
+      return;
+    }
+
+    // Swimming Pose (Upper torso & splashing arms above waterline)
+    if (ent.pose === 'swim') {
+      const wave = Math.round(Math.sin(animTime * 5 + ent.id.length));
+      px(ctx, cx - 7, cy - 4 + wave, 14, 3, 'rgba(210, 245, 255, 0.75)');
+      px(ctx, cx - 6, cy - 9 + wave, 12, 5, '#1e1612');
+      px(ctx, cx - 5, cy - 8 + wave, 10, 4, shirt);
+      // Swimming hands paddling
+      px(ctx, cx - 8, cy - 7 + wave, 3, 2, skin);
+      px(ctx, cx + 5, cy - 7 - wave, 3, 2, skin);
+      drawHead(ctx, ent, cx, cy - 18, wave, dir);
+      ctx.restore();
+      return;
+    }
+
+    // Ground Contact Shadow
+    px(ctx, cx - 5, cy - 2, 10, 4, 'rgba(20, 14, 10, 0.28)');
+
+    const bodyH = isChild ? 6 : 8;
+    const legH  = ent.pose === 'sit' ? 2 : (isChild ? 4 : 5);
+    const torsoY = cy - legH - bodyH + bob;
+    const headY  = torsoY - 9;
+
+    // Legs & Shoes
+    const leftLegOff  = isMoving ? Math.round(step * 2) : 0;
+    const rightLegOff = isMoving ? Math.round(-step * 2) : 0;
+    if (ent.pose === 'sit') {
+      px(ctx, cx - 4, cy - 4, 3, 3, pants); px(ctx, cx + 1, cy - 4, 3, 3, pants);
+      px(ctx, cx - 4, cy - 1, 3, 2, '#2b211a'); px(ctx, cx + 1, cy - 1, 3, 2, '#2b211a');
+    } else if (dir === 'left' || dir === 'right') {
+      px(ctx, cx - 2 + leftLegOff, cy - legH, 3, legH - 1, pants);
+      px(ctx, cx - 2 + leftLegOff, cy - 2, 3, 2, '#2b211a');
+      px(ctx, cx - 1 + rightLegOff, cy - legH, 3, legH - 1, pants);
+      px(ctx, cx - 1 + rightLegOff, cy - 2, 3, 2, '#2b211a');
+    } else {
+      px(ctx, cx - 4, cy - legH + Math.min(0, leftLegOff), 3, legH - 1, pants);
+      px(ctx, cx - 4, cy - 2 + Math.min(0, leftLegOff), 3, 2, '#2b211a');
+      px(ctx, cx + 1, cy - legH + Math.min(0, rightLegOff), 3, legH - 1, pants);
+      px(ctx, cx + 1, cy - 2 + Math.min(0, rightLegOff), 3, 2, '#2b211a');
+    }
+
+    // Torso & Shirt
+    const tw = (dir === 'left' || dir === 'right') ? 7 : 10;
+    px(ctx, cx - Math.floor(tw / 2) - 1, torsoY - 1, tw + 2, bodyH + 2, '#1e1612');
+    px(ctx, cx - Math.floor(tw / 2), torsoY, tw, bodyH, shirt);
+    px(ctx, cx - 1, torsoY, 2, 2, 'rgba(255,255,255,0.35)'); // Collar highlight
+
+    // Distinct Arms & Hands (with Interactive Action Poses!)
+    const swing = isMoving ? Math.round(step * 2) : 0;
+    const actPulse = Math.round(Math.sin(animTime * 9));
+    if (ent.pose === 'work' || ent.pose === 'cook') {
+      // Typing / Stirring raised hands
+      px(ctx, cx - 6, torsoY + 1 + actPulse, 2, 4, shirt);
+      px(ctx, cx - 6, torsoY + 4 + actPulse, 2, 2, skin);
+      px(ctx, cx + 4, torsoY + 1 - actPulse, 2, 4, shirt);
+      px(ctx, cx + 4, torsoY + 4 - actPulse, 2, 2, skin);
+    } else if (ent.pose === 'eat') {
+      // Holding a small plate & lifting hand
+      px(ctx, cx - 6, torsoY + 1, 2, 4, shirt); px(ctx, cx - 6, torsoY + 4, 2, 2, skin);
+      px(ctx, cx + 4, torsoY + actPulse, 2, 4, shirt); px(ctx, cx + 4, torsoY + 3 + actPulse, 2, 2, skin);
+      px(ctx, cx - 3, torsoY + 4, 6, 2, '#ffffff');
+    } else if (ent.pose === 'pet' || ent.pose === 'play') {
+      px(ctx, cx - 6, torsoY + 2, 2, 4, shirt); px(ctx, cx - 6, torsoY + 6 + actPulse, 2, 2, skin);
+      px(ctx, cx + 4, torsoY + 2, 2, 4, shirt); px(ctx, cx + 4, torsoY + 6 - actPulse, 2, 2, skin);
+    } else if (dir === 'left' || dir === 'right') {
+      px(ctx, cx - 1 + swing, torsoY + 1, 3, 4, shirt);
+      px(ctx, cx - 1 + swing, torsoY + 5, 2, 2, skin);
+    } else {
+      // Front / Back left & right arms + skin hands
+      px(ctx, cx - 7, torsoY + 1 + swing, 2, 4, shirt);
+      px(ctx, cx - 7, torsoY + 5 + swing, 2, 2, skin);
+      px(ctx, cx + 5, torsoY + 1 - swing, 2, 4, shirt);
+      px(ctx, cx + 5, torsoY + 5 - swing, 2, 2, skin);
+    }
+
+    drawHead(ctx, ent, cx, headY, 0, dir);
+    ctx.restore();
+  }
+
+  function drawAnimalSprite(ctx, ent, wx, wy, animTime) {
+    const cx = Math.round(wx);
+    const cy = Math.round(wy);
+    const isMoving = ent.path && ent.path.length > 0;
+    const step = isMoving ? Math.round(Math.sin(animTime * 12)) : 0;
+    const flip = ent.dir === 'left' ? -1 : 1;
+
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.scale(flip, 1);
+
+    if (ent.species === 'cat') {
+      // Tamtam (Orange Tabby with 4 Stepping White-Socked Paws)
+      px(ctx, -6, -2, 12, 3, 'rgba(20,14,10,0.22)');
+      // 4 legs + white paws
+      px(ctx, -5 + step, -4, 2, 3, '#d97a2b'); px(ctx, -5 + step, -1, 2, 1, '#ffffff');
+      px(ctx, -2 - step, -4, 2, 3, '#c7691e'); px(ctx, -2 - step, -1, 2, 1, '#ffffff');
+      px(ctx,  2 - step, -4, 2, 3, '#d97a2b'); px(ctx,  2 - step, -1, 2, 1, '#ffffff');
+      px(ctx,  4 + step, -4, 2, 3, '#c7691e'); px(ctx,  4 + step, -1, 2, 1, '#ffffff');
+      // Body & wagging tail
+      px(ctx, -6, -9, 12, 6, '#1e1612');
+      px(ctx, -5, -8, 10, 4, '#eb8c38');
+      px(ctx, -3, -8, 2, 2, '#b85c14'); px(ctx, 1, -8, 2, 2, '#b85c14');
+      const wag = Math.round(Math.sin(animTime * 5));
+      px(ctx, -8, -11 + wag, 3, 4, '#eb8c38');
+      // Head & Ears
+      px(ctx, 2, -13, 7, 6, '#1e1612');
+      px(ctx, 3, -12, 5, 4, '#eb8c38');
+      px(ctx, 3, -14, 2, 2, '#eb8c38'); px(ctx, 6, -14, 2, 2, '#eb8c38');
+      px(ctx, 6, -11, 1, 1, '#1a1412');
+    } else if (ent.species === 'chicken') {
+      // Ciken (White Hen with 2 Stepping Orange Claws + Flapping Wing)
+      px(ctx, -4, -2, 9, 3, 'rgba(20,14,10,0.22)');
+      px(ctx, -2 + step, -4, 1, 3, '#e88b25'); px(ctx, -2 + step, -1, 2, 1, '#e88b25');
+      px(ctx,  1 - step, -4, 1, 3, '#e88b25'); px(ctx,  1 - step, -1, 2, 1, '#e88b25');
+      px(ctx, -5, -10, 10, 7, '#1e1612');
+      px(ctx, -4, -9, 8, 5, '#ffffff');
+      const flap = Math.sin(animTime * 7) > 0.7 ? -1 : 0;
+      px(ctx, -3, -7 + flap, 4, 3, '#e0dcd5'); // Wing
+      px(ctx, 2, -13, 3, 2, '#d9453f'); // Red comb
+      px(ctx, 5, -9, 3, 2, '#f59c24'); // Beak
+      px(ctx, 3, -10, 1, 1, '#1a1412');
+    } else {
+      // Kwek Kwek (Duck with 2 Webbed Orange Feet + Side Wing)
+      if (ent.inWater) {
+        px(ctx, -7, -3, 14, 3, 'rgba(210, 245, 255, 0.75)');
+      } else {
+        px(ctx, -5, -2, 10, 3, 'rgba(20,14,10,0.22)');
+        px(ctx, -2 + step, -4, 2, 3, '#f58c24');
+        px(ctx,  1 - step, -4, 2, 3, '#f58c24');
+      }
+      px(ctx, -6, -9, 11, 6, '#1e1612');
+      px(ctx, -5, -8, 9, 4, '#fffdf5');
+      px(ctx, -3, -7, 4, 2, '#e8e0cc'); // Wing
+      px(ctx, 1, -12, 5, 5, '#1e1612');
+      px(ctx, 2, -11, 3, 3, '#fffdf5');
+      px(ctx, 5, -9, 4, 2, '#f58c24'); // Orange bill
+      px(ctx, 3, -10, 1, 1, '#1a1412');
+    }
+    ctx.restore();
+  }
+
+  // Live Mini Pixel-Art Portrait Generator (Cached DataURL for Roster, Needs & Pill)
+  const PORTRAIT_CACHE = new Map();
+  function getPortraitDataURL(ent) {
+    const key = `${ent.id}_${ent.isBaby ? 'b' : 'a'}`;
+    if (PORTRAIT_CACHE.has(key)) return PORTRAIT_CACHE.get(key);
+    const { c, ctx: pctx } = makeCanvas(20, 20);
+    px(pctx, 0, 0, 20, 20, '#f7efdc');
+    px(pctx, 0, 15, 20, 5, '#e8dcc0');
+    if (ent.isAnimal) {
+      drawAnimalSprite(pctx, { ...ent, dir: 'right', path: [], inWater: false }, 10, 17, 0);
+    } else {
+      px(pctx, 4, 14, 12, 6, '#241812');
+      px(pctx, 5, 15, 10, 5, ent.shirt || '#3a6ea5');
+      px(pctx, 8, 15, 4, 2, 'rgba(255,255,255,0.45)');
+      drawHead(pctx, ent, 10, 3, 0, 'down');
+    }
+    const url = c.toDataURL();
+    PORTRAIT_CACHE.set(key, url);
+    return url;
+  }
+
+  /* ============================================================================
+   * 6. AUTHORITATIVE PHASE MAPS (P1–P4) WITH EXACT PHASE 4 COORDINATES (70×50)
+   * ============================================================================ */
+  function buildPhaseMap(phase) {
+    if (phase === 1) {
+      return {
+        phase: 1, W: 26, H: 22,
+        houseRect: { x: 3, y: 3, w: 16, h: 14 },
+        frontGate: { x: 11, y: 20, w: 2, h: 2 },
+        rooms: [
+          { id: 'Z01', name: 'Starter Studio', x: 4, y: 4, w: 14, h: 12, floor: 'woodOak', wallTint: '#f5ebd6' },
+          { id: 'Z02', name: 'Bathroom', x: 4, y: 11, w: 5, h: 5, floor: 'bath', wallTint: '#dff0f7' }
+        ],
+        outdoorZones: [
+          { id: 'Z13', name: 'Front Yard', x: 4, y: 16, w: 14, h: 4, floor: 'grass' }
+        ],
+        walls: [
+          { x: 3, y: 3, w: 16, h: 1 }, { x: 3, y: 16, w: 16, h: 1 },
+          { x: 3, y: 3, w: 1, h: 14 }, { x: 18, y: 3, w: 1, h: 14 },
+          { x: 4, y: 10, w: 6, h: 1 }, { x: 9, y: 10, w: 1, h: 6 }
+        ],
+        doors: [
+          { x: 11, y: 16, w: 2, h: 1, style: 'front' },
+          { x: 9, y: 13, w: 1, h: 2, style: 'bath' }
+        ],
+        paths: [{ x: 11, y: 17, w: 2, h: 5 }],
+        water: [],
+        rugs: [{ x: 5, y: 8, w: 4, h: 2, color: '#e3b3a8', border: '#c48678' }],
+        furniture: [
+          { id: 'f_bed', kind: 'double_bed', x: 5, y: 5, w: 3, h: 3, action: 'sleep', anchor: { x: 4, y: 6 }, slots: [{ x: 6, y: 6 }, { x: 7, y: 6 }] },
+          { id: 'f_kit', kind: 'kitchen_counter', x: 12, y: 4, w: 5, h: 2, action: 'cook', anchor: { x: 14, y: 6 } },
+          { id: 'f_din', kind: 'dining_table', x: 13, y: 8, w: 3, h: 2, action: 'eat', anchor: { x: 14, y: 7 } },
+          { id: 'f_sofa', kind: 'sofa', x: 13, y: 12, w: 4, h: 2, action: 'relax', anchor: { x: 14, y: 11 } },
+          { id: 'f_tub', kind: 'bathtub', x: 4, y: 11, w: 2, h: 3, action: 'bathe', anchor: { x: 6, y: 12 } },
+          { id: 'f_toi', kind: 'toilet', x: 4, y: 14, w: 1, h: 2, action: 'bathe', anchor: { x: 5, y: 14 } },
+          { id: 'f_bike', kind: 'bike', x: 5, y: 18, w: 2, h: 1 },
+          { id: 'f_cloth', kind: 'clothesline', x: 15, y: 18, w: 3, h: 1 }
+        ],
+        trees: [{ x: 1, y: 2, type: 'oak' }, { x: 22, y: 3, type: 'fruit' }, { x: 22, y: 16, type: 'oak' }],
+        lamps: [{ x: 10, y: 19 }, { x: 13, y: 19 }],
+        flowers: [{ x: 4, y: 17, w: 5 }, { x: 14, y: 17, w: 4 }]
+      };
+    }
+
+    if (phase === 2) {
+      return {
+        phase: 2, W: 38, H: 30,
+        houseRect: { x: 3, y: 3, w: 31, h: 20 },
+        frontGate: { x: 17, y: 28, w: 3, h: 2 },
+        rooms: [
+          { id: 'Z01', name: 'Master Bedroom', x: 4, y: 4, w: 12, h: 10, floor: 'woodOak', wallTint: '#f5ebd6' },
+          { id: 'Z02', name: 'Bathroom', x: 4, y: 15, w: 6, h: 7, floor: 'bath', wallTint: '#dff0f7' },
+          { id: 'Z08', name: 'Hallway', x: 17, y: 4, w: 3, h: 18, floor: 'ceramic', wallTint: '#f5ebd6' },
+          { id: 'Z08B', name: 'Corridor', x: 10, y: 18, w: 7, h: 2, floor: 'ceramic', wallTint: '#f5ebd6' },
+          { id: 'Z06', name: 'Living Room', x: 21, y: 4, w: 12, h: 9, floor: 'woodWalnut', wallTint: '#f5ebd6' },
+          { id: 'Z05', name: 'Kitchen & Dining', x: 21, y: 14, w: 12, h: 8, floor: 'ceramic', wallTint: '#f7f1e3' }
+        ],
+        outdoorZones: [
+          { id: 'Z13', name: 'Front Porch & Carport', x: 4, y: 23, w: 29, h: 5, floor: 'stone' }
+        ],
+        walls: [
+          { x: 3, y: 3, w: 31, h: 1 }, { x: 3, y: 22, w: 31, h: 1 },
+          { x: 3, y: 3, w: 1, h: 20 }, { x: 33, y: 3, w: 1, h: 20 },
+          { x: 16, y: 3, w: 1, h: 20 }, { x: 20, y: 3, w: 1, h: 20 },
+          { x: 4, y: 14, w: 12, h: 1 }, { x: 10, y: 15, w: 1, h: 7 }, { x: 21, y: 13, w: 12, h: 1 }
+        ],
+        doors: [
+          { x: 16, y: 11, w: 1, h: 2, style: 'arch' },
+          { x: 10, y: 18, w: 1, h: 2, style: 'bath' },
+          { x: 16, y: 18, w: 1, h: 2, style: 'arch' },
+          { x: 20, y: 8, w: 1, h: 2, style: 'arch' },
+          { x: 20, y: 17, w: 1, h: 2, style: 'arch' },
+          { x: 25, y: 13, w: 3, h: 1, style: 'arch' },
+          { x: 17, y: 22, w: 3, h: 1, style: 'front' }
+        ],
+        paths: [{ x: 17, y: 28, w: 3, h: 2 }],
+        water: [],
+        rugs: [{ x: 5, y: 8, w: 4, h: 3, color: '#e3b3a8', border: '#c48678' }],
+        furniture: [
+          { id: 'f_bed', kind: 'double_bed', x: 5, y: 5, w: 3, h: 3, action: 'sleep', anchor: { x: 4, y: 6 }, slots: [{ x: 6, y: 6 }, { x: 7, y: 6 }] },
+          { id: 'f_ward', kind: 'wardrobe', x: 12, y: 4, w: 3, h: 2, action: 'relax', anchor: { x: 13, y: 6 } },
+          { id: 'f_crib', kind: 'crib', x: 5, y: 10, w: 2, h: 2, action: 'sleep', anchor: { x: 7, y: 10 }, slots: [{ x: 5, y: 10 }] },
+          { id: 'f_tub', kind: 'bathtub', x: 4, y: 15, w: 2, h: 3, action: 'bathe', anchor: { x: 6, y: 16 } },
+          { id: 'f_tv', kind: 'tv', x: 25, y: 4, w: 4, h: 2 },
+          { id: 'f_sofa', kind: 'sofa', x: 25, y: 9, w: 4, h: 2, action: 'relax', anchor: { x: 26, y: 8 } },
+          { id: 'f_kit', kind: 'kitchen_counter', x: 22, y: 14, w: 6, h: 2, action: 'cook', anchor: { x: 24, y: 16 } },
+          { id: 'f_din', kind: 'dining_table', x: 25, y: 18, w: 4, h: 3, action: 'eat', anchor: { x: 26, y: 17 } },
+          { id: 'f_car', kind: 'car', x: 7, y: 23, w: 3, h: 5 }
+        ],
+        trees: [{ x: 1, y: 2, type: 'oak' }, { x: 35, y: 4, type: 'fruit' }, { x: 35, y: 24, type: 'oak' }],
+        lamps: [{ x: 16, y: 28 }, { x: 20, y: 28 }],
+        flowers: [{ x: 4, y: 2, w: 8 }, { x: 22, y: 2, w: 8 }]
+      };
+    }
+
+    if (phase === 3) {
+      return {
+        phase: 3, W: 52, H: 38,
+        houseRect: { x: 3, y: 3, w: 35, h: 31 },
+        frontGate: { x: 19, y: 36, w: 3, h: 2 },
+        rooms: [
+          { id: 'Z01', name: 'Master Bedroom', x: 4, y: 4, w: 14, h: 10, floor: 'woodOak', wallTint: '#f5ebd6' },
+          { id: 'Z02', name: 'Bathroom', x: 4, y: 15, w: 7, h: 8, floor: 'bath', wallTint: '#dff0f7' },
+          { id: 'Z08B', name: 'Corridor', x: 12, y: 21, w: 7, h: 2, floor: 'ceramic', wallTint: '#f5ebd6' },
+          { id: 'Z04', name: "Children's Bedroom", x: 4, y: 24, w: 14, h: 9, floor: 'woodMaple', wallTint: '#e3f0fa' },
+          { id: 'Z08', name: 'Central Hallway', x: 19, y: 4, w: 3, h: 29, floor: 'ceramic', wallTint: '#f5ebd6' },
+          { id: 'Z05', name: 'Kitchen & Dining', x: 23, y: 4, w: 14, h: 11, floor: 'ceramic', wallTint: '#f7f1e3' },
+          { id: 'Z06', name: 'Living Room', x: 23, y: 16, w: 14, h: 17, floor: 'woodWalnut', wallTint: '#f5ebd6' }
+        ],
+        outdoorZones: [
+          { id: 'Z09', name: 'Playground', x: 40, y: 6, w: 10, h: 11, floor: 'sand' },
+          { id: 'Z13', name: 'Front Porch & Carport', x: 4, y: 34, w: 34, h: 3, floor: 'stone' }
+        ],
+        walls: [
+          { x: 3, y: 3, w: 35, h: 1 }, { x: 3, y: 33, w: 35, h: 1 },
+          { x: 3, y: 3, w: 1, h: 31 }, { x: 37, y: 3, w: 1, h: 31 },
+          { x: 18, y: 3, w: 1, h: 31 }, { x: 22, y: 3, w: 1, h: 31 },
+          { x: 4, y: 14, w: 14, h: 1 }, { x: 4, y: 23, w: 14, h: 1 },
+          { x: 11, y: 15, w: 1, h: 8 }, { x: 23, y: 15, w: 14, h: 1 }
+        ],
+        doors: [
+          { x: 18, y: 11, w: 1, h: 2, style: 'arch' },
+          { x: 11, y: 21, w: 1, h: 2, style: 'bath' },
+          { x: 18, y: 21, w: 1, h: 2, style: 'arch' },
+          { x: 18, y: 27, w: 1, h: 2, style: 'arch' },
+          { x: 22, y: 10, w: 1, h: 2, style: 'arch' },
+          { x: 22, y: 20, w: 1, h: 2, style: 'arch' },
+          { x: 27, y: 15, w: 3, h: 1, style: 'arch' },
+          { x: 37, y: 22, w: 1, h: 2, style: 'patio' },
+          { x: 19, y: 33, w: 3, h: 1, style: 'front' }
+        ],
+        paths: [{ x: 38, y: 8, w: 2, h: 26 }, { x: 19, y: 36, w: 3, h: 2 }],
+        water: [],
+        rugs: [
+          { x: 5, y: 8, w: 5, h: 3, color: '#e3b3a8', border: '#c48678' },
+          { x: 6, y: 27, w: 6, h: 3, color: '#8ac5e3', border: '#5c9ec2' }
+        ],
+        furniture: [
+          { id: 'f_bed', kind: 'double_bed', x: 6, y: 4, w: 3, h: 3, action: 'sleep', anchor: { x: 5, y: 6 }, slots: [{ x: 6, y: 5 }, { x: 8, y: 5 }] },
+          { id: 'f_ward', kind: 'wardrobe', x: 12, y: 4, w: 3, h: 2, action: 'relax', anchor: { x: 13, y: 6 } },
+          { id: 'f_tub', kind: 'bathtub', x: 4, y: 15, w: 2, h: 3, action: 'bathe', anchor: { x: 6, y: 16 } },
+          { id: 'f_ibed', kind: 'single_bed', x: 5, y: 24, w: 2, h: 3, action: 'sleep', anchor: { x: 7, y: 25 }, slots: [{ x: 5, y: 25 }] },
+          { id: 'f_hbed', kind: 'single_bed_green', x: 10, y: 24, w: 2, h: 3, action: 'sleep', anchor: { x: 9, y: 25 }, slots: [{ x: 10, y: 25 }] },
+          { id: 'f_toys', kind: 'toy_shelf', x: 14, y: 24, w: 3, h: 1, action: 'play', anchor: { x: 15, y: 25 } },
+          { id: 'f_kit', kind: 'kitchen_counter', x: 24, y: 4, w: 6, h: 2, action: 'cook', anchor: { x: 26, y: 6 } },
+          { id: 'f_din', kind: 'dining_table', x: 27, y: 9, w: 4, h: 3, action: 'eat', anchor: { x: 28, y: 8 } },
+          { id: 'f_tv', kind: 'tv', x: 27, y: 16, w: 4, h: 2 },
+          { id: 'f_sofa', kind: 'sofa', x: 27, y: 21, w: 4, h: 2, action: 'relax', anchor: { x: 28, y: 23 } },
+          { id: 'f_slide', kind: 'slide', x: 42, y: 7, w: 3, h: 2, action: 'play', anchor: { x: 41, y: 8 } },
+          { id: 'f_swing', kind: 'swing', x: 46, y: 7, w: 4, h: 2, action: 'play', anchor: { x: 47, y: 9 } },
+          { id: 'f_cat', kind: 'cathouse', x: 41, y: 20, w: 2, h: 2, action: 'pet', anchor: { x: 41, y: 22 } }
+        ],
+        trees: [{ x: 1, y: 2, type: 'oak' }, { x: 49, y: 2, type: 'fruit' }, { x: 48, y: 31, type: 'oak' }],
+        lamps: [{ x: 18, y: 36 }, { x: 22, y: 36 }],
+        flowers: [{ x: 4, y: 2, w: 10 }, { x: 24, y: 2, w: 10 }]
+      };
+    }
+
+    // PHASE 4 — COMPLETE DREAM HOME (Exact Authoritative 70 × 50 Coordinates)
+    return {
+      phase: 4, W: 70, H: 50,
+      houseRect: { x: 3, y: 3, w: 35, h: 31 },
+      frontGate: { x: 19, y: 47, w: 3, h: 3 },
+      rooms: [
+        { id: 'Z01_MASTER',   name: 'Master Bedroom',     x: 4,  y: 4,  w: 14, h: 10, floor: 'woodOak',    wallTint: '#f5ebd6' },
+        { id: 'Z02_BATH',     name: 'Bathroom',           x: 4,  y: 15, w: 7,  h: 8,  floor: 'bath',       wallTint: '#dff0f7' },
+        { id: 'Z03_OFFICE',   name: "Papa's WFH Office",  x: 12, y: 15, w: 6,  h: 5,  floor: 'woodAsh',    wallTint: '#ebe8df' },
+        { id: 'Z08_CORR',     name: 'Cross-Corridor',     x: 12, y: 21, w: 7,  h: 2,  floor: 'ceramic',    wallTint: '#f5ebd6' },
+        { id: 'Z04_KIDS_BED', name: "Children's Bedroom", x: 4,  y: 24, w: 14, h: 9,  floor: 'woodMaple',  wallTint: '#e3f0fa' },
+        { id: 'Z08_HALLWAY',  name: 'Central Hallway',    x: 19, y: 4,  w: 3,  h: 29, floor: 'ceramic',    wallTint: '#f5ebd6' },
+        { id: 'Z05_KITCHEN',  name: 'Kitchen & Dining',   x: 23, y: 4,  w: 14, h: 11, floor: 'ceramic',    wallTint: '#f7f1e3' },
+        { id: 'Z06_LIVING',   name: 'Living Room',        x: 23, y: 16, w: 14, h: 10, floor: 'woodWalnut', wallTint: '#f5ebd6' },
+        { id: 'Z07_PLAYROOM', name: "Children's Playroom",x: 23, y: 27, w: 14, h: 6,  floor: 'cork',       wallTint: '#fcf2d4' }
+      ],
+      outdoorZones: [
+        { id: 'Z09_PLAYGROUND', name: 'Playground',          x: 41, y: 4,  w: 12, h: 11, floor: 'sand'  },
+        { id: 'Z10_POOL',       name: 'Swimming Pool Deck',  x: 55, y: 4,  w: 12, h: 13, floor: 'stone' },
+        { id: 'Z11_BBQ',        name: 'BBQ & Patio Area',    x: 41, y: 17, w: 12, h: 11, floor: 'deck'  },
+        { id: 'Z12_ANIMALS',    name: 'Animal Area',         x: 41, y: 30, w: 26, h: 15, floor: 'grass' },
+        { id: 'Z13_PORCH',      name: 'Front Porch & Carport', x: 4, y: 34, w: 34, h: 13, floor: 'stone' }
+      ],
+      walls: [
+        // Exterior perimeter walls
+        { x: 3, y: 3, w: 35, h: 1 }, { x: 3, y: 33, w: 35, h: 1 },
+        { x: 3, y: 3, w: 1, h: 31 }, { x: 37, y: 3, w: 1, h: 31 },
+        // Hallway spines
+        { x: 18, y: 3, w: 1, h: 31 }, { x: 22, y: 3, w: 1, h: 31 },
+        // West wing partitions
+        { x: 4, y: 14, w: 14, h: 1 }, { x: 11, y: 15, w: 1, h: 8 },
+        { x: 12, y: 20, w: 6, h: 1 }, { x: 4, y: 23, w: 14, h: 1 },
+        // East wing partitions
+        { x: 23, y: 15, w: 14, h: 1 }, { x: 23, y: 26, w: 14, h: 1 }
+      ],
+      doors: [
+        { x: 18, y: 11, w: 1, h: 2, style: 'arch' },   // Master Bedroom
+        { x: 11, y: 21, w: 1, h: 2, style: 'bath' },   // Bathroom -> Cross-Corridor
+        { x: 18, y: 21, w: 1, h: 2, style: 'arch' },   // Cross-Corridor -> Hallway
+        { x: 18, y: 17, w: 1, h: 2, style: 'arch' },   // WFH Office
+        { x: 18, y: 27, w: 1, h: 2, style: 'arch' },   // Children's Bedroom
+        { x: 22, y: 10, w: 1, h: 2, style: 'arch' },   // Kitchen
+        { x: 22, y: 20, w: 1, h: 2, style: 'arch' },   // Living Room
+        { x: 22, y: 29, w: 1, h: 2, style: 'arch' },   // Playroom
+        { x: 27, y: 15, w: 3, h: 1, style: 'arch' },   // Kitchen <-> Living Arch
+        { x: 37, y: 8,  w: 1, h: 2, style: 'patio' },  // Kitchen Side Door
+        { x: 37, y: 20, w: 1, h: 2, style: 'patio' },  // Living Patio Slider
+        { x: 37, y: 29, w: 1, h: 2, style: 'patio' },  // Playroom Garden Door
+        { x: 19, y: 33, w: 3, h: 1, style: 'front' }   // Main Front Entrance
+      ],
+      paths: [
+        { x: 38, y: 4,  w: 3, h: 31 }, // Main Vertical Garden Spine
+        { x: 53, y: 4,  w: 2, h: 26 }, // Playground/Pool & BBQ Divider
+        { x: 38, y: 28, w: 29, h: 2 }, // Horizontal Garden Cross-Path
+        { x: 19, y: 47, w: 3, h: 3 }   // Front Gate Entry
+      ],
+      water: [
+        { id: 'pool', x: 57, y: 6, w: 8, h: 9, style: 'pool', entry: { x: 56, y: 9 }, lanes: [{ x: 59, y: 8 }, { x: 62, y: 8 }, { x: 59, y: 11 }, { x: 62, y: 11 }, { x: 60, y: 13 }] },
+        { id: 'pond', x: 57, y: 35, w: 7, h: 6, style: 'pond', entry: { x: 56, y: 37 }, lanes: [{ x: 59, y: 37 }, { x: 61, y: 38 }] }
+      ],
+      rugs: [
+        { x: 5,  y: 7,  w: 5,  h: 4, color: '#e3b3a8', border: '#c48678' }, // Master Rug
+        { x: 6,  y: 27, w: 6,  h: 3, color: '#8ac5e3', border: '#5c9ec2' }, // Kids Play Rug
+        { x: 26, y: 18, w: 6,  h: 5, color: '#d9b589', border: '#a87d4f' }, // Living Room Rug
+        { x: 25, y: 28, w: 10, h: 4, color: '#f5e4a8', border: '#d9bc64' }, // Playroom Mat
+        { x: 19, y: 31, w: 3,  h: 2, color: '#b56e52', border: '#7a422d' }  // Foyer Welcome Mat
+      ],
+      furniture: [
+        // Master Bedroom
+        { id: 'f_mbed',  kind: 'double_bed', x: 6,  y: 4,  w: 3, h: 3, action: 'sleep', anchor: { x: 5, y: 6 }, slots: [{ x: 6, y: 5 }, { x: 8, y: 5 }] },
+        { id: 'f_dres',  kind: 'dresser',    x: 4,  y: 4,  w: 2, h: 1, action: 'relax', anchor: { x: 4, y: 5 } },
+        { id: 'f_ward',  kind: 'wardrobe',   x: 12, y: 4,  w: 3, h: 2, action: 'relax', anchor: { x: 13, y: 6 } },
+        // Bathroom
+        { id: 'f_tub',   kind: 'bathtub',    x: 4,  y: 15, w: 2, h: 3, action: 'bathe', anchor: { x: 6, y: 16 } },
+        { id: 'f_van',   kind: 'vanity',     x: 8,  y: 15, w: 3, h: 2, action: 'bathe', anchor: { x: 9, y: 17 } },
+        { id: 'f_toi',   kind: 'toilet',     x: 4,  y: 19, w: 1, h: 2, action: 'bathe', anchor: { x: 5, y: 19 } },
+        // WFH Office
+        { id: 'f_desk',  kind: 'desk',       x: 13, y: 15, w: 3, h: 2, action: 'work',  anchor: { x: 14, y: 17 } },
+        // Children's Bedroom
+        { id: 'f_ibed',  kind: 'single_bed',       x: 5,  y: 24, w: 2, h: 3, action: 'sleep', anchor: { x: 7, y: 25 }, slots: [{ x: 5, y: 25 }] },
+        { id: 'f_hbed',  kind: 'single_bed_green', x: 10, y: 24, w: 2, h: 3, action: 'sleep', anchor: { x: 9, y: 25 }, slots: [{ x: 10, y: 25 }] },
+        { id: 'f_toys',  kind: 'toy_shelf',        x: 14, y: 24, w: 3, h: 1, action: 'play',  anchor: { x: 15, y: 25 } },
+        { id: 'f_sdesk', kind: 'study_desk',       x: 5,  y: 31, w: 3, h: 2, action: 'play',  anchor: { x: 6, y: 30 } },
+        // Kitchen & Dining
+        { id: 'f_kit',   kind: 'kitchen_counter',  x: 24, y: 4,  w: 6, h: 2, action: 'cook',  anchor: { x: 26, y: 6 } },
+        { id: 'f_frid',  kind: 'fridge',           x: 31, y: 4,  w: 2, h: 2, action: 'eat',   anchor: { x: 31, y: 6 } },
+        { id: 'f_din',   kind: 'dining_table',     x: 27, y: 9,  w: 4, h: 3, action: 'eat',   anchor: { x: 28, y: 8 } },
+        // Living Room
+        { id: 'f_tv',    kind: 'tv',               x: 27, y: 16, w: 4, h: 2 },
+        { id: 'f_sofa',  kind: 'sofa',             x: 27, y: 21, w: 4, h: 2, action: 'relax', anchor: { x: 28, y: 23 } },
+        { id: 'f_ac1',   kind: 'armchair',         x: 25, y: 19, w: 1, h: 2, action: 'relax', anchor: { x: 26, y: 19 } },
+        { id: 'f_ac2',   kind: 'armchair',         x: 32, y: 19, w: 1, h: 2, action: 'relax', anchor: { x: 31, y: 19 } },
+        // Playroom
+        { id: 'f_train', kind: 'train',            x: 26, y: 28, w: 4, h: 3, action: 'play',  anchor: { x: 25, y: 29 } },
+        // Playground
+        { id: 'f_slide', kind: 'slide',            x: 43, y: 5,  w: 3, h: 2, action: 'play',  anchor: { x: 42, y: 6 } },
+        { id: 'f_swing', kind: 'swing',            x: 48, y: 5,  w: 4, h: 2, action: 'play',  anchor: { x: 49, y: 7 } },
+        // BBQ Patio
+        { id: 'f_bbq',   kind: 'bbq',              x: 42, y: 18, w: 2, h: 1, action: 'bbq',   anchor: { x: 42, y: 19 } },
+        { id: 'f_pic',   kind: 'picnic',           x: 46, y: 21, w: 4, h: 3, action: 'bbq',   anchor: { x: 47, y: 20 } },
+        // Animal Area
+        { id: 'f_cat',   kind: 'cathouse',         x: 43, y: 32, w: 2, h: 2, action: 'pet',   anchor: { x: 43, y: 34 } },
+        { id: 'f_coop',  kind: 'coop',             x: 49, y: 32, w: 3, h: 2, action: 'pet',   anchor: { x: 50, y: 34 } },
+        // Front Porch & Carport
+        { id: 'f_car',   kind: 'car',              x: 7,  y: 38, w: 3, h: 5 },
+        { id: 'f_bike',  kind: 'bike',             x: 12, y: 39, w: 2, h: 1 },
+        { id: 'f_cloth', kind: 'clothesline',      x: 26, y: 39, w: 3, h: 1 }
+      ],
+      trees: [
+        { x: 1, y: 2, type: 'oak' },   { x: 11, y: 1, type: 'fruit' }, { x: 31, y: 1, type: 'oak' },
+        { x: 45, y: 1, type: 'cypress' }, { x: 61, y: 1, type: 'oak' }, { x: 67, y: 8, type: 'fruit' },
+        { x: 67, y: 22, type: 'oak' }, { x: 67, y: 38, type: 'oak' },  { x: 59, y: 46, type: 'fruit' },
+        { x: 44, y: 46, type: 'oak' }, { x: 32, y: 46, type: 'oak' },  { x: 7, y: 46, type: 'fruit' },
+        { x: 1, y: 14, type: 'oak' },  { x: 1, y: 26, type: 'fruit' }, { x: 1, y: 38, type: 'oak' }
+      ],
+      lamps: [
+        { x: 18, y: 47 }, { x: 22, y: 47 }, { x: 39, y: 15 }, { x: 39, y: 26 },
+        { x: 53, y: 16 }, { x: 53, y: 27 }
+      ],
+      flowers: [
+        { x: 4, y: 2, w: 6 }, { x: 24, y: 2, w: 7 }, { x: 40, y: 3, w: 4 },
+        { x: 5, y: 34, w: 5 }, { x: 28, y: 34, w: 6 }, { x: 42, y: 44, w: 9 }
+      ]
+    };
+  }
+
+  /* ============================================================================
+   * 7. COLLISION GRID & A* PATHFINDING
+   * ============================================================================ */
+  class CollisionGrid {
+    constructor(map) {
+      this.W = map.W;
+      this.H = map.H;
+      this.grid = new Uint8Array(this.W * this.H); // 0 = walkable, 1 = solid
+      this.build(map);
+    }
+    inBounds(x, y) { return x >= 0 && y >= 0 && x < this.W && y < this.H; }
+    set(x, y, val) { if (this.inBounds(x, y)) this.grid[y * this.W + x] = val; }
+    isWalkable(x, y) {
+      const ix = Math.floor(x), iy = Math.floor(y);
+      if (!this.inBounds(ix, iy)) return false;
+      return this.grid[iy * this.W + ix] === 0;
+    }
+    build(map) {
+      // Perimeter fence border
+      for (let x = 0; x < this.W; x++) { this.set(x, 0, 1); this.set(x, this.H - 1, 1); }
+      for (let y = 0; y < this.H; y++) { this.set(0, y, 1); this.set(this.W - 1, y, 1); }
+      // Open front gate
+      if (map.frontGate) {
+        for (let y = map.frontGate.y; y < map.frontGate.y + map.frontGate.h; y++)
+          for (let x = map.frontGate.x; x < map.frontGate.x + map.frontGate.w; x++) this.set(x, y, 0);
+      }
+      // Walls
+      for (const w of map.walls) {
+        for (let y = w.y; y < w.y + w.h; y++)
+          for (let x = w.x; x < w.x + w.w; x++) this.set(x, y, 1);
+      }
+      // Carve Doorways
+      for (const d of map.doors) {
+        for (let y = d.y; y < d.y + d.h; y++)
+          for (let x = d.x; x < d.x + d.w; x++) this.set(x, y, 0);
+      }
+      // Water basins
+      for (const wt of map.water) {
+        for (let y = wt.y; y < wt.y + wt.h; y++)
+          for (let x = wt.x; x < wt.x + wt.w; x++) this.set(x, y, 1);
+      }
+      // Furniture footprints
+      for (const f of map.furniture) {
+        for (let y = f.y; y < f.y + f.h; y++)
+          for (let x = f.x; x < f.x + f.w; x++) this.set(x, y, 1);
+      }
+    }
+    findPath(sx, sy, tx, ty) {
+      const x0 = Math.floor(sx), y0 = Math.floor(sy);
+      let x1 = Math.floor(tx), y1 = Math.floor(ty);
+      if (!this.inBounds(x1, y1)) return [];
+      if (!this.isWalkable(x1, y1)) {
+        // Snap to nearest walkable neighbor
+        const dirs = [[0,1],[0,-1],[1,0],[-1,0],[1,1],[-1,1],[1,-1],[-1,-1]];
+        let found = false;
+        for (const [dx, dy] of dirs) {
+          if (this.isWalkable(x1 + dx, y1 + dy)) { x1 += dx; y1 += dy; found = true; break; }
+        }
+        if (!found) return [];
+      }
+      const key = (x, y) => y * this.W + x;
+      const open = [{ x: x0, y: y0, g: 0, f: Math.abs(x1 - x0) + Math.abs(y1 - y0) }];
+      const came = new Map();
+      const gScore = new Map([[key(x0, y0), 0]]);
+      const closed = new Set();
+      let steps = 0;
+
+      while (open.length > 0 && steps++ < 1800) {
+        open.sort((a, b) => a.f - b.f);
+        const cur = open.shift();
+        const ck = key(cur.x, cur.y);
+        if (cur.x === x1 && cur.y === y1) {
+          const path = [];
+          let k = ck;
+          while (came.has(k)) {
+            const cx = k % this.W, cy = Math.floor(k / this.W);
+            path.push({ x: cx + 0.5, y: cy + 0.5 });
+            k = came.get(k);
+          }
+          return path.reverse();
+        }
+        closed.add(ck);
+        for (const [dx, dy] of [[1,0],[-1,0],[0,1],[0,-1]]) {
+          const nx = cur.x + dx, ny = cur.y + dy;
+          const nk = key(nx, ny);
+          if (closed.has(nk) || (!this.isWalkable(nx, ny) && !(nx === x1 && ny === y1))) continue;
+          const ng = cur.g + 1;
+          if (ng < (gScore.get(nk) ?? Infinity)) {
+            came.set(nk, ck);
+            gScore.set(nk, ng);
+            open.push({ x: nx, y: ny, g: ng, f: ng + Math.abs(x1 - nx) + Math.abs(y1 - ny) });
+          }
+        }
+      }
+      return [];
+    }
+  }
+
+  /* ============================================================================
+   * 8. CAMERA (STRICT 16:9 FIT-TO-PROPERTY & HARD ZOOM-OUT CLAMP)
+   * ============================================================================ */
+  class Camera {
+    constructor(canvas) {
+      this.canvas = canvas;
+      this.x = 0; this.y = 0;
+      this.zoom = 1;
+      this.fitZoom = 1;
+      this.worldW = 70 * TILE;
+      this.worldH = 50 * TILE;
+      this.follow = false;
+    }
+    setWorld(map) {
+      this.worldW = map.W * TILE;
+      this.worldH = map.H * TILE;
+      this.fit();
+    }
+    updateFitZoom() {
+      const vw = this.canvas.width || 1280;
+      const vh = this.canvas.height || 720;
+      // Cover / exact fit so no empty void appears beyond property borders
+      this.fitZoom = Math.max(vw / this.worldW, vh / this.worldH);
+      if (this.zoom < this.fitZoom) this.zoom = this.fitZoom;
+      this.clamp();
+    }
+    fit() {
+      this.updateFitZoom();
+      this.zoom = this.fitZoom;
+      this.x = this.worldW / 2;
+      this.y = this.worldH / 2;
+      this.follow = false;
+      this.clamp();
+    }
+    setZoom(z) {
+      this.updateFitZoom();
+      this.zoom = Math.max(this.fitZoom, Math.min(3.5, z));
+      this.clamp();
+    }
+    clamp() {
+      const halfW = (this.canvas.width / 2) / this.zoom;
+      const halfH = (this.canvas.height / 2) / this.zoom;
+      if (halfW * 2 >= this.worldW) this.x = this.worldW / 2;
+      else this.x = Math.max(halfW, Math.min(this.worldW - halfW, this.x));
+      if (halfH * 2 >= this.worldH) this.y = this.worldH / 2;
+      else this.y = Math.max(halfH, Math.min(this.worldH - halfH, this.y));
+    }
+    screenToWorld(clientX, clientY) {
+      const rect = this.canvas.getBoundingClientRect();
+      const sx = (clientX - rect.left) * (this.canvas.width / rect.width);
+      const sy = (clientY - rect.top) * (this.canvas.height / rect.height);
+      const wx = this.x + (sx - this.canvas.width / 2) / this.zoom;
+      const wy = this.y + (sy - this.canvas.height / 2) / this.zoom;
+      return { x: wx / TILE, y: wy / TILE };
+    }
+  }
+
+  /* ============================================================================
+   * 9. WORLD RENDERER (2.5D COZY STORYBOOK ART, GLOWING NIGHT DOLLHOUSE & JUICE)
+   * ============================================================================ */
+  class WorldRenderer {
+    constructor() {
+      this.floorCanvas = null;
+      this.wallCanvas = null;
+      this.butterflies = [
+        { x: 45, y: 12, phase: 0, col: '#ffe77a' },
+        { x: 52, y: 38, phase: 2.1, col: '#ffb3d9' },
+        { x: 16, y: 42, phase: 4.2, col: '#a8e6ff' }
+      ];
+    }
+
+    bake(map) {
+      const pw = map.W * TILE, ph = map.H * TILE;
+      const f = makeCanvas(pw, ph);
+      const w = makeCanvas(pw, ph);
+      const fctx = f.ctx, wctx = w.ctx;
+
+      // 1. Base Grass Lawn
+      for (let y = 0; y < map.H; y++) {
+        for (let x = 0; x < map.W; x++) {
+          const idx = Math.abs((x * 13 + y * 7 + x * y) % TILES.grass.length);
+          fctx.drawImage(TILES.grass[idx], x * TILE, y * TILE);
+        }
+      }
+
+      // Sunlit Meadow Dirt Patches (Exterior grounding)
+      if (map.phase === 4) {
+        const patches = [[44, 38, 5, 3], [52, 42, 4, 2], [63, 25, 3, 4], [14, 45, 4, 2]];
+        for (const [mx, my, mw, mh] of patches) {
+          px(fctx, mx * TILE + 2, my * TILE + 2, mw * TILE - 4, mh * TILE - 4, 'rgba(186, 152, 102, 0.42)');
+          px(fctx, mx * TILE + 5, my * TILE + 4, mw * TILE - 10, mh * TILE - 8, 'rgba(209, 178, 125, 0.38)');
+        }
+      }
+
+      // 2. Outdoor Zones
+      for (const z of map.outdoorZones) {
+        const tileImg = TILES[z.floor] || TILES.grass[0];
+        for (let y = z.y; y < z.y + z.h; y++) {
+          for (let x = z.x; x < z.x + z.w; x++) {
+            if (z.floor !== 'grass') fctx.drawImage(tileImg, x * TILE, y * TILE);
+          }
+        }
+        // Timber border for Playground sand & BBQ deck
+        if (z.floor === 'sand') {
+          fctx.strokeStyle = '#9c6e44'; fctx.lineWidth = 3;
+          fctx.strokeRect(z.x * TILE + 1.5, z.y * TILE + 1.5, z.w * TILE - 3, z.h * TILE - 3);
+        } else if (z.floor === 'deck') {
+          fctx.strokeStyle = '#633e22'; fctx.lineWidth = 3;
+          fctx.strokeRect(z.x * TILE + 1.5, z.y * TILE + 1.5, z.w * TILE - 3, z.h * TILE - 3);
+        }
+      }
+
+      // Phase 4: Carve a cozy front lawn inside Porch East so it's not all grey stone
+      if (map.phase === 4) {
+        for (let y = 37; y < 46; y++) {
+          for (let x = 23; x < 36; x++) {
+            const idx = Math.abs((x * 11 + y * 5) % TILES.grass.length);
+            fctx.drawImage(TILES.grass[idx], x * TILE, y * TILE);
+          }
+        }
+        fctx.strokeStyle = '#9e9585'; fctx.lineWidth = 2;
+        fctx.strokeRect(23 * TILE, 37 * TILE, 13 * TILE, 9 * TILE);
+      }
+
+      // 3. Stone Garden Paths
+      for (const p of map.paths) {
+        for (let y = p.y; y < p.y + p.h; y++) {
+          for (let x = p.x; x < p.x + p.w; x++) {
+            fctx.drawImage(TILES.stone, x * TILE, y * TILE);
+          }
+        }
+      }
+
+      // 4. Interior Room Floors
+      for (const r of map.rooms) {
+        const tileImg = TILES[r.floor] || TILES.woodOak;
+        for (let y = r.y; y < r.y + r.h; y++) {
+          for (let x = r.x; x < r.x + r.w; x++) {
+            fctx.drawImage(tileImg, x * TILE, y * TILE);
+          }
+        }
+      }
+
+      // 5. Doorway Floor Continuity (Eliminates grass bleeding under doors)
+      for (const d of map.doors) {
+        const tileImg = d.style === 'front' || d.style === 'patio' ? TILES.stone : TILES.ceramic;
+        for (let y = d.y; y < d.y + d.h; y++) {
+          for (let x = d.x; x < d.x + d.w; x++) {
+            fctx.drawImage(tileImg, x * TILE, y * TILE);
+            if (d.style === 'front') px(fctx, x * TILE, y * TILE + 10, TILE, 5, '#8c5a32');
+          }
+        }
+      }
+
+      // 6. Woven Area Rugs + Central Hallway Runner Rug
+      for (const rug of map.rugs) {
+        const rx = rug.x * TILE + 3, ry = rug.y * TILE + 3;
+        const rw = rug.w * TILE - 6, rh = rug.h * TILE - 6;
+        px(fctx, rx, ry, rw, rh, rug.border);
+        px(fctx, rx + 3, ry + 3, rw - 6, rh - 6, rug.color);
+        px(fctx, rx + 6, ry + 6, rw - 12, rh - 12, 'rgba(255,255,255,0.18)');
+      }
+      if (map.phase === 4) {
+        // Woven Hallway Runner Rug
+        px(fctx, 19 * TILE + 11, 7 * TILE, 26, 20 * TILE, '#c98a6b');
+        px(fctx, 19 * TILE + 14, 7 * TILE + 4, 20, 20 * TILE - 8, '#e6b89c');
+        // Playroom colorful floor blocks & hopscotch in Playground
+        px(fctx, 32 * TILE + 4, 29 * TILE + 6, 5, 5, '#e3645b');
+        px(fctx, 33 * TILE + 2, 30 * TILE + 2, 5, 5, '#578fd1');
+        px(fctx, 45 * TILE, 10 * TILE, 12, 10, '#f2d98d');
+        px(fctx, 45 * TILE + 2, 10 * TILE + 2, 8, 6, '#e38d74'); // Playground sandcastle
+        // Cozy Master Bedroom Vanity Bench & Living Room Coffee Table (Non-blocking)
+        px(fctx, 11 * TILE + 2, 8 * TILE + 4, 22, 10, '#7a4d2a');
+        px(fctx, 11 * TILE + 4, 8 * TILE + 5, 18, 6, '#f0d7c7');
+        px(fctx, 27 * TILE + 8, 19 * TILE + 4, 46, 18, '#633e22');
+        px(fctx, 27 * TILE + 10, 19 * TILE + 5, 42, 13, '#b57b48');
+        px(fctx, 28 * TILE + 8, 19 * TILE + 8, 8, 6, '#ffffff'); // Teacup on coffee table
+        // Hallway Console Table with Flowers (Non-blocking edge)
+        px(fctx, 19 * TILE + 2, 4 * TILE + 2, 44, 10, '#7a4d2a');
+        px(fctx, 20 * TILE + 4, 4 * TILE + 3, 6, 6, '#5ea86b');
+        px(fctx, 20 * TILE + 5, 4 * TILE + 2, 4, 3, '#f08a9b');
+      }
+
+      // 7. Swimming Pool & Organic Duck Pond
+      for (const wt of map.water) {
+        const wx = wt.x * TILE, wy = wt.y * TILE, ww = wt.w * TILE, wh = wt.h * TILE;
+        if (wt.style === 'pool') {
+          // Stone coping border
+          px(fctx, wx - 4, wy - 4, ww + 8, wh + 8, '#ebe4d5');
+          px(fctx, wx - 2, wy - 2, ww + 4, wh + 4, '#2d7fb3');
+          // Multi-tone water depth
+          px(fctx, wx, wy, ww, wh, '#3fa5de');
+          px(fctx, wx + 4, wy + 6, ww - 8, wh - 10, '#4eb4eb');
+          // Chrome ladder on west deck entry
+          px(fctx, wx - 4, wy + 46, 8, 2, '#dce6eb');
+          px(fctx, wx - 4, wy + 54, 8, 2, '#dce6eb');
+          // Poolside Sun Loungers & Striped Beach Umbrella (North deck, non-blocking)
+          px(fctx, wx + 6, wy - 26, 28, 13, '#241914'); px(fctx, wx + 7, wy - 25, 26, 11, '#f08a9b'); px(fctx, wx + 7, wy - 25, 7, 11, '#ffffff');
+          px(fctx, wx + 42, wy - 26, 28, 13, '#241914'); px(fctx, wx + 43, wy - 25, 26, 11, '#64b5e6'); px(fctx, wx + 43, wy - 25, 7, 11, '#ffffff');
+          // Striped umbrella
+          fctx.fillStyle = '#e3645b'; fctx.beginPath(); fctx.arc(wx + 94, wy - 18, 11, 0, Math.PI * 2); fctx.fill();
+          fctx.fillStyle = '#fff8eb'; fctx.beginPath(); fctx.arc(wx + 94, wy - 18, 5, 0, Math.PI * 2); fctx.fill();
+        } else {
+          // Organic Pebble & Lotus Duck Pond
+          px(fctx, wx - 3, wy + 3, ww + 6, wh - 6, '#8f9c88');
+          px(fctx, wx + 3, wy - 3, ww - 6, wh + 6, '#8f9c88');
+          px(fctx, wx, wy, ww, wh, '#4a9ec7');
+          px(fctx, wx + 5, wy + 5, ww - 10, wh - 10, '#5bb0d9');
+          // Lily pads & pink lotus blossom
+          px(fctx, wx + 12, wy + 12, 10, 8, '#5ea85b'); px(fctx, wx + 15, wy + 14, 4, 3, '#f7a6c1');
+          px(fctx, wx + ww - 24, wy + wh - 20, 9, 7, '#5ea85b');
+        }
+      }
+
+      // 8. Front Veranda Deck, Balustrade Railings & "FAMILY HOME" Wooden Sign (Phase 4)
+      if (map.phase === 4) {
+        const vx = 13 * TILE, vy = 34 * TILE, vw = 15 * TILE, vh = 34;
+        px(fctx, vx, vy, vw, vh, '#9e683b');
+        for (let y = vy; y < vy + vh; y += 5) px(fctx, vx, y, vw, 1, '#754925');
+        // Balustrade railings left & right of steps
+        px(fctx, vx, vy + vh - 6, 86, 4, '#5c381c');
+        px(fctx, vx + vw - 86, vy + vh - 6, 86, 4, '#5c381c');
+        // Red welcome mat & wooden steps
+        px(fctx, 19 * TILE + 6, vy + 6, 36, 14, '#c94c44');
+        px(fctx, 19 * TILE, vy + vh, 3 * TILE, 10, '#b57d4d');
+        // Wooden "FAMILY HOME" plaque beside Front Gate
+        px(fctx, 23 * TILE, 47 * TILE + 2, 48, 22, '#241914');
+        px(fctx, 23 * TILE + 2, 47 * TILE + 4, 44, 18, '#b87d4b');
+        fctx.fillStyle = '#fff8eb'; fctx.font = 'bold 7px monospace';
+        fctx.fillText('FAMILY', 23 * TILE + 9, 47 * TILE + 12);
+        fctx.fillText('HOME', 23 * TILE + 13, 47 * TILE + 19);
+      }
+
+      // 9. Garden Flowerbeds
+      for (const fl of map.flowers) {
+        px(fctx, fl.x * TILE, fl.y * TILE + 3, fl.w * TILE, 11, '#5c3e26');
+        px(fctx, fl.x * TILE + 2, fl.y * TILE + 5, fl.w * TILE - 4, 7, '#4c873b');
+        const cols = ['#f77a8c', '#ffe77a', '#fff8eb', '#c78af7'];
+        for (let i = 0; i < fl.w * 2; i++) {
+          px(fctx, fl.x * TILE + 4 + i * 7, fl.y * TILE + 6 + (i % 2) * 3, 3, 3, cols[i % cols.length]);
+        }
+      }
+
+      // 10. 2.5D Wooden Picket Perimeter Fence & Brick Gate Pillars
+      const drawPost = (x, y) => {
+        px(fctx, x, y, 5, 13, '#241914');
+        px(fctx, x + 1, y + 1, 3, 11, '#c48f5a');
+      };
+      for (let x = 0; x < map.W; x++) {
+        if (x % 1 === 0) {
+          drawPost(x * TILE + 2, 2);
+          drawPost(x * TILE + 10, 2);
+          px(fctx, x * TILE, 6, TILE, 2, '#9e6a3c');
+          const inGate = map.frontGate && x >= map.frontGate.x && x < map.frontGate.x + map.frontGate.w;
+          if (!inGate) {
+            drawPost(x * TILE + 2, (map.H - 1) * TILE + 1);
+            drawPost(x * TILE + 10, (map.H - 1) * TILE + 1);
+            px(fctx, x * TILE, (map.H - 1) * TILE + 5, TILE, 2, '#9e6a3c');
+          }
+        }
+      }
+      if (map.frontGate) {
+        // Brick Gate Pillars
+        const gx1 = (map.frontGate.x - 1) * TILE + 4;
+        const gx2 = (map.frontGate.x + map.frontGate.w) * TILE;
+        const gy  = (map.H - 1) * TILE - 3;
+        for (const gx of [gx1, gx2]) {
+          px(fctx, gx, gy, 12, 18, '#241914');
+          px(fctx, gx + 1, gy + 1, 10, 16, '#b5634d');
+          px(fctx, gx, gy, 12, 4, '#e0d6c5');
+        }
+      }
+
+      // 11. CUTAWAY 2.5D ARCHITECTURAL WALLS (Warm Timber Caps + North Interior Elevations)
+      const wallGrid = new Uint8Array(map.W * map.H);
+      for (const wl of map.walls) {
+        for (let y = wl.y; y < wl.y + wl.h; y++)
+          for (let x = wl.x; x < wl.x + wl.w; x++) wallGrid[y * map.W + x] = 1;
+      }
+      for (const d of map.doors) {
+        for (let y = d.y; y < d.y + d.h; y++)
+          for (let x = d.x; x < d.x + d.w; x++) wallGrid[y * map.W + x] = 0;
+      }
+
+      // North-facing room wall elevations & terracotta roof-edge trim
+      for (const r of map.rooms) {
+        const rx = r.x * TILE, ry = r.y * TILE, rw = r.w * TILE;
+        // Room plaster north elevation strip
+        px(wctx, rx, ry - 6, rw, 10, r.wallTint || '#f5ebd6');
+        px(wctx, rx, ry + 3, rw, 2, '#b8a58c'); // Baseboard trim
+        // Room-specific north wall storytelling
+        if (r.id === 'Z05_KITCHEN') {
+          // Upper cabinets & range hood
+          px(wctx, rx + 18, ry - 5, 42, 7, '#a87246');
+          px(wctx, rx + 70, ry - 5, 22, 6, '#9ba6b0');
+        } else if (r.id === 'Z01_MASTER' || r.id === 'Z06_LIVING') {
+          // Framed family portrait
+          px(wctx, rx + Math.floor(rw / 2) - 10, ry - 5, 20, 7, '#6b472f');
+          px(wctx, rx + Math.floor(rw / 2) - 8, ry - 4, 16, 5, '#8ac3eb');
+        } else if (r.id === 'Z07_PLAYROOM') {
+          // Colorful playroom bunting
+          for (let bx = rx + 6; bx < rx + rw - 10; bx += 14) {
+            px(wctx, bx, ry - 4, 6, 4, (bx / 14) % 2 === 0 ? '#e3645b' : '#578fd1');
+          }
+        }
+        // Soft 3px floor ambient occlusion under north wall
+        px(fctx, rx, ry + 5, rw, 3, 'rgba(30, 20, 12, 0.14)');
+      }
+
+      // Draw continuous structural wall top-caps
+      for (let y = 0; y < map.H; y++) {
+        for (let x = 0; x < map.W; x++) {
+          if (!wallGrid[y * map.W + x]) continue;
+          const wx = x * TILE, wy = y * TILE;
+          px(wctx, wx, wy, TILE, TILE, '#4f3524'); // Warm storybook wood-brown top cap
+          px(wctx, wx + 1, wy + 1, TILE - 2, TILE - 2, '#63432d');
+          // Terracotta roof-edge trim on outer north house wall
+          if (y === map.houseRect.y) {
+            px(wctx, wx, wy - 3, TILE, 4, '#b8563d');
+            px(wctx, wx, wy - 3, TILE, 1, '#d97659');
+          }
+        }
+      }
+
+      // 2.5D Cream South Exterior House Facade
+      const hx = map.houseRect.x * TILE;
+      const hy = (map.houseRect.y + map.houseRect.h - 1) * TILE + 8;
+      const hw = map.houseRect.w * TILE;
+      px(wctx, hx, hy, hw, 8, '#ebe2cf');
+      px(wctx, hx, hy + 7, hw, 2, '#9e927d');
+      // Exterior front windows along south facade
+      for (let wx = hx + 28; wx < hx + hw - 36; wx += 64) {
+        if (Math.abs(wx - 20 * TILE) < 42) continue; // Skip front door
+        px(wctx, wx, hy + 1, 22, 6, '#5c3e26');
+        px(wctx, wx + 2, hy + 2, 18, 4, '#8ac3eb');
+      }
+
+      this.floorCanvas = f.c;
+      this.wallCanvas = w.c;
+    }
+
+    render(ctx, camera, map, collision, entities, sim, animTime) {
+      ctx.save();
+      ctx.fillStyle = '#23381f';
+      ctx.fillRect(0, 0, ctx.canvas.width, ctx.canvas.height);
+
+      // Integer-snapped camera transform
+      ctx.translate(Math.round(ctx.canvas.width / 2), Math.round(ctx.canvas.height / 2));
+      ctx.scale(camera.zoom, camera.zoom);
+      ctx.translate(-Math.round(camera.x), -Math.round(camera.y));
+
+      // Layer 1 & 2: Pre-baked Offscreen Canvases
+      if (this.floorCanvas) ctx.drawImage(this.floorCanvas, 0, 0);
+      if (this.wallCanvas) ctx.drawImage(this.wallCanvas, 0, 0);
+
+      // Animated Water Caustics & Bobbing Pool Float
+      for (const wt of map.water) {
+        const wx = wt.x * TILE, wy = wt.y * TILE;
+        for (let i = 0; i < 6; i++) {
+          const rx = wx + 8 + ((i * 19 + Math.floor(animTime * 8)) % (wt.w * TILE - 18));
+          const ry = wy + 10 + ((i * 13) % (wt.h * TILE - 18));
+          px(ctx, rx, ry, 7, 2, 'rgba(255, 255, 255, 0.35)');
+        }
+        if (wt.style === 'pool') {
+          const fy = wy + wt.h * TILE - 28 + Math.round(Math.sin(animTime * 3) * 2);
+          const fx = wx + wt.w * TILE - 28;
+          px(ctx, fx, fy, 16, 16, '#f07898');
+          px(ctx, fx + 4, fy + 4, 8, 8, '#4eb4eb');
+        }
+      }
+
+      // Click-to-Walk Animated Pixel Target Ring
+      if (sim.walkRing && sim.walkRing.life > 0) {
+        const p = 1 - sim.walkRing.life / sim.walkRing.maxLife;
+        const wx = Math.round(sim.walkRing.x * TILE);
+        const wy = Math.round(sim.walkRing.y * TILE);
+        const rad = Math.round(4 + p * 8);
+        const alpha = (sim.walkRing.life / sim.walkRing.maxLife).toFixed(2);
+        ctx.strokeStyle = `rgba(255, 232, 128, ${alpha})`;
+        ctx.lineWidth = 2;
+        ctx.strokeRect(wx - rad, wy - Math.round(rad * 0.6), rad * 2, Math.round(rad * 1.2));
+        px(ctx, wx - 1, wy - 1, 2, 2, `rgba(255, 250, 220, ${alpha})`);
+      }
+
+      // Hover Highlight around Interactive Furniture
+      if (sim.hoveredFurniture) {
+        const hf = sim.hoveredFurniture;
+        const pulse = 0.55 + 0.35 * Math.sin(animTime * 6);
+        ctx.save();
+        ctx.strokeStyle = `rgba(255, 230, 120, ${pulse.toFixed(2)})`;
+        ctx.lineWidth = 2;
+        ctx.setLineDash([4, 2]);
+        ctx.strokeRect(hf.x * TILE - 1, hf.y * TILE - 1, hf.w * TILE + 2, hf.h * TILE + 2);
+        ctx.restore();
+      }
+
+      // Dynamic Y-Sorted Queue (Furniture, Trees, Lamps, Characters, Animals)
+      const queue = [];
+
+      for (const f of map.furniture) {
+        queue.push({
+          sortY: (f.y + f.h) * TILE,
+          draw: () => {
+            const sp = getPropSprite(f.kind, f.w, f.h);
+            ctx.drawImage(sp.canvas, f.x * TILE, f.y * TILE - sp.oy);
+
+            // Live Animated Extras on Hero Props
+            if (f.kind === 'train') {
+              // 2-Car Puffing Miniature Toy Train
+              const t = (animTime * 0.9) % 4;
+              const bx = f.x * TILE + 10, by = f.y * TILE + 10;
+              const rw = f.w * TILE - 22, rh = f.h * TILE - 20;
+              let tx = bx, ty = by;
+              if (t < 1) { tx = bx + rw * t; ty = by; }
+              else if (t < 2) { tx = bx + rw; ty = by + rh * (t - 1); }
+              else if (t < 3) { tx = bx + rw * (3 - t); ty = by + rh; }
+              else { tx = bx; ty = by + rh * (4 - t); }
+              px(ctx, tx - 3, ty - 2, 7, 5, '#d9453f');
+              px(ctx, tx - 1, ty - 5 - Math.round((animTime * 6) % 4), 3, 2, 'rgba(255,255,255,0.7)');
+            } else if (f.kind === 'swing') {
+              const sw = Math.round(Math.sin(animTime * 3) * 3);
+              for (const sx of [f.x * TILE + 18, f.x * TILE + 40]) {
+                px(ctx, sx, f.y * TILE - 5, 1, 18, '#4a3222');
+                px(ctx, sx + 7, f.y * TILE - 5, 1, 18, '#4a3222');
+                px(ctx, sx - 1 + sw, f.y * TILE + 12, 10, 4, '#5ea86b');
+              }
+            } else if (f.kind === 'bbq') {
+              const rise = Math.round((animTime * 10) % 14);
+              px(ctx, f.x * TILE + 10, f.y * TILE - 6 - rise, 5, 4, 'rgba(245,245,245,0.45)');
+              px(ctx, f.x * TILE + 18, f.y * TILE - 10 - ((rise + 7) % 14), 6, 4, 'rgba(245,245,245,0.35)');
+            }
+          }
+        });
+      }
+
+      // Lush Multi-Cluster Rounded 2.5D Trees
+      for (const tr of map.trees) {
+        queue.push({
+          sortY: (tr.y + 2) * TILE,
+          draw: () => {
+            const tx = tr.x * TILE + 8, ty = tr.y * TILE + 26;
+            const sway = Math.round(Math.sin(animTime * 1.6 + tr.x) * 1.2);
+            px(ctx, tx - 11, ty - 3, 22, 6, 'rgba(20, 30, 15, 0.25)');
+            px(ctx, tx - 4, ty - 14, 8, 14, '#5c3c24');
+            px(ctx, tx - 3, ty - 14, 3, 13, '#7a5233');
+            if (tr.type === 'cypress') {
+              px(ctx, tx - 8 + sway, ty - 32, 16, 22, '#244726');
+              px(ctx, tx - 6 + sway, ty - 36, 12, 24, '#366939');
+              px(ctx, tx - 4 + sway, ty - 34, 6, 16, '#4c8c4f');
+            } else {
+              px(ctx, tx - 15 + sway, ty - 31, 30, 20, '#274d24');
+              px(ctx, tx - 12 + sway, ty - 35, 24, 22, '#3d7837');
+              px(ctx, tx - 9 + sway, ty - 33, 18, 14, '#569c4c');
+              px(ctx, tx - 6 + sway, ty - 31, 10, 6, '#74bd66');
+              if (tr.type === 'fruit') {
+                px(ctx, tx - 7 + sway, ty - 24, 3, 3, '#f05d5e');
+                px(ctx, tx + 5 + sway, ty - 27, 3, 3, '#f7c948');
+                px(ctx, tx + 1 + sway, ty - 18, 3, 3, '#f05d5e');
+              }
+            }
+          }
+        });
+      }
+
+      // Garden Lamps
+      for (const lp of map.lamps) {
+        queue.push({
+          sortY: (lp.y + 1) * TILE,
+          draw: () => {
+            const lx = lp.x * TILE + 6, ly = lp.y * TILE + 12;
+            px(ctx, lx, ly - 14, 4, 15, '#2b2d30');
+            px(ctx, lx - 2, ly - 19, 8, 6, '#2b2d30');
+            px(ctx, lx - 1, ly - 18, 6, 4, '#ffe89c');
+          }
+        });
+      }
+
+      // Characters & Animals
+      for (const ent of entities) {
+        if (!ent.active) continue;
+        queue.push({
+          sortY: ent.y * TILE,
+          draw: () => {
+            if (sim.hoveredEntity === ent.id && sim.selectedId !== ent.id) {
+              ctx.strokeStyle = 'rgba(255, 255, 255, 0.85)';
+              ctx.lineWidth = 1.5;
+              ctx.beginPath();
+              ctx.ellipse(ent.x * TILE, ent.y * TILE, 10, 5.5, 0, 0, Math.PI * 2);
+              ctx.stroke();
+            }
+            if (sim.selectedId === ent.id) {
+              ctx.strokeStyle = '#ffe07d';
+              ctx.lineWidth = 2;
+              ctx.beginPath();
+              ctx.ellipse(ent.x * TILE, ent.y * TILE, 9, 5, 0, 0, Math.PI * 2);
+              ctx.stroke();
+            }
+            if (ent.isAnimal) drawAnimalSprite(ctx, ent, ent.x * TILE, ent.y * TILE, animTime);
+            else drawHumanSprite(ctx, ent, ent.x * TILE, ent.y * TILE, animTime);
+          }
+        });
+      }
+
+      queue.sort((a, b) => a.sortY - b.sortY);
+      for (const item of queue) item.draw();
+
+      // BBQ String Fairy Lights (Phase 4)
+      if (map.phase === 4) {
+        const y1 = 17 * TILE + 2;
+        for (let x = 41 * TILE + 8; x < 53 * TILE - 6; x += 14) {
+          const glow = Math.sin(animTime * 4 + x) > 0 ? '#fff3a8' : '#ffd166';
+          px(ctx, x, y1, 3, 3, glow);
+        }
+      }
+
+      // Daytime Fluttering Butterflies
+      const hour = sim.minutes / 60;
+      const isNight = sim.lightingMode === 'evening' || (sim.lightingMode === 'auto' && (hour < 6 || hour >= 19));
+      const isGolden = sim.lightingMode === 'golden' || (sim.lightingMode === 'auto' && ((hour >= 6 && hour < 7.5) || (hour >= 17.5 && hour < 19)));
+
+      if (!isNight) {
+        for (const b of this.butterflies) {
+          const bx = (b.x + Math.sin(animTime * 0.7 + b.phase) * 3) * TILE;
+          const by = (b.y + Math.cos(animTime * 1.1 + b.phase) * 2) * TILE;
+          const wing = Math.sin(animTime * 18 + b.phase) > 0 ? 3 : 1;
+          px(ctx, bx - wing, by, wing, 2, b.col);
+          px(ctx, bx + 1, by, wing, 2, b.col);
+        }
+      }
+
+      // Warm Glowing Dollhouse Indoor Lighting vs Cool Twilight Outdoors
+      if (isGolden) {
+        ctx.fillStyle = 'rgba(255, 166, 66, 0.14)';
+        ctx.fillRect(0, 0, map.W * TILE, map.H * TILE);
+      } else if (isNight) {
+        // Cool twilight blue strictly outside the house
+        ctx.save();
+        ctx.beginPath();
+        ctx.rect(0, 0, map.W * TILE, map.H * TILE);
+        const hr = map.houseRect;
+        ctx.rect((hr.x + 1) * TILE, (hr.y + 1) * TILE, (hr.w - 2) * TILE, (hr.h - 2) * TILE);
+        ctx.fillStyle = 'rgba(14, 24, 52, 0.44)';
+        ctx.fill('evenodd');
+        ctx.restore();
+
+        // Warm amber glow inside occupied rooms
+        ctx.fillStyle = 'rgba(255, 198, 102, 0.11)';
+        ctx.fillRect((hr.x + 1) * TILE, (hr.y + 1) * TILE, (hr.w - 2) * TILE, (hr.h - 2) * TILE);
+
+        // Evening Garden Lamp Radial Glows & Fireflies
+        for (const lp of map.lamps) {
+          const gx = lp.x * TILE + 8, gy = lp.y * TILE - 4;
+          const grad = ctx.createRadialGradient(gx, gy, 4, gx, gy, 48);
+          grad.addColorStop(0, 'rgba(255, 224, 130, 0.42)');
+          grad.addColorStop(1, 'rgba(255, 224, 130, 0)');
+          ctx.fillStyle = grad;
+          ctx.beginPath(); ctx.arc(gx, gy, 48, 0, Math.PI * 2); ctx.fill();
+        }
+        for (let i = 0; i < 8; i++) {
+          const fx = (44 + (i * 3.1) % 20 + Math.sin(animTime + i) * 1.5) * TILE;
+          const fy = (32 + (i * 2.3) % 12 + Math.cos(animTime * 1.2 + i) * 1.5) * TILE;
+          const alpha = (0.4 + 0.6 * Math.abs(Math.sin(animTime * 3 + i))).toFixed(2);
+          px(ctx, fx, fy, 2, 2, `rgba(215, 255, 120, ${alpha})`);
+        }
+      }
+
+      // Optional Collision Grid Overlay (Dev Debug Mode)
+      if (sim.showGrid) {
+        for (let y = 0; y < map.H; y++) {
+          for (let x = 0; x < map.W; x++) {
+            if (!collision.isWalkable(x, y)) {
+              px(ctx, x * TILE, y * TILE, TILE, TILE, 'rgba(220, 60, 60, 0.28)');
+            }
+          }
+        }
+      }
+
+      // World-Space Anti-Overlap Nameplates & Speech Bubbles
+      if (sim.showLabels) {
+        const placed = [];
+        ctx.font = 'bold 8px "Silkscreen", monospace';
+        ctx.textAlign = 'center';
+
+        for (const ent of entities) {
+          if (!ent.active) continue;
+          const ex = Math.round(ent.x * TILE);
+          let ey = Math.round(ent.y * TILE - (ent.isAnimal ? 19 : 29));
+          const tw = Math.max(26, ctx.measureText(ent.name).width + 8);
+
+          // Anti-overlap shift
+          for (let tries = 0; tries < 4; tries++) {
+            const clash = placed.some(b => Math.abs(b.x - ex) < (b.w + tw) * 0.5 && Math.abs(b.y - ey) < 11);
+            if (!clash) break;
+            ey -= 11;
+          }
+          placed.push({ x: ex, y: ey, w: tw });
+
+          // Dark translucent pill nameplate
+          px(ctx, ex - tw / 2, ey - 9, tw, 10, 'rgba(24, 20, 18, 0.86)');
+          ctx.fillStyle = ent.id === sim.selectedId ? '#ffe07d' : '#fff8eb';
+          ctx.fillText(ent.name, ex, ey - 2);
+
+          // Rounded Speech Bubble
+          if (ent.speech && ent.speechTimer > 0) {
+            const bw = Math.min(138, ctx.measureText(ent.speech).width + 12);
+            const by = ey - 23;
+            px(ctx, ex - bw / 2 - 1, by - 1, bw + 2, 13, '#1e1612');
+            px(ctx, ex - bw / 2, by, bw, 11, '#ffffff');
+            px(ctx, ex - 2, by + 11, 4, 2, '#ffffff');
+            ctx.fillStyle = '#241914';
+            ctx.fillText(ent.speech, ex, by + 8);
+          }
+        }
+      }
+
+      ctx.restore();
+    }
+  }
+
+  /* ============================================================================
+   * 10. AUTHORITATIVE 14-ENTITY FAMILY & ANIMAL ROSTER + SIMULATION LOOP
+   * ============================================================================ */
+  function createRoster(phase) {
+    const list = [
+      { id: 'papa',    name: 'Papa',       role: 'IT Executive (34)',    age: 34, gender: 'M', glasses: true,  shirt: '#3b6ea5', pants: '#2c3a4a', hair: '#241a14', x: 14.5, y: 17.5, phase: 1 },
+      { id: 'mama',    name: 'Mama',       role: 'Admin Officer (31)',   age: 31, gender: 'F', hijab: '#d97a96', shirt: '#e69ab0', pants: '#4d3b42', x: 26.5, y: 6.5,  phase: 1 },
+      { id: 'isaac',   name: 'Isaac',      role: 'Older Son',            age: 8,  gender: 'M', isChild: true,   isBaby: phase === 2, shirt: '#4d94d4', pants: '#34495e', hair: '#241a14', x: 26.5, y: 31.5, phase: 2 },
+      { id: 'hayyan',  name: 'Hayyan',     role: 'Younger Son',          age: 5,  gender: 'M', isChild: true,   shirt: '#5ea86b', pants: '#3a4a3d', hair: '#2e2119', x: 43.5, y: 34.5, phase: 3 },
+      { id: 'tamtam',  name: 'Tamtam',     role: 'Cat (2 yrs)',          isAnimal: true, species: 'cat',     x: 44.5, y: 34.5, phase: 3 },
+      { id: 'ciken',   name: 'Ciken',      role: 'Chicken (1 yr)',       isAnimal: true, species: 'chicken', x: 50.5, y: 35.5, phase: 4 },
+      { id: 'kwek',    name: 'Kwek Kwek',  role: 'Duck (1 yr)',          isAnimal: true, species: 'duck',    x: 59.5, y: 37.5, inWater: true, phase: 4 },
+      { id: 'atok',    name: 'Atok',       role: 'Grandmother (55)',     age: 55, gender: 'F', visitor: true, hijab: '#9b7eb8', shirt: '#b599cf', pants: '#4a3d57', x: 28.5, y: 23.5, phase: 4 },
+      { id: 'atokbas', name: 'Atok Bas',   role: 'Grandfather (57)',     age: 57, gender: 'M', visitor: true, shirt: '#6c8c78', pants: '#3a453e', hair: '#a8b0b5', x: 30.5, y: 23.5, phase: 4 },
+      { id: 'tokpa',   name: 'TokPa',      role: 'Grandfather (65)',     age: 65, gender: 'M', visitor: true, kopiah: true, shirt: '#c7a477', pants: '#4f4335', hair: '#cfd4d8', x: 47.5, y: 20.5, phase: 4 },
+      { id: 'tokma',   name: 'Tokma',      role: 'Grandmother (63)',     age: 63, gender: 'F', visitor: true, hijab: '#6ba89c', shirt: '#8bc4b9', pants: '#3c544f', x: 28.5, y: 8.5,  phase: 4 },
+      { id: 'mngah',   name: 'Mummy Ngah', role: 'Aunt (31)',            age: 31, gender: 'F', visitor: true, hijab: '#d98a5f', shirt: '#ebac86', pants: '#543e32', x: 43.5, y: 19.5, phase: 4 },
+      { id: 'zaef',    name: 'Zaef',       role: 'Cousin (7)',           age: 7,  gender: 'M', visitor: true, isChild: true, shirt: '#e6b84c', pants: '#3d454d', hair: '#241a14', x: 42.5, y: 6.5, phase: 4 },
+      { id: 'alina',   name: 'Alina',      role: 'Cousin (5)',           age: 5,  gender: 'F', visitor: true, isChild: true, pigtails: true, shirt: '#e87aa4', pants: '#4d3642', hair: '#241a14', x: 25.5, y: 29.5, phase: 4 }
+    ];
+
+    // Safe phase-specific spawns for P1–P3
+    const pSpawns = {
+      1: { papa: [10.5, 8.5], mama: [12.5, 8.5] },
+      2: { papa: [18.5, 10.5], mama: [24.5, 16.5], isaac: [6.5, 10.5] },
+      3: { papa: [18.5, 12.5], mama: [26.5, 8.5], isaac: [8.5, 28.5], hayyan: [11.5, 28.5], tamtam: [41.5, 22.5] }
+    };
+
+    return list.map(e => {
+      const ov = pSpawns[phase] && pSpawns[phase][e.id];
+      return {
+        ...e,
+        x: ov ? ov[0] : e.x,
+        y: ov ? ov[1] : e.y,
+        active: phase >= e.phase,
+        dir: 'down',
+        pose: 'idle',
+        activity: e.isAnimal ? 'Exploring yard' : (e.id === 'papa' && phase === 4 ? 'Working at WFH Office' : 'Relaxing at home'),
+        path: [],
+        targetAction: null,
+        targetObj: null,
+        sleepAnchor: null,
+        speech: '',
+        speechTimer: 0,
+        aiTimer: 2 + Math.random() * 5,
+        needs: { energy: 82, hunger: 78, fun: 80, social: 84 }
+      };
+    });
+  }
+
+  /* ============================================================================
+   * 11. ENGINE STATE, SIMULATION LOGIC & HUD WIRING
+   * ============================================================================ */
+  const canvas = document.getElementById('game-canvas');
+  const ctx = canvas.getContext('2d');
+  const camera = new Camera(canvas);
+  const renderer = new WorldRenderer();
+
+  let map = buildPhaseMap(4);
+  let collision = new CollisionGrid(map);
+  let entities = createRoster(4);
+  let activeTab = null;
+
+  const sim = {
+    phase: 4,
+    day: 6, // Start on Saturday so all 14 family members & visitors are visible!
+    minutes: 10 * 60 + 30,
+    speed: 1,
+    funds: 30000,
+    selectedId: 'papa',
+    visitorsForced: true,
+    showLabels: true,
+    showGrid: false,
+    lightingMode: 'auto',
+    hoveredEntity: null,
+    hoveredFurniture: null,
+    hoveredRoom: '',
+    walkRing: null,
+    memories: [
+      'Day 1: Moved into our Complete Dream Home (Phase 4)!',
+      'Sat 10:30: Weekend family gathering with Atok, TokPa & cousins!'
+    ]
+  };
+
+  function resizeCanvas() {
+    const vp = document.getElementById('viewport');
+    canvas.width = vp.clientWidth || 1280;
+    canvas.height = vp.clientHeight || 720;
+    ctx.imageSmoothingEnabled = false;
+    camera.updateFitZoom();
+    updateHUD();
+  }
+
+  function loadPhase(p, keepFunds = false) {
+    sim.phase = p;
+    if (!keepFunds) sim.funds = p === 1 ? 1500 : PHASE_ECONOMY[p].upgradeCost;
+    map = buildPhaseMap(p);
+    collision = new CollisionGrid(map);
+    entities = createRoster(p);
+    renderer.bake(map);
+    camera.setWorld(map);
+    sim.selectedId = 'papa';
+    const badge = document.getElementById('phase-badge');
+    if (badge) badge.textContent = p === 4 ? 'PHASE 4 ★' : `PHASE ${p}`;
+    updateHUD();
+    renderDrawer();
+    showToast(`Loaded Phase ${p}: ${PHASE_ECONOMY[p].name} (${map.W}×${map.H})`);
+  }
+
+  function say(ent, category) {
+    const pool = BILINGUAL_LINES[category] || BILINGUAL_LINES.social;
+    ent.speech = pool[Math.floor(Math.random() * pool.length)];
+    ent.speechTimer = 4.2;
+  }
+
+  function spawnMoneyPopup(delta) {
+    const box = document.getElementById('float-popups');
+    if (!box) return;
+    const el = document.createElement('div');
+    const isPos = delta >= 0;
+    el.className = `money-float ${isPos ? 'pos' : 'neg'}`;
+    el.textContent = `${isPos ? '+' : '-'}RM ${Math.abs(Math.round(delta)).toLocaleString()}`;
+    box.appendChild(el);
+    setTimeout(() => el.remove(), 2200);
+  }
+
+  function showToast(msg) {
+    const box = document.getElementById('toast-box');
+    if (!box) return;
+    const el = document.createElement('div');
+    el.className = 'toast';
+    el.textContent = msg;
+    box.appendChild(el);
+    setTimeout(() => el.remove(), 3300);
+  }
+
+  function sendEntityToFurniture(ent, action) {
+    const choices = map.furniture.filter(f => f.action === action && f.anchor);
+    if (!choices.length) return false;
+    const f = choices[Math.floor(Math.random() * choices.length)];
+    if (ent.sleepAnchor) {
+      ent.x = ent.sleepAnchor.x; ent.y = ent.sleepAnchor.y; ent.sleepAnchor = null;
+    }
+    ent.path = collision.findPath(ent.x, ent.y, f.anchor.x, f.anchor.y);
+    ent.targetAction = action;
+    ent.targetObj = f;
+    ent.pose = 'idle';
+    ent.activity = `Heading to ${action}...`;
+    return true;
+  }
+
+  function updateSimulation(dt) {
+    if (sim.speed === 0) return;
+    const prevMin = sim.minutes;
+    // 1 real second = 5 virtual minutes at 1x speed
+    sim.minutes += dt * 5 * sim.speed;
+
+    if (sim.minutes >= 24 * 60) {
+      sim.minutes -= 24 * 60;
+      sim.day += 1;
+      const dow = (sim.day - 1) % 7;
+      if (sim.day % 30 === 0) {
+        const bills = PHASE_ECONOMY[sim.phase].billsMo;
+        sim.funds -= bills;
+        spawnMoneyPopup(-bills);
+        showToast(`Monthly Bills Paid: -RM ${bills.toLocaleString()}`);
+      }
+      if (sim.phase === 4) {
+        const isWk = (dow === 5 || dow === 6) || sim.visitorsForced;
+        entities.filter(e => e.visitor).forEach(v => { v.active = isWk; });
+      }
+    }
+
+    // Weekday Salary at 18:00 (Combined ÷ 22)
+    const dow = (sim.day - 1) % 7;
+    if (dow < 5 && prevMin < 18 * 60 && sim.minutes >= 18 * 60) {
+      const daily = Math.round(PHASE_ECONOMY[sim.phase].salaryMo / 22);
+      sim.funds += daily;
+      audio.playReward();
+      spawnMoneyPopup(daily);
+      showToast(`Weekday Salary Credited: +RM ${daily}`);
+    }
+
+    const hour = sim.minutes / 60;
+
+    for (const ent of entities) {
+      if (!ent.active) continue;
+      if (ent.speechTimer > 0) ent.speechTimer = Math.max(0, ent.speechTimer - dt);
+
+      // Gentle need decay
+      ent.needs.energy = Math.max(10, ent.needs.energy - dt * 0.25 * sim.speed);
+      ent.needs.hunger = Math.max(10, ent.needs.hunger - dt * 0.32 * sim.speed);
+      ent.needs.fun    = Math.max(10, ent.needs.fun    - dt * 0.22 * sim.speed);
+      ent.needs.social = Math.max(10, ent.needs.social - dt * 0.20 * sim.speed);
+
+      // Follow A* Path
+      if (ent.path && ent.path.length > 0) {
+        const next = ent.path[0];
+        const dx = next.x - ent.x, dy = next.y - ent.y;
+        const dist = Math.hypot(dx, dy);
+        const spd = (ent.isAnimal ? 2.4 : 3.1) * dt * sim.speed;
+        if (Math.abs(dx) > Math.abs(dy)) ent.dir = dx > 0 ? 'right' : 'left';
+        else ent.dir = dy > 0 ? 'down' : 'up';
+
+        if (dist <= spd) {
+          ent.x = next.x; ent.y = next.y;
+          ent.path.shift();
+          if (ent.path.length === 0 && ent.targetAction) {
+            const act = ent.targetAction;
+            ent.targetAction = null;
+            if (act === 'sleep' && ent.targetObj && ent.targetObj.slots) {
+              ent.sleepAnchor = { x: ent.x, y: ent.y };
+              const slot = ent.targetObj.slots[ent.id === 'mama' && ent.targetObj.slots[1] ? 1 : 0];
+              ent.x = slot.x + 0.5; ent.y = slot.y + 0.8;
+              ent.pose = 'sleep';
+              ent.activity = 'Sleeping...';
+              ent.needs.energy = Math.min(100, ent.needs.energy + 35);
+            } else if (act === 'swim') {
+              ent.pose = 'swim';
+              ent.activity = 'Swimming in pool';
+              ent.needs.fun = Math.min(100, ent.needs.fun + 25);
+            } else {
+              ent.pose = act === 'relax' ? 'sit' : act;
+              ent.activity = `${act.charAt(0).toUpperCase() + act.slice(1)}ing`;
+              if (act === 'eat' || act === 'bbq') ent.needs.hunger = Math.min(100, ent.needs.hunger + 35);
+              if (act === 'play' || act === 'relax') ent.needs.fun = Math.min(100, ent.needs.fun + 25);
+              if (act === 'pet' || act === 'bbq') ent.needs.social = Math.min(100, ent.needs.social + 20);
+            }
+            if (Math.random() < 0.55 && !ent.isAnimal) say(ent, act);
+          }
+        } else {
+          ent.x += (dx / dist) * spd;
+          ent.y += (dy / dist) * spd;
+        }
+      } else {
+        // Autonomous AI Decision Timer
+        ent.aiTimer -= dt * sim.speed;
+        if (ent.aiTimer <= 0) {
+          ent.aiTimer = 4 + Math.random() * 6;
+          if (ent.isAnimal) {
+            if (ent.species === 'duck' && map.phase === 4) {
+              ent.x = 58 + Math.random() * 4; ent.y = 36.5 + Math.random() * 3;
+              ent.dir = Math.random() < 0.5 ? 'left' : 'right';
+            } else {
+              const rx = Math.max(4, Math.min(map.W - 4, ent.x + (Math.random() * 8 - 4)));
+              const ry = Math.max(4, Math.min(map.H - 4, ent.y + (Math.random() * 8 - 4)));
+              ent.path = collision.findPath(ent.x, ent.y, rx, ry);
+            }
+          } else {
+            // Wake up at 6:00 AM; bedtime 9:00 PM kids / 10:30 PM adults
+            const bedtime = ent.isChild ? (hour >= 21 || hour < 6) : (hour >= 22.5 || hour < 6);
+            if (bedtime && !ent.visitor) {
+              if (ent.pose !== 'sleep') sendEntityToFurniture(ent, 'sleep');
+            } else if (ent.id === 'papa' && map.phase === 4 && dow < 5 && hour >= 8 && hour < 18) {
+              sendEntityToFurniture(ent, 'work');
+            } else if (ent.needs.hunger < 45) {
+              sendEntityToFurniture(ent, 'eat');
+            } else {
+              const acts = ent.isChild ? ['play', 'relax', 'pet', 'eat'] : ['relax', 'cook', 'eat', 'bbq', 'pet'];
+              sendEntityToFurniture(ent, acts[Math.floor(Math.random() * acts.length)]);
+            }
+          }
+        }
+      }
+    }
+
+    // Camera Follow
+    if (camera.follow) {
+      const sel = entities.find(e => e.id === sim.selectedId && e.active);
+      if (sel) {
+        camera.x += (sel.x * TILE - camera.x) * 0.12;
+        camera.y += (sel.y * TILE - camera.y) * 0.12;
+        camera.clamp();
+      }
+    }
+  }
+
+  function updateHUD() {
+    const dow = DAYS[(sim.day - 1) % 7];
+    const hh = String(Math.floor(sim.minutes / 60)).padStart(2, '0');
+    const mm = String(Math.floor(sim.minutes % 60)).padStart(2, '0');
+    document.getElementById('clock-pill').textContent = `${dow} D${sim.day} • ${hh}:${mm}`;
+    document.getElementById('funds-pill').textContent = `RM ${Math.round(sim.funds).toLocaleString()}`;
+    document.getElementById('zoom-label').textContent = `${camera.zoom.toFixed(1)}×`;
+    document.getElementById('btn-follow').classList.toggle('active', camera.follow);
+
+    const sel = entities.find(e => e.id === sim.selectedId && e.active) || entities.find(e => e.active);
+    if (sel) {
+      const img = document.getElementById('selected-pill-img');
+      const key = `${sel.id}_${sel.isBaby ? 'b' : 'a'}`;
+      if (img && img.dataset.key !== key) {
+        img.src = getPortraitDataURL(sel);
+        img.dataset.key = key;
+      }
+      document.getElementById('selected-pill-name').textContent = sel.name;
+      document.getElementById('selected-pill-act').textContent = sel.activity;
+    }
+
+    const roomEl = document.getElementById('room-pill');
+    if (roomEl) {
+      if (sim.hoveredRoom) {
+        roomEl.textContent = sim.hoveredRoom;
+        roomEl.classList.add('visible');
+      } else {
+        roomEl.classList.remove('visible');
+      }
+    }
+  }
+
+  function openTab(tab) {
+    audio.playClick();
+    const drawer = document.getElementById('side-drawer');
+    if (activeTab === tab) {
+      activeTab = null;
+      drawer.classList.add('hidden');
+      document.querySelectorAll('.dock-btn').forEach(b => b.classList.remove('active'));
+      return;
+    }
+    activeTab = tab;
+    drawer.classList.remove('hidden');
+    document.querySelectorAll('.dock-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+    renderDrawer();
+  }
+
+  function renderDrawer() {
+    if (!activeTab) return;
+    const title = document.getElementById('drawer-title');
+    const body = document.getElementById('drawer-body');
+    const sel = entities.find(e => e.id === sim.selectedId && e.active) || entities[0];
+
+    if (activeTab === 'family') {
+      const act = entities.filter(e => e.active);
+      title.textContent = `FAMILY ROSTER (${act.length} ACTIVE)`;
+      body.innerHTML = act.map(e => `
+        <div class="roster-card ${e.id === sim.selectedId ? 'selected' : ''}" data-select="${e.id}">
+          <img class="roster-portrait" src="${getPortraitDataURL(e)}" alt="${e.name}" />
+          <div class="roster-meta">
+            <div class="roster-name">${e.name} <small style="font-weight:400;color:#6e5846">(${e.role})</small></div>
+            <div class="roster-sub">${e.activity}</div>
+          </div>
+          <span class="ui-btn icon-btn">GO</span>
+        </div>
+      `).join('');
+      body.querySelectorAll('[data-select]').forEach(el => {
+        el.onclick = () => {
+          sim.selectedId = el.dataset.select;
+          camera.follow = true;
+          audio.playClick();
+          updateHUD();
+          renderDrawer();
+        };
+      });
+    } else if (activeTab === 'needs') {
+      title.textContent = `NEEDS — ${sel.name.toUpperCase()}`;
+      const bar = (lbl, val, col) => `
+        <div class="need-row">
+          <div class="need-label"><span>${lbl}</span><span>${Math.round(val)}%</span></div>
+          <div class="need-track"><div class="need-fill" style="width:${val}%;background:${col}"></div></div>
+        </div>`;
+      body.innerHTML = `
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;padding:6px;background:var(--cream-panel);border:2px solid var(--wood-mid);border-radius:4px">
+          <img class="roster-portrait" style="width:34px;height:34px" src="${getPortraitDataURL(sel)}" alt="${sel.name}" />
+          <div><strong>${sel.name}</strong> — ${sel.role}<br/><small>${sel.activity}</small></div>
+        </div>
+        ${bar('Energy', sel.needs.energy, '#5ea86b')}
+        ${bar('Hunger', sel.needs.hunger, '#eab543')}
+        ${bar('Entertainment', sel.needs.fun, '#4d94d4')}
+        ${bar('Social', sel.needs.social, '#d97a96')}
+      `;
+    } else if (activeTab === 'activities') {
+      title.textContent = `DIRECT ${sel.name.toUpperCase()}`;
+      body.innerHTML = `
+        <div class="section-label">Send ${sel.name} To</div>
+        <div class="action-grid">
+          <button class="ui-btn" data-act="sleep">Sleep</button>
+          <button class="ui-btn" data-act="eat">Eat Meal</button>
+          <button class="ui-btn" data-act="cook">Cook</button>
+          <button class="ui-btn" data-act="bathe">Bathe</button>
+          <button class="ui-btn" data-act="relax">Watch TV</button>
+          <button class="ui-btn" data-act="play">Play</button>
+          <button class="ui-btn" data-act="work">WFH Work</button>
+          <button class="ui-btn" data-act="bbq">BBQ Patio</button>
+        </div>
+        <div class="section-label">Social & Swimming</div>
+        <div class="action-grid">
+          <button class="ui-btn" id="act-swim">Swim in Pool</button>
+          <button class="ui-btn" id="act-chat">Say Hello</button>
+        </div>
+      `;
+      body.querySelectorAll('[data-act]').forEach(btn => {
+        btn.onclick = () => {
+          if (!sendEntityToFurniture(sel, btn.dataset.act)) showToast('Not available in this Phase!');
+          else audio.playClick();
+        };
+      });
+      document.getElementById('act-swim').onclick = () => {
+        const pool = map.water.find(w => w.style === 'pool');
+        if (!pool) return showToast('Pool unlocks in Phase 4!');
+        const lane = pool.lanes[Math.floor(Math.random() * pool.lanes.length)];
+        sel.x = lane.x + 0.5; sel.y = lane.y + 0.5; sel.path = []; sel.pose = 'swim';
+        sel.activity = 'Swimming in pool'; say(sel, 'swim'); audio.playPop(); updateHUD();
+      };
+      document.getElementById('act-chat').onclick = () => { say(sel, 'social'); audio.playPop(); };
+    } else if (activeTab === 'inventory') {
+      title.textContent = 'PROGRESSION & MEMORIES';
+      const nextP = sim.phase < 4 ? sim.phase + 1 : null;
+      const nextCost = nextP ? PHASE_ECONOMY[nextP].upgradeCost : 0;
+      const econ = PHASE_ECONOMY[sim.phase];
+      body.innerHTML = `
+        <div class="section-label">Phase ${sim.phase}: ${econ.name}</div>
+        <div>Monthly Salary: <strong>RM ${econ.salaryMo.toLocaleString()}</strong></div>
+        <div>Daily Weekday Pay: <strong>RM ${Math.round(econ.salaryMo / 22)}</strong></div>
+        <div>Monthly Bills (30d): <strong>RM ${econ.billsMo.toLocaleString()}</strong></div>
+        ${nextP ? `<button id="btn-upgrade" class="ui-btn active" style="width:100%;margin-top:8px">UPGRADE TO PHASE ${nextP} (RM ${nextCost.toLocaleString()})</button>` : '<div style="margin-top:6px;color:#2b6e3c;font-weight:700">★ Dream Home Complete!</div>'}
+        <div class="section-label">Family Memory Album</div>
+        ${sim.memories.map(m => `<div class="memory-item">${m}</div>`).join('')}
+      `;
+      const upBtn = document.getElementById('btn-upgrade');
+      if (upBtn) {
+        upBtn.onclick = () => {
+          if (sim.funds >= nextCost) {
+            sim.funds -= nextCost;
+            spawnMoneyPopup(-nextCost);
+            sim.memories.unshift(`Day ${sim.day}: Upgraded to Phase ${nextP} (${PHASE_ECONOMY[nextP].name})!`);
+            audio.playReward();
+            loadPhase(nextP, true);
+          } else showToast(`Need RM ${(nextCost - sim.funds).toLocaleString()} more!`);
+        };
+      }
+    } else if (activeTab === 'settings') {
+      title.textContent = 'SETTINGS & DEV TOOLS';
+      body.innerHTML = `
+        <div class="setting-row"><span>Cozy Sound Effects</span><button id="set-audio" class="ui-btn ${audio.enabled ? 'active' : ''}">${audio.enabled ? 'ON' : 'OFF'}</button></div>
+        <div class="setting-row"><span>Nameplates & Bubbles</span><button id="set-labels" class="ui-btn ${sim.showLabels ? 'active' : ''}">${sim.showLabels ? 'ON' : 'OFF'}</button></div>
+        <div class="setting-row"><span>Lighting Mode</span><button id="set-light" class="ui-btn active">${sim.lightingMode.toUpperCase()}</button></div>
+        <div class="section-label">Developer Debug Mode</div>
+        <div class="setting-row">
+          <span>Test Phase</span>
+          <div style="display:flex;gap:3px">
+            <button data-phase="1" class="ui-btn icon-btn ${sim.phase === 1 ? 'active' : ''}">P1</button>
+            <button data-phase="2" class="ui-btn icon-btn ${sim.phase === 2 ? 'active' : ''}">P2</button>
+            <button data-phase="3" class="ui-btn icon-btn ${sim.phase === 3 ? 'active' : ''}">P3</button>
+            <button data-phase="4" class="ui-btn icon-btn ${sim.phase === 4 ? 'active' : ''}">P4</button>
+          </div>
+        </div>
+        <div class="setting-row"><span>Collision Grid Overlay</span><button id="set-grid" class="ui-btn ${sim.showGrid ? 'active' : ''}">${sim.showGrid ? 'ON' : 'OFF'}</button></div>
+        <div class="setting-row"><span>Map Integrity Audit</span><button id="btn-audit" class="ui-btn">RUN AUDIT</button></div>
+        <div class="section-label">Local Storage Save</div>
+        <div class="action-grid">
+          <button id="btn-save" class="ui-btn">Save Game</button>
+          <button id="btn-load" class="ui-btn">Load Save</button>
+        </div>
+      `;
+      body.querySelectorAll('[data-phase]').forEach(btn => {
+        btn.onclick = () => { audio.playClick(); loadPhase(Number(btn.dataset.phase)); };
+      });
+      document.getElementById('set-audio').onclick = () => { audio.toggle(); renderDrawer(); };
+      document.getElementById('set-labels').onclick = () => { sim.showLabels = !sim.showLabels; renderDrawer(); };
+      document.getElementById('set-light').onclick = () => {
+        const modes = ['auto', 'day', 'golden', 'evening'];
+        sim.lightingMode = modes[(modes.indexOf(sim.lightingMode) + 1) % modes.length];
+        audio.playClick(); renderDrawer();
+      };
+      document.getElementById('set-grid').onclick = () => { sim.showGrid = !sim.showGrid; renderDrawer(); };
+      document.getElementById('btn-audit').onclick = () => {
+        const doorsOk = map.doors.every(d => collision.isWalkable(d.x, d.y));
+        const anchorsOk = map.furniture.every(f => !f.anchor || collision.isWalkable(f.anchor.x, f.anchor.y));
+        showToast(`Audit P${sim.phase} (${map.W}×${map.H}): Doors ${doorsOk ? 'PASS' : 'FAIL'} • Anchors ${anchorsOk ? 'PASS' : 'FAIL'}`);
+      };
+      document.getElementById('btn-save').onclick = () => {
+        try {
+          localStorage.setItem(SAVE_KEY, JSON.stringify({ phase: sim.phase, day: sim.day, minutes: sim.minutes, funds: sim.funds, memories: sim.memories }));
+          showToast('Saved to Local Storage!');
+        } catch (_) { showToast('Save failed.'); }
+      };
+      document.getElementById('btn-load').onclick = () => {
+        try {
+          const raw = localStorage.getItem(SAVE_KEY);
+          if (!raw) return showToast('No local save found.');
+          const data = JSON.parse(raw);
+          loadPhase(data.phase || 4, true);
+          sim.day = data.day || 1; sim.minutes = data.minutes || 540; sim.funds = data.funds || 30000;
+          if (Array.isArray(data.memories)) sim.memories = data.memories;
+          updateHUD(); showToast('Loaded Local Save!');
+        } catch (_) { showToast('Load failed.'); }
+      };
+    }
+  }
+
+  /* ============================================================================
+   * 12. INPUT CONTROLS (DESKTOP MOUSE + MOBILE TOUCH + HOVER JUICE)
+   * ============================================================================ */
+  document.querySelectorAll('[data-speed]').forEach(btn => {
+    btn.onclick = () => {
+      sim.speed = Number(btn.dataset.speed);
+      document.querySelectorAll('[data-speed]').forEach(b => b.classList.toggle('active', b === btn));
+      audio.playClick();
+    };
+  });
+
+  document.getElementById('selected-pill').onclick = () => {
+    if (activeTab !== 'needs') openTab('needs'); else audio.playClick();
+  };
+  document.querySelectorAll('.dock-btn').forEach(btn => btn.onclick = () => openTab(btn.dataset.tab));
+  document.getElementById('btn-close-drawer').onclick = () => openTab(activeTab);
+  document.getElementById('btn-fit').onclick = () => { camera.fit(); updateHUD(); audio.playClick(); };
+  document.getElementById('btn-zoom-in').onclick = () => { camera.setZoom(camera.zoom * 1.25); updateHUD(); audio.playClick(); };
+  document.getElementById('btn-zoom-out').onclick = () => { camera.setZoom(camera.zoom / 1.25); updateHUD(); audio.playClick(); };
+  document.getElementById('btn-follow').onclick = () => { camera.follow = !camera.follow; updateHUD(); audio.playClick(); };
+
+  document.getElementById('btn-collapse').onclick = () => {
+    ['hud-top', 'hud-dock', 'selected-pill', 'room-pill'].forEach(id => document.getElementById(id).classList.add('hidden'));
+    document.getElementById('btn-expand').classList.remove('hidden');
+  };
+  document.getElementById('btn-expand').onclick = () => {
+    ['hud-top', 'hud-dock', 'selected-pill', 'room-pill'].forEach(id => document.getElementById(id).classList.remove('hidden'));
+    document.getElementById('btn-expand').classList.add('hidden');
+  };
+
+  let dragging = false, lastX = 0, lastY = 0, movedDist = 0;
+
+  canvas.addEventListener('mousedown', e => {
+    dragging = true; movedDist = 0; lastX = e.clientX; lastY = e.clientY;
+  });
+
+  window.addEventListener('mousemove', e => {
+    if (!dragging) return;
+    const dx = e.clientX - lastX, dy = e.clientY - lastY;
+    movedDist += Math.hypot(dx, dy);
+    if (movedDist > 4) {
+      camera.follow = false;
+      camera.x -= dx / camera.zoom;
+      camera.y -= dy / camera.zoom;
+      camera.clamp();
+    }
+    lastX = e.clientX; lastY = e.clientY;
+  });
+
+  window.addEventListener('mouseup', e => {
+    if (dragging && movedDist <= 5) handleWorldClick(e.clientX, e.clientY);
+    dragging = false;
+  });
+
+  canvas.addEventListener('mousemove', e => {
+    if (dragging && movedDist > 4) return;
+    const pt = camera.screenToWorld(e.clientX, e.clientY);
+    const hitEnt = entities.find(en => en.active && Math.hypot(en.x - pt.x, en.y - pt.y) < 1.3);
+    sim.hoveredEntity = hitEnt ? hitEnt.id : null;
+
+    const hitFurn = !hitEnt ? map.furniture.find(f =>
+      f.action && f.anchor && pt.x >= f.x && pt.x <= f.x + f.w && pt.y >= f.y && pt.y <= f.y + f.h
+    ) : null;
+    sim.hoveredFurniture = hitFurn || null;
+
+    const room = map.rooms.find(r => pt.x >= r.x && pt.x < r.x + r.w && pt.y >= r.y && pt.y < r.y + r.h)
+      || map.outdoorZones.find(z => pt.x >= z.x && pt.x < z.x + z.w && pt.y >= z.y && pt.y < z.y + z.h);
+    if (hitEnt) sim.hoveredRoom = `${hitEnt.name.toUpperCase()} • ${hitEnt.role}`;
+    else if (hitFurn) sim.hoveredRoom = `${room ? room.name.toUpperCase() + ' • ' : ''}${hitFurn.action.toUpperCase()}`;
+    else if (room) sim.hoveredRoom = room.name.toUpperCase();
+    else sim.hoveredRoom = '';
+    canvas.style.cursor = (hitEnt || hitFurn) ? 'pointer' : 'grab';
+  });
+
+  canvas.addEventListener('mouseleave', () => {
+    sim.hoveredEntity = null; sim.hoveredFurniture = null; sim.hoveredRoom = '';
+  });
+
+  canvas.addEventListener('wheel', e => {
+    e.preventDefault();
+    camera.setZoom(camera.zoom * (e.deltaY < 0 ? 1.15 : 0.87));
+    updateHUD();
+  }, { passive: false });
+
+  // Mobile Touch Pan & Tap
+  canvas.addEventListener('touchstart', e => {
+    if (e.touches.length === 1) {
+      dragging = true; movedDist = 0;
+      lastX = e.touches[0].clientX; lastY = e.touches[0].clientY;
+    }
+  }, { passive: true });
+  canvas.addEventListener('touchmove', e => {
+    if (!dragging || e.touches.length !== 1) return;
+    const dx = e.touches[0].clientX - lastX, dy = e.touches[0].clientY - lastY;
+    movedDist += Math.hypot(dx, dy);
+    if (movedDist > 4) {
+      camera.follow = false;
+      camera.x -= dx / camera.zoom; camera.y -= dy / camera.zoom; camera.clamp();
+    }
+    lastX = e.touches[0].clientX; lastY = e.touches[0].clientY;
+  }, { passive: true });
+  canvas.addEventListener('touchend', e => {
+    if (dragging && movedDist <= 6 && e.changedTouches[0]) {
+      handleWorldClick(e.changedTouches[0].clientX, e.changedTouches[0].clientY);
+    }
+    dragging = false;
+  });
+
+  function handleWorldClick(sx, sy) {
+    const pt = camera.screenToWorld(sx, sy);
+    const hit = entities.find(e => e.active && Math.hypot(e.x - pt.x, e.y - pt.y) < 1.3);
+    if (hit) {
+      sim.selectedId = hit.id;
+      audio.playClick();
+      updateHUD();
+      renderDrawer();
+      showToast(`Selected ${hit.name}`);
+      return;
+    }
+    const sel = entities.find(e => e.id === sim.selectedId && e.active);
+    if (!sel) return;
+
+    const hitFurn = map.furniture.find(f =>
+      f.action && f.anchor && pt.x >= f.x && pt.x <= f.x + f.w && pt.y >= f.y && pt.y <= f.y + f.h
+    );
+    if (hitFurn && !sel.isAnimal) {
+      if (sel.sleepAnchor) { sel.x = sel.sleepAnchor.x; sel.y = sel.sleepAnchor.y; sel.sleepAnchor = null; }
+      sel.path = collision.findPath(sel.x, sel.y, hitFurn.anchor.x, hitFurn.anchor.y);
+      sel.targetAction = hitFurn.action;
+      sel.targetObj = hitFurn;
+      sel.pose = 'idle';
+      sel.activity = `Heading to ${hitFurn.action}...`;
+      sim.walkRing = { x: hitFurn.anchor.x + 0.5, y: hitFurn.anchor.y + 0.5, life: 0.85, maxLife: 0.85 };
+      audio.playClick();
+      updateHUD();
+      return;
+    }
+
+    if (sel.sleepAnchor) { sel.x = sel.sleepAnchor.x; sel.y = sel.sleepAnchor.y; sel.sleepAnchor = null; }
+    sel.path = collision.findPath(sel.x, sel.y, pt.x, pt.y);
+    sel.targetAction = null;
+    sel.pose = 'idle';
+    sel.activity = 'Walking...';
+    sim.walkRing = { x: pt.x, y: pt.y, life: 0.85, maxLife: 0.85 };
+    audio.playClick();
+    updateHUD();
+  }
+
+  /* ============================================================================
+   * 13. BOOTSTRAP & 60 FPS MAIN LOOP
+   * ============================================================================ */
+  let lastTs = 0, animTime = 0, hudTimer = 0;
+  function loop(ts) {
+    const dt = Math.min(0.05, (ts - lastTs) / 1000 || 0.016);
+    lastTs = ts;
+    animTime += dt;
+
+    updateSimulation(dt);
+    if (sim.walkRing && sim.walkRing.life > 0) {
+      sim.walkRing.life = Math.max(0, sim.walkRing.life - dt);
+    }
+    renderer.render(ctx, camera, map, collision, entities, sim, animTime);
+
+    hudTimer += dt;
+    if (hudTimer >= 0.25) {
+      hudTimer = 0;
+      updateHUD();
+    }
+    requestAnimationFrame(loop);
+  }
+
+  window.addEventListener('resize', resizeCanvas);
+  window.onload = () => {
+    bakeTiles();
+    resizeCanvas();
+    loadPhase(4, true);
+    requestAnimationFrame(loop);
+  };
+})();
+</script>
 </body>
 </html>
