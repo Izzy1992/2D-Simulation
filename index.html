@@ -804,43 +804,67 @@
           break;
         }
         case 'sofa': {
+          // Detailed cozy top-down three-seat sofa: wooden feet, deep frame, backrest and separate cushions.
           const col = f.color || '#4c7cb0';
-          px(g, x0, y0, fw, fh, '#241914');
-          px(g, x0 + 1, y0 + 1, fw - 2, fh - 2, col);
-          // Backrest & top highlight
-          px(g, x0 + 2, y0 + 2, fw - 4, 7, 'rgba(255,255,255,0.16)');
-          px(g, x0 + 2, y0 + 2, fw - 4, 2, 'rgba(255,255,255,0.35)');
-          // Cushions
-          const cCount = 3;
-          const cw = Math.floor((fw - 14) / cCount);
-          for (let i = 0; i < cCount; i++) {
-            const cx = x0 + 7 + i * cw;
-            px(g, cx, y0 + 10, cw - 1, fh - 13, 'rgba(255,255,255,0.12)');
-            px(g, cx, y0 + fh - 5, cw - 1, 2, 'rgba(0,0,0,0.16)');
+          const innerW = Math.max(1, fw - 4);
+          px(g, x0 + 4, y0 + fh - 4, fw - 8, 3, 'rgba(20,13,9,0.30)');
+          px(g, x0 + 5, y0 + fh - 3, 5, 3, '#49301f');
+          px(g, x0 + fw - 10, y0 + fh - 3, 5, 3, '#49301f');
+          px(g, x0, y0 + 1, fw, fh - 2, '#241914');
+          px(g, x0 + 1, y0 + 2, fw - 2, fh - 4, '#68452f');
+          // Raised backrest
+          px(g, x0 + 3, y0 + 3, fw - 6, 8, '#315477');
+          px(g, x0 + 4, y0 + 3, fw - 8, 2, 'rgba(255,255,255,0.34)');
+          px(g, x0 + 4, y0 + 9, fw - 8, 2, 'rgba(0,0,0,0.22)');
+          // Seat base and three individually outlined cushions
+          px(g, x0 + 5, y0 + 12, innerW - 6, fh - 15, '#34251e');
+          const seatW = Math.floor((fw - 18) / 3);
+          for (let i = 0; i < 3; i++) {
+            const sx = x0 + 7 + i * (seatW + 1);
+            px(g, sx, y0 + 13, seatW, Math.max(5, fh - 18), col);
+            px(g, sx + 1, y0 + 14, Math.max(1, seatW - 2), 2, 'rgba(255,255,255,0.27)');
+            px(g, sx + 1, y0 + 16, 1, Math.max(2, fh - 23), 'rgba(255,255,255,0.13)');
+            px(g, sx + 1, y0 + fh - 7, Math.max(1, seatW - 2), 1, 'rgba(0,0,0,0.20)');
           }
-          // Side armrests & throw pillow
-          px(g, x0 + 1, y0 + 3, 5, fh - 5, 'rgba(0,0,0,0.18)');
-          px(g, x0 + fw - 6, y0 + 3, 5, fh - 5, 'rgba(0,0,0,0.18)');
-          px(g, x0 + 8, y0 + 9, 5, 5, '#f2c657');
-          px(g, x0 + fw - 13, y0 + 9, 5, 5, '#eb889a');
+          // Thick padded arms and two contrasting throw pillows
+          px(g, x0 + 1, y0 + 5, 5, fh - 9, '#355879');
+          px(g, x0 + 2, y0 + 6, 2, fh - 12, 'rgba(255,255,255,0.20)');
+          px(g, x0 + fw - 6, y0 + 5, 5, fh - 9, '#355879');
+          px(g, x0 + fw - 4, y0 + 6, 2, fh - 12, 'rgba(255,255,255,0.20)');
+          px(g, x0 + 9, y0 + 14, 5, 4, '#f2c657');
+          px(g, x0 + fw - 15, y0 + 14, 5, 4, '#eb889a');
           break;
         }
         case 'armchair': {
+          // Compact matching lounge chair with padded arms and a recessed seat.
           const col = f.color || '#6d9c68';
-          px(g, x0, y0, fw, fh, '#241914');
-          px(g, x0 + 1, y0 + 1, fw - 2, fh - 2, col);
-          px(g, x0 + 2, y0 + 2, fw - 4, 5, 'rgba(255,255,255,0.22)');
-          px(g, x0 + 4, y0 + 8, fw - 8, fh - 11, 'rgba(255,255,255,0.12)');
-          px(g, x0 + 1, y0 + 3, 3, fh - 5, 'rgba(0,0,0,0.18)');
-          px(g, x0 + fw - 4, y0 + 3, 3, fh - 5, 'rgba(0,0,0,0.18)');
+          px(g, x0 + 4, y0 + fh - 4, fw - 8, 3, 'rgba(20,13,9,0.28)');
+          px(g, x0, y0 + 1, fw, fh - 2, '#241914');
+          px(g, x0 + 1, y0 + 2, fw - 2, fh - 4, '#60412d');
+          px(g, x0 + 3, y0 + 3, fw - 6, 7, '#426d4b');
+          px(g, x0 + 4, y0 + 4, fw - 8, 2, 'rgba(255,255,255,0.30)');
+          px(g, x0 + 5, y0 + 12, fw - 10, fh - 16, '#263b2b');
+          px(g, x0 + 6, y0 + 13, fw - 12, fh - 18, col);
+          px(g, x0 + 7, y0 + 14, fw - 14, 2, 'rgba(255,255,255,0.24)');
+          px(g, x0 + 2, y0 + 6, 4, fh - 11, '#426d4b');
+          px(g, x0 + 3, y0 + 7, 2, fh - 14, 'rgba(255,255,255,0.18)');
+          px(g, x0 + fw - 6, y0 + 6, 4, fh - 11, '#426d4b');
+          px(g, x0 + fw - 5, y0 + 7, 2, fh - 14, 'rgba(255,255,255,0.18)');
+          px(g, x0 + Math.floor(fw / 2) - 2, y0 + 15, 4, 3, '#e8c27a');
           break;
         }
         case 'tv': {
-          px(g, x0 + 2, y0 + fh - 10, fw - 4, 10, '#4d311d');
-          px(g, x0 + 3, y0 + fh - 9, fw - 6, 8, '#7a5032');
-          px(g, x0 + 4, y0 + 2, fw - 8, fh - 12, '#1f242b');
-          px(g, x0 + 6, y0 + 4, fw - 12, fh - 16, '#48769e');
-          px(g, x0 + 7, y0 + 5, 5, 3, '#8ec5ed');
+          // Flat-screen television on a low timber media console, viewed from above.
+          px(g, x0 + 4, y0 + fh - 9, fw - 8, 7, '#241914');
+          px(g, x0 + 5, y0 + fh - 8, fw - 10, 5, '#875832');
+          px(g, x0 + 7, y0 + fh - 7, fw - 14, 1, '#c18a55');
+          px(g, x0 + 2, y0 + 2, fw - 4, fh - 12, '#171b20');
+          px(g, x0 + 4, y0 + 3, fw - 8, fh - 15, '#29343e');
+          px(g, x0 + 6, y0 + 5, fw - 12, fh - 19, '#315d7a');
+          px(g, x0 + 7, y0 + 6, Math.max(3, Math.floor(fw * 0.30)), 3, '#a8d8f1');
+          px(g, x0 + 8, y0 + 10, Math.max(4, Math.floor(fw * 0.22)), 2, 'rgba(255,255,255,0.30)');
+          px(g, x0 + fw - 9, y0 + fh - 11, 2, 2, '#f0c454');
+          px(g, x0 + 6, y0 + 1, fw - 12, 1, 'rgba(255,255,255,0.25)');
           break;
         }
         case 'bookshelf': {
@@ -1001,6 +1025,55 @@
           px(g, x0, y0, fw, fh, '#2e1d12');
           px(g, x0 + 1, y0 + 1, fw - 2, fh - 2, f.color || '#8c6239');
         }
+      }
+
+      // UNIVERSAL DETAIL PASS — extends the living-room pixel-art finish
+      // to every prop without changing its footprint, anchor, coordinates or hitbox.
+      // Each treatment is deliberately contained inside the existing sprite bounds.
+      const woodKinds = ['wardrobe', 'dresser', 'bookshelf', 'counter', 'dining_table', 'desk', 'picnic_table', 'cat_house', 'chicken_coop'];
+      const fabricKinds = ['bed', 'crib', 'chair'];
+      const metalKinds = ['fridge', 'stove', 'sink', 'shower', 'toilet', 'bbq_grill', 'car'];
+
+      if (woodKinds.includes(f.kind)) {
+        // Warm timber edge bevel and subtle plank/grain details.
+        px(g, x0 + 2, y0 + 1, Math.max(1, fw - 4), 1, 'rgba(255,230,190,0.34)');
+        px(g, x0 + 2, y0 + fh - 2, Math.max(1, fw - 4), 1, 'rgba(35,20,10,0.24)');
+        if (fw > 18 && fh > 12) {
+          px(g, x0 + 4, y0 + Math.floor(fh * 0.34), fw - 8, 1, 'rgba(255,220,170,0.13)');
+          px(g, x0 + 5, y0 + Math.floor(fh * 0.68), Math.max(2, fw - 12), 1, 'rgba(45,25,12,0.12)');
+          px(g, x0 + 3, y0 + 3, 2, 2, 'rgba(255,239,205,0.25)');
+        }
+      } else if (fabricKinds.includes(f.kind)) {
+        // Soft textile highlights, stitched seams and padded edge definition.
+        px(g, x0 + 2, y0 + 2, Math.max(1, fw - 4), 1, 'rgba(255,255,255,0.22)');
+        px(g, x0 + 2, y0 + fh - 3, Math.max(1, fw - 4), 1, 'rgba(30,25,25,0.16)');
+        if (fw > 20 && fh > 18) {
+          for (let sx = x0 + 5; sx < x0 + fw - 5; sx += 8) {
+            px(g, sx, y0 + fh - 5, 2, 1, 'rgba(255,245,225,0.30)');
+          }
+        }
+      } else if (metalKinds.includes(f.kind)) {
+        // Cool ceramic/metal bevels and controlled reflected-light pixels.
+        px(g, x0 + 2, y0 + 1, Math.max(1, fw - 4), 1, 'rgba(255,255,255,0.38)');
+        px(g, x0 + 1, y0 + 2, 1, Math.max(1, fh - 4), 'rgba(255,255,255,0.18)');
+        px(g, x0 + fw - 2, y0 + 2, 1, Math.max(1, fh - 4), 'rgba(0,0,0,0.18)');
+        if (fw > 18 && fh > 14) {
+          px(g, x0 + 4, y0 + 4, Math.max(2, Math.floor(fw * 0.22)), 1, 'rgba(255,255,255,0.22)');
+        }
+      } else if (['train_track', 'slide', 'swing'].includes(f.kind)) {
+        // Children's play equipment: clean edge highlights and readable structure.
+        px(g, x0 + 2, y0 + 2, Math.max(1, fw - 4), 1, 'rgba(255,255,255,0.30)');
+        px(g, x0 + 2, y0 + fh - 3, Math.max(1, fw - 4), 1, 'rgba(25,25,25,0.18)');
+      }
+
+      // Tiny warm hardware accents on storage and cabinetry.
+      if (f.kind === 'wardrobe' || f.kind === 'dresser') {
+        px(g, x0 + Math.floor(fw / 2) - 1, y0 + Math.floor(fh / 2), 2, 2, '#f5d27b');
+        px(g, x0 + Math.floor(fw / 2), y0 + Math.floor(fh / 2), 1, 1, '#fff0bd');
+      }
+      // Gentle screen-glass glint on the TV; no changes to screen or console placement.
+      if (f.kind === 'tv' && fw > 12) {
+        px(g, x0 + 7, y0 + 7, Math.max(2, Math.floor(fw * 0.18)), 1, 'rgba(255,255,255,0.34)');
       }
 
       const out = { canvas: c, ox: padX, oy: padTop };
