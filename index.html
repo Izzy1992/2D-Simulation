@@ -21,245 +21,129 @@
       --blue: #467bb0;
       --font-px: "Silkscreen", monospace;
     }
-
-    * {
-      box-sizing: border-box;
-      user-select: none;
-      -webkit-user-select: none;
-    }
-
+    * { box-sizing: border-box; user-select: none; -webkit-user-select: none; }
     html, body {
-      margin: 0;
-      padding: 0;
-      width: 100%;
-      height: 100%;
-      overflow: hidden;
-      background: #263824;
-      font-family: var(--font-px);
-      color: var(--ink);
+      margin: 0; padding: 0; width: 100%; height: 100%;
+      overflow: hidden; background: #263824;
+      font-family: var(--font-px); color: var(--ink);
     }
-
     #viewport {
-      position: relative;
-      width: 100%;
-      height: 100%;
-      overflow: hidden;
-      touch-action: none;
+      position: relative; width: 100%; height: 100%;
+      overflow: hidden; touch-action: none;
     }
-
     #game-canvas {
-      display: block;
-      width: 100%;
-      height: 100%;
-      image-rendering: pixelated;
-      image-rendering: crisp-edges;
+      display: block; width: 100%; height: 100%;
+      image-rendering: pixelated; image-rendering: crisp-edges;
       cursor: grab;
     }
+    #game-canvas:active { cursor: grabbing; }
 
-    #game-canvas:active {
-      cursor: grabbing;
-    }
-
-    /* Cozy 16-bit Pixel Panels */
+    /* Cozy 16-bit Storybook Panels */
     .cozy-panel {
       background: var(--cream-bg);
       border: 3px solid var(--ink);
       box-shadow: inset 0 0 0 2px #fffaf0, 0 4px 0 rgba(24, 16, 10, 0.35);
       border-radius: 6px;
     }
-
     .ui-btn {
-      font-family: var(--font-px);
-      font-size: 10px;
-      font-weight: 700;
-      color: var(--ink);
-      background: var(--cream-soft);
-      border: 2px solid var(--ink);
-      border-radius: 4px;
-      padding: 5px 8px;
-      cursor: pointer;
-      box-shadow: inset 0 -2px 0 rgba(0, 0, 0, 0.14);
+      font-family: var(--font-px); font-size: 9px; font-weight: 700;
+      color: var(--ink); background: var(--cream-soft);
+      border: 2px solid var(--ink); border-radius: 4px;
+      padding: 4px 7px; cursor: pointer;
+      box-shadow: inset 0 -2px 0 rgba(0,0,0,0.14);
       transition: transform 0.06s ease, background 0.1s ease;
     }
-
     .ui-btn:hover { background: #fff7e6; }
     .ui-btn:active { transform: translateY(1px); }
     .ui-btn.active {
-      background: var(--gold);
-      color: var(--ink);
+      background: var(--gold); color: var(--ink);
       box-shadow: inset 0 -2px 0 rgba(120, 75, 10, 0.3);
     }
     .ui-btn.primary { background: var(--green); color: #fffdf5; }
     .ui-btn.danger { background: var(--red); color: #fffdf5; }
-    .icon-btn { min-width: 28px; padding: 5px 6px; text-align: center; }
+    .icon-btn { min-width: 24px; padding: 4px 5px; text-align: center; }
 
-    /* Top Telemetry Bar */
+    /* Slim Single-Row Top Telemetry Bar */
     #hud-top {
-      position: absolute;
-      top: 8px;
-      left: 8px;
-      right: 8px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 6px;
-      padding: 6px 10px;
-      z-index: 20;
+      position: absolute; top: 6px; left: 6px; right: 6px;
+      display: flex; flex-wrap: nowrap; align-items: center; justify-content: space-between;
+      gap: 4px; padding: 4px 8px; z-index: 20; overflow-x: auto;
     }
-
-    .hud-section { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+    .hud-section { display: flex; align-items: center; gap: 4px; flex-shrink: 0; }
     .game-logo {
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.5px;
-      color: var(--wood-dark);
-      margin-right: 4px;
+      font-size: 10px; font-weight: 700; letter-spacing: 0.4px;
+      color: var(--wood-dark); margin-right: 3px; white-space: nowrap;
     }
-
     .stat-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      background: #fffaf0;
-      border: 2px solid var(--wood-mid);
-      border-radius: 4px;
-      padding: 3px 7px;
-      font-size: 10px;
-      font-weight: 700;
+      display: inline-flex; align-items: center; gap: 3px;
+      background: #fffaf0; border: 2px solid var(--wood-mid);
+      border-radius: 4px; padding: 2px 6px; font-size: 9px; font-weight: 700;
+      white-space: nowrap;
     }
-
     .stat-pill.phase-pill { background: #fce8b2; border-color: #9e6b21; color: #543308; }
     .stat-pill.funds { background: #e3f5e6; border-color: #2f703d; color: #1d4d27; }
 
     .floating-expand {
-      position: absolute;
-      top: 8px;
-      right: 8px;
-      z-index: 25;
-      background: var(--gold);
-      padding: 6px 10px;
+      position: absolute; top: 8px; right: 8px; z-index: 25;
+      background: var(--gold); padding: 6px 10px;
     }
 
     /* Bottom Dock & Corner Badges */
     #hud-dock {
-      position: absolute;
-      bottom: 8px;
-      left: 50%;
-      transform: translateX(-50%);
-      display: flex;
-      align-items: center;
-      gap: 5px;
-      padding: 5px 8px;
-      z-index: 20;
-      max-width: calc(100% - 16px);
-      overflow-x: auto;
+      position: absolute; bottom: 8px; left: 50%; transform: translateX(-50%);
+      display: flex; align-items: center; gap: 5px; padding: 5px 8px; z-index: 20;
+      max-width: calc(100% - 16px); overflow-x: auto;
     }
-
     .dock-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      font-family: var(--font-px);
-      font-size: 10px;
-      font-weight: 700;
-      background: var(--cream-soft);
-      color: var(--ink);
-      border: 2px solid var(--ink);
-      border-radius: 4px;
-      padding: 6px 9px;
-      cursor: pointer;
-      white-space: nowrap;
+      display: inline-flex; align-items: center; gap: 5px;
+      font-family: var(--font-px); font-size: 10px; font-weight: 700;
+      background: var(--cream-soft); color: var(--ink);
+      border: 2px solid var(--ink); border-radius: 4px;
+      padding: 6px 9px; cursor: pointer; white-space: nowrap;
     }
-
     .dock-btn.active { background: var(--gold); }
     .px-ico { width: 12px; height: 12px; flex-shrink: 0; image-rendering: pixelated; }
 
     #selected-card {
-      position: absolute;
-      bottom: 8px;
-      left: 8px;
-      z-index: 18;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      padding: 6px 10px;
-      min-width: 170px;
-      max-width: 240px;
-      cursor: pointer;
+      position: absolute; bottom: 8px; left: 8px; z-index: 18;
+      display: flex; align-items: center; gap: 8px; padding: 6px 10px;
+      min-width: 170px; max-width: 240px; cursor: pointer;
     }
-
     #selected-avatar {
-      width: 28px;
-      height: 28px;
-      border: 2px solid var(--ink);
-      background: #fffaf0;
-      border-radius: 4px;
-      image-rendering: pixelated;
+      width: 28px; height: 28px; border: 2px solid var(--ink);
+      background: #fffaf0; border-radius: 4px; image-rendering: pixelated;
     }
-
     .sel-meta { display: flex; flex-direction: column; gap: 2px; overflow: hidden; }
     .sel-name { font-size: 10px; font-weight: 700; color: var(--ink); }
     .sel-act { font-size: 8px; color: var(--wood-mid); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
     #zone-badge {
-      position: absolute;
-      bottom: 8px;
-      right: 8px;
-      z-index: 18;
-      padding: 6px 10px;
-      font-size: 9px;
-      font-weight: 700;
-      color: var(--wood-dark);
+      position: absolute; bottom: 8px; right: 8px; z-index: 18;
+      padding: 6px 10px; font-size: 9px; font-weight: 700; color: var(--wood-dark);
     }
 
     /* Side Drawer */
     #side-drawer {
-      position: absolute;
-      top: 60px;
-      right: 8px;
-      bottom: 60px;
-      width: 310px;
-      max-width: calc(100% - 16px);
-      display: flex;
-      flex-direction: column;
-      z-index: 30;
-      overflow: hidden;
+      position: absolute; top: 52px; right: 8px; bottom: 58px;
+      width: 310px; max-width: calc(100% - 16px);
+      display: flex; flex-direction: column; z-index: 30; overflow: hidden;
     }
-
     .drawer-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 8px 10px;
-      background: var(--wood-mid);
-      color: #fffaf0;
-      border-bottom: 3px solid var(--ink);
-      font-size: 11px;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 8px 10px; background: var(--wood-mid); color: #fffaf0;
+      border-bottom: 3px solid var(--ink); font-size: 11px;
     }
-
     #drawer-body {
-      padding: 10px;
-      overflow-y: auto;
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      font-size: 10px;
+      padding: 10px; overflow-y: auto; flex: 1;
+      display: flex; flex-direction: column; gap: 8px; font-size: 10px;
     }
 
+    /* Drawer Rows & Bars */
     .entity-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      padding: 6px 8px;
-      background: #fffaf0;
-      border: 2px solid var(--wood-mid);
-      border-radius: 5px;
-      cursor: pointer;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 6px 8px; background: #fffaf0; border: 2px solid var(--wood-mid);
+      border-radius: 5px; cursor: pointer;
     }
-
     .entity-row.selected { border-color: var(--ink); background: #fceec7; }
     .entity-row .sub { font-size: 8px; color: #6e523a; margin-top: 2px; }
     .need-box { background: #fffaf0; border: 2px solid var(--wood-mid); border-radius: 5px; padding: 8px; }
@@ -267,98 +151,48 @@
     .need-label { width: 68px; }
     .need-bar { flex: 1; height: 10px; background: #dfd2ba; border: 2px solid var(--ink); border-radius: 3px; overflow: hidden; }
     .need-fill { height: 100%; transition: width 0.2s ease; }
-
     .setting-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      padding: 7px 8px;
-      background: #fffaf0;
-      border: 2px solid var(--wood-mid);
-      border-radius: 5px;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 7px 8px; background: #fffaf0; border: 2px solid var(--wood-mid); border-radius: 5px;
     }
-
     .mem-item {
-      padding: 6px 8px;
-      background: #fffaf0;
-      border-left: 4px solid var(--gold);
-      border-radius: 4px;
-      font-size: 9px;
-      line-height: 1.4;
+      padding: 6px 8px; background: #fffaf0; border-left: 4px solid var(--gold);
+      border-radius: 4px; font-size: 9px; line-height: 1.4;
     }
 
     /* Dev Bar & Validator */
     #dev-bar {
-      position: absolute;
-      top: 58px;
-      left: 8px;
-      z-index: 25;
-      display: flex;
-      align-items: center;
-      gap: 5px;
-      padding: 5px 8px;
-      flex-wrap: wrap;
-      background: #2b2420;
-      color: #fffaf0;
+      position: absolute; top: 52px; left: 8px; z-index: 25;
+      display: flex; align-items: center; gap: 5px; padding: 5px 8px; flex-wrap: wrap;
+      background: #2b2420; color: #fffaf0;
     }
-
     .dev-tag { background: #d9534f; color: #fff; padding: 2px 5px; border-radius: 3px; font-size: 9px; }
-
     #validator-drawer {
-      position: absolute;
-      top: 105px;
-      left: 8px;
-      width: 320px;
-      max-width: calc(100% - 16px);
-      max-height: 60vh;
-      display: flex;
-      flex-direction: column;
-      z-index: 35;
+      position: absolute; top: 98px; left: 8px; width: 320px; max-width: calc(100% - 16px);
+      max-height: 60vh; display: flex; flex-direction: column; z-index: 35;
     }
-
     #validator-summary { padding: 8px 10px; font-size: 10px; border-bottom: 2px solid var(--wood-mid); background: #fffaf0; }
     #validator-list {
-      margin: 0;
-      padding: 8px 10px;
-      list-style: none;
-      overflow-y: auto;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      font-size: 9px;
+      margin: 0; padding: 8px 10px; list-style: none; overflow-y: auto;
+      display: flex; flex-direction: column; gap: 6px; font-size: 9px;
     }
-
     .tag-pass { color: #267336; font-weight: 700; }
     .tag-fail { color: #c93b36; font-weight: 700; }
 
-    /* Non-blocking Toast Message Box */
+    /* Toast Message Box (No alert()) */
     #toast-box {
-      position: absolute;
-      top: 62px;
-      left: 50%;
-      transform: translateX(-50%);
-      z-index: 40;
-      padding: 7px 14px;
-      font-size: 10px;
-      font-weight: 700;
-      background: #241812;
-      color: #fff8e6;
-      border: 2px solid var(--gold);
-      border-radius: 6px;
-      pointer-events: none;
-      opacity: 0;
-      transition: opacity 0.2s ease;
+      position: absolute; top: 54px; left: 50%; transform: translateX(-50%);
+      z-index: 40; padding: 7px 14px; font-size: 10px; font-weight: 700;
+      background: #241812; color: #fff8e6; border: 2px solid var(--gold);
+      border-radius: 6px; pointer-events: none; opacity: 0; transition: opacity 0.2s ease;
     }
-
     #toast-box.show { opacity: 1; }
     .hidden { display: none !important; }
 
-    @media (max-width: 760px) {
+    @media (max-width: 880px) {
       .game-logo { display: none; }
       #selected-card, #zone-badge { display: none; }
-      #hud-top { padding: 5px 6px; }
-      .ui-btn { font-size: 9px; padding: 5px 6px; }
+      .ui-btn { font-size: 9px; padding: 4px 5px; }
       .dock-btn { font-size: 9px; padding: 6px 7px; }
     }
   </style>
@@ -367,7 +201,7 @@
   <div id="viewport">
     <canvas id="game-canvas"></canvas>
 
-    <!-- Cozy 16-Bit Top Telemetry Bar -->
+    <!-- Cozy 16-Bit Single-Row Top Telemetry Bar -->
     <header id="hud-top" class="cozy-panel">
       <div class="hud-section">
         <span class="game-logo">VIRTUAL FAMILY LIFE</span>
@@ -384,7 +218,7 @@
       </div>
 
       <div class="hud-section" aria-label="Camera Controls">
-        <button id="btn-fit" class="ui-btn" title="Fit-to-Property (16:9)">FIT</button>
+        <button id="btn-fit" class="ui-btn" title="Fit-to-Property">FIT</button>
         <button id="btn-zoom-out" class="ui-btn icon-btn" title="Zoom Out">−</button>
         <span id="zoom-label" class="stat-pill">1.0×</span>
         <button id="btn-zoom-in" class="ui-btn icon-btn" title="Zoom In">+</button>
@@ -487,13 +321,13 @@
     };
 
     const BILINGUAL_LINES = {
-      social:  ['How is everyone today?', 'Assalamualaikum!', 'Jom lepak di ruang tamu!', 'So cozy at home.'],
-      eat:     ['Jom makan sama-sama!', 'Sedapnya masakan!', 'Time for a family meal!', 'Alhamdulillah, kenyang!'],
-      play:    ['Jom main kereta api!', 'Wheee! Giliran saya!', 'Seronoknya gelongsor!', 'Best playroom ever!'],
-      work:    ['Time to focus on work.', 'Finishing this report!', 'Off to work, bye!', 'Productive day!'],
-      swim:    ['The pool is so refreshing!', 'Splash! Come swim!', 'Sejuknya air kolam!'],
-      visitor: ['Assalamualaikum semua!', 'Rindunya cucu-cucu!', 'Jom BBQ bersama!', 'Seronok datang sini!'],
-      pet:     ['Meow~ purr!', 'Bawk bawk!', 'Kwek kwek!', '*happy waddle*']
+      social:  ['HOW IS EVERYONE?', 'ASSALAMUALAIKUM!', 'JOM LEPAK!', 'SO COZY AT HOME.'],
+      eat:     ['JOM MAKAN!', 'SEDAPNYA LAUK!', 'FAMILY MEAL TIME!', 'ALHAMDULILLAH!'],
+      play:    ['JOM MAIN!', 'WHEEE! MY TURN!', 'FUN PLAYTIME!', 'BEST PLAYROOM!'],
+      work:    ['FOCUS ON WORK.', 'FINISHING REPORT!', 'OFF TO WORK!', 'PRODUCTIVE DAY!'],
+      swim:    ['REFRESHING POOL!', 'SPLASH! SWIM!', 'SEJUKNYA AIR!'],
+      visitor: ['ASSALAMUALAIKUM!', 'RINDUNYA CUCU!', 'JOM BBQ BERSAMA!', 'SERONOK DATANG!'],
+      pet:     ['MEOW~ PURR!', 'BAWK BAWK!', 'KWEK KWEK!', '*HAPPY WADDLE*']
     };
 
     const CAST_DEFS = [
@@ -549,7 +383,6 @@
       ctx.fillRect(Math.round(x), Math.round(y), Math.round(w), Math.round(h));
     }
 
-    // Rounded pixel rectangle helper for soft storybook 2.5D silhouettes
     function rpx(ctx, x, y, w, h, col) {
       const rx = Math.round(x), ry = Math.round(y), rw = Math.round(w), rh = Math.round(h);
       ctx.fillStyle = col;
@@ -568,11 +401,11 @@
       box.textContent = msg;
       box.classList.add('show');
       clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => box.classList.remove('show'), 2800);
+      toastTimer = setTimeout(() => box.classList.remove('show'), 2600);
     }
 
     // =========================================================================
-    // 2. PHASE 1-4 ARCHITECTURAL MAP BLUEPRINTS
+    // 2. PHASE 1-4 ARCHITECTURAL MAP BLUEPRINTS (WITH 1-TO-1 CHAIR SLOTS)
     // =========================================================================
     function buildPhaseMap(phase) {
       if (phase === 1) {
@@ -606,14 +439,14 @@
           trees: [{ x: 2, y: 16, kind: 'oak' }, { x: 22, y: 15, kind: 'fruit' }],
           lamps: [{ x: 10, y: 19 }, { x: 14, y: 19 }],
           activitySlots: [
-            { id: 'sleep_papa', objId: 'F_BED_P1', roles: ['papa'], approach: [8, 6], target: [6, 5.5], state: 'sleep', need: 'energy' },
-            { id: 'sleep_mama', objId: 'F_BED_P1', roles: ['mama'], approach: [8, 5], target: [7, 5.5], state: 'sleep', need: 'energy' },
-            { id: 'eat_1', objId: 'F_DINING_P1', roles: ['human'], approach: [11, 7], target: [11.5, 7.5], state: 'eat', need: 'hunger' },
-            { id: 'eat_2', objId: 'F_DINING_P1', roles: ['human'], approach: [13, 7], target: [13.5, 7.5], state: 'eat', need: 'hunger' },
-            { id: 'cook_1', objId: 'F_STOVE_P1', roles: ['human'], approach: [12, 6], target: [12.5, 6.2], state: 'cook', need: 'hunger' },
-            { id: 'sofa_1', objId: 'F_SOFA_P1', roles: ['human'], approach: [12, 11], target: [12.8, 12.6], state: 'sit', need: 'fun' },
-            { id: 'sofa_2', objId: 'F_SOFA_P1', roles: ['human'], approach: [14, 11], target: [14.2, 12.6], state: 'sit', need: 'social' },
-            { id: 'bath_1', objId: 'F_SHOWER_P1', roles: ['human'], approach: [21, 5], target: [20, 5.5], state: 'idle', need: 'energy' }
+            { id: 'sleep_papa', objId: 'F_BED_P1', roles: ['papa'], approach: [8, 6], target: [6, 5.5], facing: 'S', state: 'sleep', need: 'energy' },
+            { id: 'sleep_mama', objId: 'F_BED_P1', roles: ['mama'], approach: [8, 5], target: [7, 5.5], facing: 'S', state: 'sleep', need: 'energy' },
+            { id: 'eat_1', objId: 'F_DINING_P1', roles: ['human'], approach: [11, 7], target: [11.5, 7.65], facing: 'S', state: 'eat', need: 'hunger' },
+            { id: 'eat_2', objId: 'F_DINING_P1', roles: ['human'], approach: [13, 7], target: [13.5, 7.65], facing: 'S', state: 'eat', need: 'hunger' },
+            { id: 'cook_1', objId: 'F_STOVE_P1', roles: ['human'], approach: [12, 6], target: [12.5, 6.2], facing: 'N', state: 'cook', need: 'hunger' },
+            { id: 'sofa_1', objId: 'F_SOFA_P1', roles: ['human'], approach: [12, 11], target: [12.8, 12.6], facing: 'N', state: 'sit', need: 'fun' },
+            { id: 'sofa_2', objId: 'F_SOFA_P1', roles: ['human'], approach: [14, 11], target: [14.2, 12.6], facing: 'N', state: 'sit', need: 'social' },
+            { id: 'bath_1', objId: 'F_SHOWER_P1', roles: ['human'], approach: [21, 5], target: [20, 5.5], facing: 'W', state: 'idle', need: 'energy' }
           ]
         };
       }
@@ -659,14 +492,14 @@
           trees: [{ x: 2, y: 6, kind: 'fruit' }, { x: 33, y: 8, kind: 'oak' }, { x: 33, y: 22, kind: 'cypress' }],
           lamps: [{ x: 15, y: 27 }, { x: 20, y: 27 }],
           activitySlots: [
-            { id: 'sleep_papa', objId: 'F_BED_P2', roles: ['papa'], approach: [5, 6], target: [6.5, 5.5], state: 'sleep', need: 'energy' },
-            { id: 'sleep_mama', objId: 'F_BED_P2', roles: ['mama'], approach: [9, 6], target: [8.2, 5.5], state: 'sleep', need: 'energy' },
-            { id: 'sleep_isaac', objId: 'F_CRIB_P2', roles: ['isaac'], approach: [11, 6], target: [12, 5.2], state: 'sleep', need: 'energy' },
-            { id: 'eat_1', objId: 'F_DINING_P2', roles: ['human'], approach: [22, 7], target: [22.8, 7.5], state: 'eat', need: 'hunger' },
-            { id: 'eat_2', objId: 'F_DINING_P2', roles: ['human'], approach: [24, 7], target: [24.8, 7.5], state: 'eat', need: 'hunger' },
-            { id: 'cook_1', objId: 'F_STOVE_P2', roles: ['human'], approach: [21, 6], target: [21.8, 6.2], state: 'cook', need: 'hunger' },
-            { id: 'sofa_1', objId: 'F_SOFA_P2', roles: ['human'], approach: [20, 17], target: [20.2, 18.8], state: 'sit', need: 'fun' },
-            { id: 'sofa_2', objId: 'F_SOFA_P2', roles: ['human'], approach: [22, 17], target: [22, 18.8], state: 'sit', need: 'social' }
+            { id: 'sleep_papa', objId: 'F_BED_P2', roles: ['papa'], approach: [5, 6], target: [6.5, 5.5], facing: 'S', state: 'sleep', need: 'energy' },
+            { id: 'sleep_mama', objId: 'F_BED_P2', roles: ['mama'], approach: [9, 6], target: [8.2, 5.5], facing: 'S', state: 'sleep', need: 'energy' },
+            { id: 'sleep_isaac', objId: 'F_CRIB_P2', roles: ['isaac'], approach: [11, 6], target: [12, 5.2], facing: 'S', state: 'sleep', need: 'energy' },
+            { id: 'eat_1', objId: 'F_DINING_P2', roles: ['human'], approach: [22, 7], target: [22.8, 7.65], facing: 'S', state: 'eat', need: 'hunger' },
+            { id: 'eat_2', objId: 'F_DINING_P2', roles: ['human'], approach: [24, 7], target: [24.8, 7.65], facing: 'S', state: 'eat', need: 'hunger' },
+            { id: 'cook_1', objId: 'F_STOVE_P2', roles: ['human'], approach: [21, 6], target: [21.8, 6.2], facing: 'N', state: 'cook', need: 'hunger' },
+            { id: 'sofa_1', objId: 'F_SOFA_P2', roles: ['human'], approach: [20, 17], target: [20.2, 18.8], facing: 'N', state: 'sit', need: 'fun' },
+            { id: 'sofa_2', objId: 'F_SOFA_P2', roles: ['human'], approach: [22, 17], target: [22, 18.8], facing: 'N', state: 'sit', need: 'social' }
           ]
         };
       }
@@ -724,16 +557,16 @@
           trees: [{ x: 2, y: 5, kind: 'fruit' }, { x: 2, y: 26, kind: 'oak' }, { x: 47, y: 28, kind: 'cypress' }],
           lamps: [{ x: 16, y: 35 }, { x: 22, y: 35 }],
           activitySlots: [
-            { id: 'sleep_papa', objId: 'F_BED_P3', roles: ['papa'], approach: [5, 6], target: [6.5, 5.5], state: 'sleep', need: 'energy' },
-            { id: 'sleep_mama', objId: 'F_BED_P3', roles: ['mama'], approach: [9, 6], target: [8.2, 5.5], state: 'sleep', need: 'energy' },
-            { id: 'sleep_isaac', objId: 'F_KBED1_P3', roles: ['isaac'], approach: [7, 24], target: [6, 23.5], state: 'sleep', need: 'energy' },
-            { id: 'sleep_hayyan', objId: 'F_KBED2_P3', roles: ['hayyan'], approach: [9, 24], target: [11, 23.5], state: 'sleep', need: 'energy' },
-            { id: 'eat_1', objId: 'F_DINING_P3', roles: ['human'], approach: [26, 8], target: [26.8, 8.5], state: 'eat', need: 'hunger' },
-            { id: 'eat_2', objId: 'F_DINING_P3', roles: ['human'], approach: [28, 8], target: [28.8, 8.5], state: 'eat', need: 'hunger' },
-            { id: 'sofa_1', objId: 'F_SOFA_P3', roles: ['human'], approach: [27, 20], target: [27.3, 21.8], state: 'sit', need: 'fun' },
-            { id: 'sofa_2', objId: 'F_SOFA_P3', roles: ['human'], approach: [29, 20], target: [28.8, 21.8], state: 'sit', need: 'social' },
-            { id: 'swing_1', objId: 'F_SWING_P3', roles: ['isaac', 'hayyan'], approach: [45, 7], target: [45.2, 6.2], state: 'play', need: 'fun' },
-            { id: 'cat_nap', objId: 'F_CAT_P3', roles: ['tamtam'], approach: [41, 22], target: [42, 21.6], state: 'sleep', need: 'energy' }
+            { id: 'sleep_papa', objId: 'F_BED_P3', roles: ['papa'], approach: [5, 6], target: [6.5, 5.5], facing: 'S', state: 'sleep', need: 'energy' },
+            { id: 'sleep_mama', objId: 'F_BED_P3', roles: ['mama'], approach: [9, 6], target: [8.2, 5.5], facing: 'S', state: 'sleep', need: 'energy' },
+            { id: 'sleep_isaac', objId: 'F_KBED1_P3', roles: ['isaac'], approach: [7, 24], target: [6, 23.5], facing: 'S', state: 'sleep', need: 'energy' },
+            { id: 'sleep_hayyan', objId: 'F_KBED2_P3', roles: ['hayyan'], approach: [9, 24], target: [11, 23.5], facing: 'S', state: 'sleep', need: 'energy' },
+            { id: 'eat_1', objId: 'F_DINING_P3', roles: ['human'], approach: [26, 8], target: [26.8, 8.65], facing: 'S', state: 'eat', need: 'hunger' },
+            { id: 'eat_2', objId: 'F_DINING_P3', roles: ['human'], approach: [28, 8], target: [28.8, 8.65], facing: 'S', state: 'eat', need: 'hunger' },
+            { id: 'sofa_1', objId: 'F_SOFA_P3', roles: ['human'], approach: [27, 20], target: [27.3, 21.8], facing: 'N', state: 'sit', need: 'fun' },
+            { id: 'sofa_2', objId: 'F_SOFA_P3', roles: ['human'], approach: [29, 20], target: [28.8, 21.8], facing: 'N', state: 'sit', need: 'social' },
+            { id: 'swing_1', objId: 'F_SWING_P3', roles: ['isaac', 'hayyan'], approach: [45, 7], target: [45.2, 6.2], facing: 'S', state: 'play', need: 'fun' },
+            { id: 'cat_nap', objId: 'F_CAT_P3', roles: ['tamtam'], approach: [41, 22], target: [42, 21.6], facing: 'S', state: 'sleep', need: 'energy' }
           ]
         };
       }
@@ -757,15 +590,15 @@
           { id: 'Z07_PLAYROOM', name: 'Playroom',         x: 23, y: 26, w: 13, h: 7,  floor: 'wood_warm',  wallCol: '#f7edd2' }
         ],
         doorways: [
-          { x: 18, y: 8,  w: 1, h: 2, type: 'interior' }, // Master <-> Hall
-          { x: 11, y: 18, w: 1, h: 2, type: 'interior' }, // Bath <-> Office
-          { x: 18, y: 18, w: 1, h: 2, type: 'interior' }, // Office <-> Hall
-          { x: 18, y: 27, w: 1, h: 2, type: 'interior' }, // Kids <-> Hall
-          { x: 22, y: 8,  w: 1, h: 2, type: 'interior' }, // Hall <-> Kitchen
-          { x: 22, y: 19, w: 1, h: 2, type: 'interior' }, // Hall <-> Living
-          { x: 22, y: 29, w: 1, h: 2, type: 'interior' }, // Hall <-> Playroom
-          { x: 36, y: 19, w: 1, h: 2, type: 'interior' }, // Living <-> Backyard
-          { x: 19, y: 33, w: 3, h: 1, type: 'front' }     // Main Front Door
+          { x: 18, y: 8,  w: 1, h: 2, type: 'interior' },
+          { x: 11, y: 18, w: 1, h: 2, type: 'interior' },
+          { x: 18, y: 18, w: 1, h: 2, type: 'interior' },
+          { x: 18, y: 27, w: 1, h: 2, type: 'interior' },
+          { x: 22, y: 8,  w: 1, h: 2, type: 'interior' },
+          { x: 22, y: 19, w: 1, h: 2, type: 'interior' },
+          { x: 22, y: 29, w: 1, h: 2, type: 'interior' },
+          { x: 36, y: 19, w: 1, h: 2, type: 'interior' },
+          { x: 19, y: 33, w: 3, h: 1, type: 'front' }
         ],
         paths: [
           { x: 18, y: 34, w: 5, h: 15, kind: 'driveway' },
@@ -835,47 +668,50 @@
         ],
         activitySlots: [
           // Beds
-          { id: 'sleep_papa',   objId: 'F_MASTER_BED', roles: ['papa'],   approach: [5, 7],  target: [6.7, 5.6],  state: 'sleep', need: 'energy' },
-          { id: 'sleep_mama',   objId: 'F_MASTER_BED', roles: ['mama'],   approach: [9, 6],  target: [8.3, 5.6],  state: 'sleep', need: 'energy' },
-          { id: 'sleep_isaac',  objId: 'F_KIDS_BED_1', roles: ['isaac'],  approach: [7, 25], target: [6.0, 25.5], state: 'sleep', need: 'energy' },
-          { id: 'sleep_hayyan', objId: 'F_KIDS_BED_2', roles: ['hayyan'], approach: [9, 25], target: [11.0, 25.5],state: 'sleep', need: 'energy' },
+          { id: 'sleep_papa',   objId: 'F_MASTER_BED', roles: ['papa'],   approach: [5, 7],  target: [6.7, 5.6],  facing: 'S', state: 'sleep', need: 'energy' },
+          { id: 'sleep_mama',   objId: 'F_MASTER_BED', roles: ['mama'],   approach: [9, 6],  target: [8.3, 5.6],  facing: 'S', state: 'sleep', need: 'energy' },
+          { id: 'sleep_isaac',  objId: 'F_KIDS_BED_1', roles: ['isaac'],  approach: [7, 25], target: [6.0, 25.5], facing: 'S', state: 'sleep', need: 'energy' },
+          { id: 'sleep_hayyan', objId: 'F_KIDS_BED_2', roles: ['hayyan'], approach: [9, 25], target: [11.0, 25.5],facing: 'S', state: 'sleep', need: 'energy' },
           // WFH & Study
-          { id: 'wfh_papa',     objId: 'F_DESK',       roles: ['papa'],   approach: [14, 18],target: [14.5, 17.5],state: 'work',  need: 'fun' },
-          { id: 'study_kids',   objId: 'F_KIDS_DESK',  roles: ['isaac', 'hayyan'], approach: [6, 29], target: [6.5, 29.5], state: 'work', need: 'fun' },
+          { id: 'wfh_papa',     objId: 'F_DESK',       roles: ['papa'],   approach: [14, 18],target: [14.5, 17.6],facing: 'N', state: 'work',  need: 'fun' },
+          { id: 'study_kids',   objId: 'F_KIDS_DESK',  roles: ['isaac', 'hayyan'], approach: [6, 29], target: [6.5, 29.6], facing: 'S', state: 'work', need: 'fun' },
           // Bathroom
-          { id: 'shower_1',     objId: 'F_SHOWER',     roles: ['human'],  approach: [6, 16], target: [5.2, 16.5], state: 'idle',  need: 'energy' },
-          { id: 'toilet_1',     objId: 'F_TOILET',     roles: ['human'],  approach: [5, 19], target: [5.0, 19.8], state: 'sit',   need: 'energy' },
-          // Kitchen & Dining (with stoolIdx 0..9 for tarik kerusi chair pull-out!)
-          { id: 'cook_stove',   objId: 'F_STOVE',      roles: ['mama', 'tokma', 'papa'], approach: [28, 6], target: [28.6, 6.2], state: 'cook', need: 'hunger' },
-          { id: 'snack_fridge', objId: 'F_FRIDGE',     roles: ['human'],  approach: [25, 6], target: [25.0, 6.2], state: 'eat',   need: 'hunger' },
-          { id: 'eat_n1',       objId: 'F_DINING',     stoolIdx: 0, roles: ['human'],  approach: [27, 8], target: [27.4, 8.5], state: 'eat', need: 'hunger' },
-          { id: 'eat_n2',       objId: 'F_DINING',     stoolIdx: 1, roles: ['human'],  approach: [28, 8], target: [28.3, 8.5], state: 'eat', need: 'hunger' },
-          { id: 'eat_n3',       objId: 'F_DINING',     stoolIdx: 3, roles: ['human'],  approach: [30, 8], target: [30.0, 8.5], state: 'eat', need: 'hunger' },
-          { id: 'eat_s1',       objId: 'F_DINING',     stoolIdx: 5, roles: ['human'],  approach: [27, 12],target: [27.4, 12.6],state: 'eat', need: 'hunger' },
-          { id: 'eat_s2',       objId: 'F_DINING',     stoolIdx: 8, roles: ['human'],  approach: [29, 12],target: [29.8, 12.6],state: 'eat', need: 'hunger' },
+          { id: 'shower_1',     objId: 'F_SHOWER',     roles: ['human'],  approach: [6, 16], target: [5.2, 16.5], facing: 'W', state: 'idle',  need: 'energy' },
+          { id: 'toilet_1',     objId: 'F_TOILET',     roles: ['human'],  approach: [5, 19], target: [5.0, 19.8], facing: 'W', state: 'sit',   need: 'energy' },
+          // Kitchen & Dining (8 Individual 1-to-1 Chair Slots aligned with the 8 Dining Stools!)
+          { id: 'cook_stove',   objId: 'F_STOVE',      roles: ['mama', 'tokma', 'papa'], approach: [28, 6], target: [28.6, 6.2], facing: 'N', state: 'cook', need: 'hunger' },
+          { id: 'snack_fridge', objId: 'F_FRIDGE',     roles: ['human'],  approach: [25, 6], target: [25.0, 6.2], facing: 'N', state: 'eat',   need: 'hunger' },
+          { id: 'eat_n1',       objId: 'F_DINING',     roles: ['human'],  approach: [27, 7], target: [27.5, 8.72],facing: 'S', chairIdx: 0, state: 'eat', need: 'hunger' },
+          { id: 'eat_n2',       objId: 'F_DINING',     roles: ['human'],  approach: [28, 7], target: [28.5, 8.72],facing: 'S', chairIdx: 1, state: 'eat', need: 'hunger' },
+          { id: 'eat_n3',       objId: 'F_DINING',     roles: ['human'],  approach: [29, 7], target: [29.5, 8.72],facing: 'S', chairIdx: 2, state: 'eat', need: 'hunger' },
+          { id: 'eat_n4',       objId: 'F_DINING',     roles: ['human'],  approach: [30, 7], target: [30.5, 8.72],facing: 'S', chairIdx: 3, state: 'eat', need: 'hunger' },
+          { id: 'eat_s1',       objId: 'F_DINING',     roles: ['human'],  approach: [27, 13],target: [27.5, 12.55],facing:'N', chairIdx: 4, state: 'eat', need: 'hunger' },
+          { id: 'eat_s2',       objId: 'F_DINING',     roles: ['human'],  approach: [28, 13],target: [28.5, 12.55],facing:'N', chairIdx: 5, state: 'eat', need: 'hunger' },
+          { id: 'eat_s3',       objId: 'F_DINING',     roles: ['human'],  approach: [29, 13],target: [29.5, 12.55],facing:'N', chairIdx: 6, state: 'eat', need: 'hunger' },
+          { id: 'eat_s4',       objId: 'F_DINING',     roles: ['human'],  approach: [30, 13],target: [30.5, 12.55],facing:'N', chairIdx: 7, state: 'eat', need: 'hunger' },
           // Living Room
-          { id: 'sofa_1',       objId: 'F_SOFA',       roles: ['human'],  approach: [27, 23],target: [27.6, 22.0],state: 'sit',   need: 'social' },
-          { id: 'sofa_2',       objId: 'F_SOFA',       roles: ['human'],  approach: [29, 23],target: [29.0, 22.0],state: 'sit',   need: 'fun' },
-          { id: 'sofa_3',       objId: 'F_SOFA',       roles: ['human'],  approach: [30, 23],target: [30.3, 22.0],state: 'sit',   need: 'social' },
-          { id: 'chair_l',      objId: 'F_CHAIR_L',    roles: ['human'],  approach: [26, 20],target: [25.6, 20.2],state: 'sit',   need: 'social' },
-          { id: 'chair_r',      objId: 'F_CHAIR_R',    roles: ['human'],  approach: [31, 20],target: [32.4, 20.2],state: 'sit',   need: 'fun' },
-          // Playroom & Playground (Gelongsor & Buaian)
-          { id: 'train_1',      objId: 'F_TRAIN',      roles: ['isaac', 'hayyan', 'zaef', 'alina'], approach: [26, 29], target: [26.5, 29.5], state: 'play', need: 'fun' },
-          { id: 'train_2',      objId: 'F_TRAIN',      roles: ['isaac', 'hayyan', 'zaef', 'alina'], approach: [31, 29], target: [31.3, 29.5], state: 'play', need: 'fun' },
-          { id: 'slide_1',      objId: 'F_SLIDE',      roles: ['isaac', 'hayyan', 'zaef', 'alina'], approach: [42, 7],  target: [43.5, 7.2],  state: 'slide', need: 'fun' },
-          { id: 'swing_1',      objId: 'F_SWING',      roles: ['isaac', 'hayyan', 'zaef', 'alina'], approach: [48, 7],  target: [48.2, 6.4],  state: 'swing', need: 'fun' },
-          { id: 'swing_2',      objId: 'F_SWING',      roles: ['isaac', 'hayyan', 'zaef', 'alina'], approach: [50, 7],  target: [50.0, 6.4],  state: 'swing', need: 'fun' },
+          { id: 'sofa_1',       objId: 'F_SOFA',       roles: ['human'],  approach: [27, 23],target: [27.6, 22.0],facing: 'N', state: 'sit',   need: 'social' },
+          { id: 'sofa_2',       objId: 'F_SOFA',       roles: ['human'],  approach: [29, 23],target: [29.0, 22.0],facing: 'N', state: 'sit',   need: 'fun' },
+          { id: 'sofa_3',       objId: 'F_SOFA',       roles: ['human'],  approach: [30, 23],target: [30.3, 22.0],facing: 'N', state: 'sit',   need: 'social' },
+          { id: 'chair_l',      objId: 'F_CHAIR_L',    roles: ['human'],  approach: [26, 20],target: [25.6, 20.2],facing: 'E', state: 'sit',   need: 'social' },
+          { id: 'chair_r',      objId: 'F_CHAIR_R',    roles: ['human'],  approach: [31, 20],target: [32.4, 20.2],facing: 'W', state: 'sit',   need: 'fun' },
+          // Playroom & Playground
+          { id: 'train_1',      objId: 'F_TRAIN',      roles: ['isaac', 'hayyan', 'zaef', 'alina'], approach: [26, 29], target: [26.5, 29.5], facing: 'E', state: 'play', need: 'fun' },
+          { id: 'train_2',      objId: 'F_TRAIN',      roles: ['isaac', 'hayyan', 'zaef', 'alina'], approach: [31, 29], target: [31.3, 29.5], facing: 'W', state: 'play', need: 'fun' },
+          { id: 'slide_1',      objId: 'F_SLIDE',      roles: ['isaac', 'hayyan', 'zaef', 'alina'], approach: [42, 7],  target: [43.5, 7.2],  facing: 'E', state: 'play', need: 'fun' },
+          { id: 'swing_1',      objId: 'F_SWING',      roles: ['isaac', 'hayyan', 'zaef', 'alina'], approach: [48, 7],  target: [48.2, 6.4],  facing: 'S', state: 'play', need: 'fun' },
+          { id: 'swing_2',      objId: 'F_SWING',      roles: ['isaac', 'hayyan', 'zaef', 'alina'], approach: [50, 7],  target: [50.0, 6.4],  facing: 'S', state: 'play', need: 'fun' },
           // Swimming Pool
-          { id: 'swim_1',       objId: 'Z10_POOL',     roles: ['human'],  approach: [55, 8], target: [58.0, 9.0], state: 'swim',  need: 'fun' },
-          { id: 'swim_2',       objId: 'Z10_POOL',     roles: ['human'],  approach: [55, 9], target: [60.5, 11.5],state: 'swim',  need: 'fun' },
+          { id: 'swim_1',       objId: 'Z10_POOL',     roles: ['human'],  approach: [55, 8], target: [58.0, 9.0], facing: 'E', state: 'swim',  need: 'fun' },
+          { id: 'swim_2',       objId: 'Z10_POOL',     roles: ['human'],  approach: [55, 9], target: [60.5, 11.5],facing: 'W', state: 'swim',  need: 'fun' },
           // BBQ Patio
-          { id: 'bbq_chef',     objId: 'F_BBQ',        roles: ['papa', 'tokpa', 'atok_bas'], approach: [42, 20], target: [43.0, 20.2], state: 'cook', need: 'social' },
-          { id: 'bbq_eat_1',    objId: 'F_PICNIC',     roles: ['human'],  approach: [47, 20],target: [47.5, 20.5],state: 'eat',   need: 'social' },
-          { id: 'bbq_eat_2',    objId: 'F_PICNIC',     roles: ['human'],  approach: [48, 24],target: [48.5, 24.4],state: 'eat',   need: 'hunger' },
+          { id: 'bbq_chef',     objId: 'F_BBQ',        roles: ['papa', 'tokpa', 'atok_bas'], approach: [42, 20], target: [43.0, 20.2], facing: 'N', state: 'cook', need: 'social' },
+          { id: 'bbq_eat_1',    objId: 'F_PICNIC',     roles: ['human'],  approach: [47, 20],target: [47.5, 20.6],facing: 'S', state: 'eat',   need: 'social' },
+          { id: 'bbq_eat_2',    objId: 'F_PICNIC',     roles: ['human'],  approach: [48, 24],target: [48.5, 24.4],facing: 'N', state: 'eat',   need: 'hunger' },
           // Animals
-          { id: 'cat_nap',      objId: 'F_CAT_HOUSE',  roles: ['tamtam'], approach: [43, 33],target: [44.0, 32.6],state: 'sleep', need: 'energy' },
-          { id: 'ciken_peck',   objId: 'F_CHICK_COOP', roles: ['ciken'],  approach: [50, 33],target: [50.5, 34.2],state: 'play',  need: 'fun' },
-          { id: 'duck_swim',    objId: 'Z12_POND',     roles: ['kwek_kwek'], approach: [55, 37], target: [58.5, 37.5], state: 'swim', need: 'fun' }
+          { id: 'cat_nap',      objId: 'F_CAT_HOUSE',  roles: ['tamtam'], approach: [43, 33],target: [44.0, 32.6],facing: 'S', state: 'sleep', need: 'energy' },
+          { id: 'ciken_peck',   objId: 'F_CHICK_COOP', roles: ['ciken'],  approach: [50, 33],target: [50.5, 34.2],facing: 'S', state: 'play',  need: 'fun' },
+          { id: 'duck_swim',    objId: 'Z12_POND',     roles: ['kwek_kwek'], approach: [55, 37], target: [58.5, 37.5], facing: 'E', state: 'swim', need: 'fun' }
         ]
       };
     }
@@ -887,9 +723,8 @@
       constructor(map) {
         this.w = map.width;
         this.h = map.height;
-        this.cells = new Uint8Array(this.w * this.h); // 0=walk, 1=wall, 2=furniture, 3=water
+        this.cells = new Uint8Array(this.w * this.h);
 
-        // Perimeter fence (leave Front Gate open)
         for (let x = 0; x < this.w; x++) {
           this.set(x, 0, 1);
           if (Math.abs(x - map.gateTile.x) > 1) this.set(x, this.h - 1, 1);
@@ -899,7 +734,6 @@
           this.set(this.w - 1, y, 1);
         }
 
-        // Room perimeter walls
         for (const r of map.rooms) {
           for (let x = r.x - 1; x <= r.x + r.w; x++) {
             this.set(x, r.y - 1, 1);
@@ -910,19 +744,16 @@
             this.set(r.x + r.w, y, 1);
           }
         }
-        // Clear interior room floors
         for (const r of map.rooms) {
           for (let y = r.y; y < r.y + r.h; y++) {
             for (let x = r.x; x < r.x + r.w; x++) this.set(x, y, 0);
           }
         }
-        // Carve doorways
         for (const d of map.doorways) {
           for (let y = d.y; y < d.y + d.h; y++) {
             for (let x = d.x; x < d.x + d.w; x++) this.set(x, y, 0);
           }
         }
-        // Water zones (Pool & Duck Pond)
         for (const z of map.outdoorZones) {
           if (z.kind === 'pool') {
             for (let y = z.y; y < z.y + z.h; y++) {
@@ -936,7 +767,6 @@
             for (let x = pd.x; x < pd.x + pd.w; x++) this.set(x, y, 3);
           }
         }
-        // Furniture footprints
         for (const f of map.furniture) {
           for (let y = f.y; y < f.y + f.h; y++) {
             for (let x = f.x; x < f.x + f.w; x++) this.set(x, y, 2);
@@ -1067,7 +897,7 @@
     }
 
     // =========================================================================
-    // 5. HYBRID 2.5D SPRITE FACTORY (STORYBOOK DOLLHOUSE 2.5D DETAIL)
+    // 4. STORYBOOK 2.5D SPRITE FACTORY
     // =========================================================================
     const propSpriteCache = new Map();
 
@@ -1117,10 +947,6 @@
           px(ctx, bx + 1, by + 22, bw - 2, bh - 27, col);
           px(ctx, bx + 1, by + 22, bw - 2, 3, colHi);
           px(ctx, bx + 1, by + bh - 8, bw - 2, 3, colSh);
-          for (let qx = bx + 5; qx < bx + bw - 5; qx += 6) {
-            px(ctx, qx, by + 26, 2, 1, 'rgba(255,255,255,0.28)');
-            px(ctx, qx + 2, by + 30, 2, 1, 'rgba(255,255,255,0.22)');
-          }
           px(ctx, bx + 1, by + bh - 5, bw - 2, 4, '#8f5e38');
           px(ctx, bx + 1, by + bh - 5, bw - 2, 1, '#c79565');
           px(ctx, bx + 1, by + bh - 1, 3, 2, OUT);
@@ -1152,9 +978,7 @@
           const mid = Math.floor(bx + bw / 2);
           px(ctx, mid, by + 7, 1, bh - 10, OUT);
           px(ctx, bx + 3, by + 9, mid - bx - 5, bh - 14, '#855735');
-          px(ctx, bx + 4, by + 10, mid - bx - 7, bh - 16, '#94633d');
           px(ctx, mid + 2, by + 9, bx + bw - mid - 5, bh - 14, '#855735');
-          px(ctx, mid + 3, by + 10, bx + bw - mid - 7, bh - 16, '#94633d');
           px(ctx, mid - 3, by + 15, 2, 3, '#f2d072');
           px(ctx, mid + 2, by + 15, 2, 3, '#f2d072');
           px(ctx, bx + 1, by + bh - 3, bw - 2, 2, '#6e472a');
@@ -1183,11 +1007,8 @@
           rpx(ctx, bx + 1, by + bh - 1, bw - 1, 3, SHADOW);
           rpx(ctx, bx, by, bw, bh, OUT);
           px(ctx, bx + 1, by + 1, bw - 2, 5, '#c79363');
-          px(ctx, bx + 1, by + 1, bw - 2, 1, '#e0b080');
           px(ctx, bx + 1, by + 6, bw - 2, 1, OUT);
           px(ctx, bx + 2, by + 7, bw - 4, bh - 9, '#573722');
-          px(ctx, bx + 1, by + 7, 1, bh - 9, '#996740');
-          px(ctx, bx + bw - 2, by + 7, 1, bh - 9, '#996740');
           const cols = ['#d96459', '#5a94c9', '#6ab075', '#ebc25b', '#a878ba', '#e89754'];
           for (let row = 0; row < 2; row++) {
             const ry = by + 9 + row * 10;
@@ -1195,7 +1016,6 @@
             for (let rx = bx + 3, ci = row * 2; rx < bx + bw - 5; rx += 4, ci++) {
               const bH = 6 + (ci % 2);
               px(ctx, rx, ry + (7 - bH), 3, bH, cols[ci % cols.length]);
-              px(ctx, rx, ry + (7 - bH), 1, bH, 'rgba(255,255,255,0.25)');
             }
             px(ctx, bx + 2, ry + 7, bw - 4, 2, '#a87449');
           }
@@ -1207,24 +1027,13 @@
           rpx(ctx, bx, by, bw, bh, OUT);
           px(ctx, bx + 1, by + 1, bw - 2, 7, '#d9cbb8');
           px(ctx, bx + 2, by + 1, bw - 4, 2, '#f2e8da');
-          px(ctx, bx + 2, by + 7, bw - 4, 1, '#a89680');
           px(ctx, bx + 5, by + 8, bw - 10, bh - 13, '#e8dccb');
           px(ctx, bx + 5, by + 8, bw - 10, 2, '#faf2e6');
-          const segs = f.w >= 4 ? 3 : 2;
-          for (let i = 1; i < segs; i++) {
-            px(ctx, bx + 5 + Math.floor(((bw - 10) * i) / segs), by + 8, 1, bh - 13, '#b8a790');
-          }
           rpx(ctx, bx + 6, by + 8, 6, 5, '#d97e6a');
-          px(ctx, bx + 7, by + 9, 4, 2, '#ed9f8e');
           rpx(ctx, bx + bw - 12, by + 8, 6, 5, '#7aa37d');
-          px(ctx, bx + bw - 11, by + 9, 4, 2, '#9bc29e');
           rpx(ctx, bx + 1, by + 4, 4, bh - 7, '#cfc0ac');
-          px(ctx, bx + 1, by + 4, 4, 2, '#ebe0d1');
           rpx(ctx, bx + bw - 5, by + 4, 4, bh - 7, '#cfc0ac');
-          px(ctx, bx + bw - 5, by + 4, 4, 2, '#ebe0d1');
           px(ctx, bx + 1, by + bh - 5, bw - 2, 4, '#b8a893');
-          px(ctx, bx + 2, by + bh - 1, 3, 2, '#6e472a');
-          px(ctx, bx + bw - 5, by + bh - 1, 3, 2, '#6e472a');
           break;
         }
         case 'armchair': {
@@ -1232,15 +1041,11 @@
           rpx(ctx, bx + 1, by + bh - 1, bw - 1, 3, SHADOW);
           rpx(ctx, bx, by, bw, bh, OUT);
           px(ctx, bx + 1, by + 1, bw - 2, 6, '#d9cbb8');
-          px(ctx, bx + 2, by + 1, bw - 4, 2, '#f2e8da');
           px(ctx, bx + 4, by + 7, bw - 8, bh - 12, '#e8dccb');
-          px(ctx, bx + 4, by + 7, bw - 8, 2, '#faf2e6');
           rpx(ctx, bx + 5, by + 8, bw - 10, 4, '#7aa37d');
           px(ctx, bx + 1, by + 4, 3, bh - 7, '#cfc0ac');
           px(ctx, bx + bw - 4, by + 4, 3, bh - 7, '#cfc0ac');
           px(ctx, bx + 1, by + bh - 5, bw - 2, 4, '#b8a893');
-          px(ctx, bx + 2, by + bh - 1, 2, 2, '#6e472a');
-          px(ctx, bx + bw - 4, by + bh - 1, 2, 2, '#6e472a');
           break;
         }
         case 'tv': {
@@ -1248,20 +1053,12 @@
           rpx(ctx, bx + 1, by + bh - 1, bw, 3, SHADOW);
           rpx(ctx, bx, by + 10, bw, bh - 10, OUT);
           px(ctx, bx + 1, by + 11, bw - 2, 6, '#c79363');
-          px(ctx, bx + 1, by + 11, bw - 2, 1, '#e0b080');
           px(ctx, bx + 1, by + 17, bw - 2, bh - 18, '#96653e');
           px(ctx, bx + 15, by + 19, bw - 30, bh - 22, '#52341e');
-          px(ctx, bx + 18, by + 21, bw - 36, 3, '#38414a');
-          px(ctx, bx + 4, by + 19, 8, 5, '#855735');
-          px(ctx, bx + 7, by + 21, 2, 1, '#f2d072');
-          px(ctx, bx + bw - 12, by + 19, 8, 5, '#855735');
-          px(ctx, bx + bw - 9, by + 21, 2, 1, '#f2d072');
-          px(ctx, bx + Math.floor(bw / 2) - 5, by + 12, 10, 3, '#38414a');
           rpx(ctx, bx + 4, by, bw - 8, 13, OUT);
           px(ctx, bx + 5, by + 1, bw - 10, 11, '#2f3842');
           px(ctx, bx + 6, by + 2, bw - 12, 9, '#455566');
           px(ctx, bx + 8, by + 3, 12, 2, '#698099');
-          px(ctx, bx + 12, by + 5, 7, 2, '#586d85');
           px(ctx, bx + bw - 8, by + 11, 2, 1, '#e8685a');
           break;
         }
@@ -1270,16 +1067,11 @@
           rpx(ctx, bx + 1, by + bh - 1, bw, 3, SHADOW);
           rpx(ctx, bx, by, bw, bh, OUT);
           px(ctx, bx + 1, by + 1, bw - 2, 5, '#f5f8fa');
-          px(ctx, bx + 1, by + 1, bw - 2, 1, '#ffffff');
           px(ctx, bx + 1, by + 6, bw - 2, 1, '#9fb0bd');
           px(ctx, bx + 1, by + 7, bw - 2, bh - 9, '#dce6ed');
-          px(ctx, bx + 2, by + 7, 4, bh - 9, '#edf4f7');
           px(ctx, bx + 1, by + 17, bw - 2, 2, '#9fb0bd');
-          px(ctx, bx + 5, by + 10, 5, 5, '#596b78');
-          px(ctx, bx + 6, by + 11, 3, 3, '#8eb0c7');
           px(ctx, bx + bw - 5, by + 9, 2, 6, '#6e808f');
           px(ctx, bx + bw - 5, by + 20, 2, 7, '#6e808f');
-          px(ctx, bx + 1, by + bh - 3, bw - 2, 2, '#6b7b87');
           break;
         }
         case 'counter':
@@ -1290,36 +1082,23 @@
           px(ctx, bx, by, bw, bh, OUT);
           px(ctx, bx + 1, by + 1, bw - 2, 2, '#d9d2c5');
           px(ctx, bx + 1, by + 3, bw - 2, 12, '#f5f2eb');
-          px(ctx, bx + 1, by + 3, bw - 2, 1, '#ffffff');
           px(ctx, bx + 1, by + 15, bw - 2, 1, '#c4bdb0');
           px(ctx, bx + 1, by + 16, bw - 2, bh - 17, '#c7b8a3');
-          px(ctx, bx + 2, by + 18, bw - 4, bh - 21, '#b5a48e');
           px(ctx, bx + 3, by + 19, bw - 6, bh - 23, '#d6c8b4');
-          px(ctx, bx + Math.floor(bw / 2) - 2, by + 20, 4, 1, '#6e5c4a');
           if (f.kind === 'counter') {
             rpx(ctx, bx + 3, by + 3, 14, 9, OUT);
             px(ctx, bx + 4, by + 4, 9, 7, '#4d5b69');
-            px(ctx, bx + 5, by + 5, 6, 3, '#72889c');
-            px(ctx, bx + 14, by + 5, 2, 5, '#dce3e8');
             rpx(ctx, bx + 19, by + 5, 9, 7, '#c7905b');
             px(ctx, bx + 20, by + 6, 7, 5, '#e0b07e');
           } else if (f.kind === 'stove') {
             px(ctx, bx + 3, by + 3, bw - 6, 11, '#3d454d');
-            px(ctx, bx + 5, by + 4, 6, 4, '#23282e');
-            px(ctx, bx + bw - 11, by + 4, 6, 4, '#23282e');
-            px(ctx, bx + 5, by + 9, 6, 4, '#23282e');
-            px(ctx, bx + bw - 11, by + 9, 6, 4, '#23282e');
             rpx(ctx, bx + 5, by + 7, 7, 6, '#d97254');
             px(ctx, bx + 6, by + 8, 5, 3, '#f09578');
-            for (let kx = bx + 5; kx < bx + bw - 5; kx += 5) px(ctx, kx, by + 16, 2, 2, '#eef3f7');
             px(ctx, bx + 4, by + 19, bw - 8, 8, '#343b42');
-            px(ctx, bx + 6, by + 20, bw - 12, 5, '#5b6c7d');
           } else if (f.kind === 'sink') {
             px(ctx, bx + 4, by + 4, bw - 8, 10, '#7c91a3');
             px(ctx, bx + 6, by + 5, bw - 12, 8, '#b3d6ed');
-            px(ctx, bx + 7, by + 6, bw - 14, 2, '#e3f5ff');
             px(ctx, bx + Math.floor(bw / 2) - 1, by + 2, 2, 5, '#eef5fa');
-            px(ctx, bx + bw - 6, by + 4, 2, 3, '#69b075');
           }
           break;
         }
@@ -1327,23 +1106,20 @@
           const bx = x0 + 2, by = y0 + 3, bw = fw - 4, bh = fh - 6;
           rpx(ctx, bx + 2, by + bh - 1, bw - 2, 4, SHADOW);
           px(ctx, bx + 2, by + bh - 5, 3, 6, OUT);
-          px(ctx, bx + 3, by + bh - 5, 1, 5, '#996740');
           px(ctx, bx + bw - 5, by + bh - 5, 3, 6, OUT);
-          px(ctx, bx + bw - 4, by + bh - 5, 1, 5, '#996740');
           rpx(ctx, bx, by, bw, bh - 3, OUT);
           px(ctx, bx + 1, by + 1, bw - 2, bh - 8, '#c99663');
           px(ctx, bx + 2, by + 2, bw - 4, 2, '#e3b686');
-          px(ctx, bx + 1, by + Math.floor((bh - 7) * 0.35), bw - 2, 1, 'rgba(92,56,28,0.18)');
-          px(ctx, bx + 1, by + Math.floor((bh - 7) * 0.72), bw - 2, 1, 'rgba(92,56,28,0.18)');
-          const plates = Math.max(2, Math.floor((bw - 10) / 14));
-          const spacing = Math.floor((bw - 12) / plates);
+          // 4 North + 4 South Place-Setting Plates aligned 1-to-1 with the 8 chairs
+          const plates = Math.max(2, Math.floor(bw / 15));
           for (let i = 0; i < plates; i++) {
-            const pxp = bx + 8 + i * spacing;
+            const pxp = bx + 5 + i * 15;
             rpx(ctx, pxp, by + 3, 6, 5, '#d6cfc2');
             px(ctx, pxp + 1, by + 4, 4, 3, '#ffffff');
             rpx(ctx, pxp, by + bh - 14, 6, 5, '#d6cfc2');
             px(ctx, pxp + 1, by + bh - 13, 4, 3, '#ffffff');
           }
+          // Centerpiece salad & fruit platter
           const midX = bx + Math.floor(bw / 2), midY = by + Math.floor((bh - 8) / 2);
           rpx(ctx, midX - 6, midY - 3, 12, 8, '#d9d0c1');
           rpx(ctx, midX - 5, midY - 2, 10, 6, '#ffffff');
@@ -1355,29 +1131,20 @@
         }
         case 'shower': {
           const bx = x0 + 1, by = y0 + 1, bw = fw - 2, bh = fh - 2;
-          rpx(ctx, bx + 1, by + bh - 1, bw - 1, 2, SHADOW);
           rpx(ctx, bx, by, bw, bh, OUT);
           px(ctx, bx + 1, by + 1, bw - 2, bh - 2, '#f5fafc');
           rpx(ctx, bx + 3, by + 4, bw - 6, bh - 8, '#8ec3e3');
           rpx(ctx, bx + 4, by + 6, bw - 8, bh - 11, '#bde6fc');
-          px(ctx, bx + 6, by + 8, bw - 12, bh - 15, '#e0f6ff');
           px(ctx, bx + Math.floor(bw / 2) - 3, by + 2, 6, 3, '#7c8e9e');
-          px(ctx, bx + Math.floor(bw / 2) - 2, by + 2, 4, 2, '#d4e0e8');
-          px(ctx, bx + Math.floor(bw / 2) - 1, by + bh - 9, 2, 2, '#546673');
-          px(ctx, bx + 1, by + bh - 4, bw - 2, 3, '#d0e2ed');
           break;
         }
         case 'toilet': {
           const bx = x0, by = y0 + 3, bw = fw, bh = fh - 6;
-          rpx(ctx, bx + 2, by + bh - 1, bw - 4, 2, SHADOW);
           rpx(ctx, bx + 1, by, bw - 2, 8, OUT);
-          px(ctx, bx + 2, by + 1, bw - 4, 3, '#ffffff');
-          px(ctx, bx + 2, by + 4, bw - 4, 3, '#e1ebf2');
-          px(ctx, bx + bw - 4, by + 2, 2, 1, '#7c91a3');
+          px(ctx, bx + 2, by + 1, bw - 4, 6, '#ffffff');
           rpx(ctx, bx + 2, by + 8, bw - 4, bh - 8, OUT);
           rpx(ctx, bx + 3, by + 9, bw - 6, bh - 10, '#f7fbff');
           rpx(ctx, bx + 5, by + 11, bw - 10, bh - 15, '#a8d3ed');
-          px(ctx, bx + 3, by + bh - 3, bw - 6, 2, '#cee0eb');
           break;
         }
         case 'desk': {
@@ -1389,20 +1156,11 @@
           px(ctx, bx + 1, by + 14, bw - 2, 1, OUT);
           px(ctx, bx + 1, by + 15, bw - 2, bh - 16, '#664126');
           px(ctx, bx + 2, by + 15, 11, bh - 16, '#996740');
-          px(ctx, bx + 5, by + 18, 5, 1, '#f2d072');
-          px(ctx, bx + 5, by + 22, 5, 1, '#f2d072');
           rpx(ctx, bx + 6, by + 1, 13, 9, OUT);
           px(ctx, bx + 7, by + 2, 11, 7, '#5a99cc');
-          px(ctx, bx + 8, by + 3, 7, 1, '#cceeff');
-          px(ctx, bx + 8, by + 5, 5, 1, '#cceeff');
           rpx(ctx, bx + 21, by + 1, 13, 9, OUT);
           px(ctx, bx + 22, by + 2, 11, 7, '#64b078');
-          px(ctx, bx + 23, by + 3, 8, 1, '#d1ffdd');
           px(ctx, bx + 13, by + 11, 14, 2, '#38414a');
-          px(ctx, bx + 29, by + 11, 3, 2, '#586673');
-          px(ctx, bx + 2, by + 5, 3, 4, '#fffaf0');
-          px(ctx, bx + bw - 7, by + 5, 4, 4, '#ffffff');
-          px(ctx, bx + bw - 6, by + 6, 2, 2, '#7d4f2e');
           break;
         }
         case 'train_track': {
@@ -1412,16 +1170,12 @@
           px(ctx, bx + 1, by + 1, bw - 2, bh - 5, '#cc9a6a');
           px(ctx, bx + 3, by + 3, bw - 6, bh - 9, '#93c771');
           px(ctx, bx + 1, by + bh - 4, bw - 2, 3, '#96653e');
-          ctx.strokeStyle = '#6e492d';
-          ctx.lineWidth = 4;
+          ctx.strokeStyle = '#6e492d'; ctx.lineWidth = 4;
           ctx.strokeRect(bx + 8, by + 8, bw - 16, bh - 19);
-          ctx.strokeStyle = '#e6c899';
-          ctx.lineWidth = 2;
+          ctx.strokeStyle = '#e6c899'; ctx.lineWidth = 2;
           ctx.strokeRect(bx + 8, by + 8, bw - 16, bh - 19);
           rpx(ctx, bx + 15, by + 14, 11, 8, '#64a154');
-          px(ctx, bx + 17, by + 15, 6, 4, '#83c270');
           rpx(ctx, bx + 30, by + 15, 11, 7, '#68b0de');
-          px(ctx, bx + 32, by + 16, 5, 2, '#b8e8ff');
           break;
         }
         case 'slide': {
@@ -1429,22 +1183,18 @@
           rpx(ctx, bx + 2, by + bh - 1, bw - 2, 3, SHADOW);
           rpx(ctx, bx, by + 1, 11, bh - 3, OUT);
           px(ctx, bx + 1, by + 2, 9, bh - 5, '#4c8bc2');
-          px(ctx, bx + 2, by + 2, 7, 3, '#78b5e8');
           for (let ry = by + 7; ry < by + bh - 4; ry += 5) px(ctx, bx + 2, ry, 7, 2, '#f5d273');
           rpx(ctx, bx + 10, by + 3, bw - 11, bh - 7, OUT);
           px(ctx, bx + 11, by + 4, bw - 13, 3, '#de9e2f');
           px(ctx, bx + 11, by + 7, bw - 13, bh - 14, '#fad55f');
           px(ctx, bx + 11, by + 8, bw - 13, 2, '#fff2b3');
-          px(ctx, bx + 11, by + bh - 7, bw - 13, 2, '#cc8c23');
           break;
         }
         case 'swing': {
-          // Static frame only; animated ropes & seats drawn per frame in render()!
           const bx = x0 + 2, by = y0 + 1, bw = fw - 4, bh = fh - 2;
           rpx(ctx, bx + 2, by + bh - 2, bw - 4, 3, SHADOW);
           rpx(ctx, bx, by + 1, bw, 5, OUT);
           px(ctx, bx + 1, by + 2, bw - 2, 3, '#d95c57');
-          px(ctx, bx + 1, by + 2, bw - 2, 1, '#f28c88');
           px(ctx, bx + 1, by + 5, 4, bh - 6, OUT);
           px(ctx, bx + 2, by + 5, 2, bh - 7, '#4c8bc2');
           px(ctx, bx + bw - 5, by + 5, 4, bh - 6, OUT);
@@ -1456,15 +1206,12 @@
           rpx(ctx, bx + 1, by + bh - 1, bw, 3, SHADOW);
           rpx(ctx, bx, by, bw, bh - 5, OUT);
           px(ctx, bx + 1, by + 1, bw - 2, 12, '#4a525c');
-          px(ctx, bx + 1, by + 1, bw - 2, 2, '#707b87');
           px(ctx, bx + 3, by + 3, bw - 6, 8, '#24292e');
           px(ctx, bx + 4, by + 5, 5, 4, '#ed693e');
           px(ctx, bx + 10, by + 5, 5, 4, '#f7b245');
-          for (let gx = bx + 4; gx < bx + bw - 4; gx += 3) px(ctx, gx, by + 3, 1, 8, '#8c99a6');
           px(ctx, bx + 1, by + 13, bw - 2, bh - 19, '#343b42');
           px(ctx, bx + 2, by + bh - 6, 3, 6, OUT);
           px(ctx, bx + bw - 5, by + bh - 6, 3, 6, OUT);
-          rpx(ctx, bx + bw - 6, by + bh - 3, 4, 4, '#596470');
           break;
         }
         case 'picnic_table': {
@@ -1472,15 +1219,11 @@
           rpx(ctx, bx + 2, by + bh - 1, bw - 2, 3, SHADOW);
           rpx(ctx, bx + 2, by, bw - 4, 6, OUT);
           px(ctx, bx + 3, by + 1, bw - 6, 3, '#cc9562');
-          px(ctx, bx + 3, by + 4, bw - 6, 1, '#94633a');
           rpx(ctx, bx + 2, by + bh - 6, bw - 4, 6, OUT);
           px(ctx, bx + 3, by + bh - 5, bw - 6, 3, '#cc9562');
-          px(ctx, bx + 3, by + bh - 2, bw - 6, 1, '#94633a');
           rpx(ctx, bx, by + 7, bw, bh - 14, OUT);
           px(ctx, bx + 1, by + 8, bw - 2, bh - 18, '#d49f6c');
           px(ctx, bx + 2, by + 8, bw - 4, 2, '#ebbc8c');
-          px(ctx, bx + 1, by + 12, bw - 2, 1, '#a67144');
-          px(ctx, bx + 1, by + 16, bw - 2, 1, '#a67144');
           px(ctx, bx + 1, by + bh - 10, bw - 2, 2, '#94633a');
           break;
         }
@@ -1489,37 +1232,25 @@
           rpx(ctx, bx + 1, by + bh - 1, bw, 3, SHADOW);
           px(ctx, bx + 2, by + 10, bw - 4, bh - 10, OUT);
           px(ctx, bx + 3, by + 11, bw - 6, bh - 12, '#ebd0a4');
-          px(ctx, bx + 3, by + 11, bw - 6, 2, '#c2a072');
           rpx(ctx, bx + Math.floor(bw / 2) - 4, by + 14, 8, bh - 15, '#3b2418');
-          px(ctx, bx + Math.floor(bw / 2) - 3, by + bh - 4, 6, 3, '#e07b7b');
           rpx(ctx, bx, by + 2, bw, 10, OUT);
           px(ctx, bx + 1, by + 3, bw - 2, 8, '#c96250');
-          px(ctx, bx + 2, by + 3, bw - 4, 2, '#e88878');
-          px(ctx, bx + 1, by + 7, bw - 2, 1, '#a34839');
           break;
         }
         case 'chicken_coop': {
           const bx = x0 + 1, by = y0 + 1, bw = fw - 2, bh = fh - 2;
           rpx(ctx, bx + 2, by + bh - 1, bw - 2, 3, SHADOW);
           const coopW = Math.floor(bw * 0.62);
-          px(ctx, bx + 3, by + bh - 4, 3, 4, OUT);
-          px(ctx, bx + coopW - 6, by + bh - 4, 3, 4, OUT);
           px(ctx, bx + 2, by + 10, coopW - 4, bh - 13, OUT);
           px(ctx, bx + 3, by + 11, coopW - 6, bh - 15, '#cf9963');
-          px(ctx, bx + 3, by + 11, coopW - 6, 2, '#a37141');
           px(ctx, bx + 6, by + 14, 7, 10, '#3b2418');
           px(ctx, bx + 7, by + 23, 5, 6, '#e3b884');
-          px(ctx, bx + 7, by + 25, 5, 1, '#996740');
-          px(ctx, bx + 7, by + 27, 5, 1, '#996740');
           rpx(ctx, bx, by + 1, coopW, 11, OUT);
           px(ctx, bx + 1, by + 2, coopW - 2, 9, '#bd5946');
-          px(ctx, bx + 2, by + 2, coopW - 4, 2, '#de7c68');
-          px(ctx, bx + 1, by + 6, bw > 40 ? coopW - 2 : 10, 1, '#944030');
           const rx = bx + coopW, rw = bw - coopW;
           px(ctx, rx, by + 10, rw, bh - 12, OUT);
           px(ctx, rx + 1, by + 11, rw - 2, bh - 14, 'rgba(225, 200, 155, 0.45)');
           for (let wx = rx + 3; wx < rx + rw - 1; wx += 4) px(ctx, wx, by + 11, 1, bh - 14, '#7d634a');
-          for (let wy = by + 14; wy < by + bh - 3; wy += 4) px(ctx, rx + 1, wy, rw - 2, 1, '#7d634a');
           break;
         }
         case 'car': {
@@ -1527,15 +1258,12 @@
           rpx(ctx, bx + 2, by + 3, bw + 1, bh - 1, SHADOW);
           for (const ty of [by + 8, by + bh - 17]) {
             rpx(ctx, bx - 2, ty, 3, 9, OUT);
-            px(ctx, bx - 1, ty + 3, 1, 3, '#d0d8de');
             rpx(ctx, bx + bw - 1, ty, 3, 9, OUT);
-            px(ctx, bx + bw, ty + 3, 1, 3, '#d0d8de');
           }
           rpx(ctx, bx, by, bw, bh, OUT);
           rpx(ctx, bx + 1, by + 1, bw - 2, bh - 2, '#b8ad99');
           rpx(ctx, bx + 2, by + 2, bw - 4, bh - 6, '#d9cfbe');
           rpx(ctx, bx + 3, by + bh - 13, bw - 6, 7, '#e8e0d1');
-          rpx(ctx, bx + 10, by + bh - 5, bw - 20, 3, '#3b424a');
           rpx(ctx, bx + 3, by + bh - 6, 6, 3, '#fff9cc');
           rpx(ctx, bx + bw - 9, by + bh - 6, 6, 3, '#fff9cc');
           px(ctx, bx + 3, by + 2, 6, 2, '#d9534f');
@@ -1544,11 +1272,7 @@
           rpx(ctx, rx, by + 11, rw, bh - 25, OUT);
           px(ctx, rx + 1, by + 12, rw - 2, 6, '#849fb3');
           px(ctx, rx + 1, by + 18, rw - 2, bh - 39, '#e6dfd1');
-          px(ctx, rx + 2, by + 19, rw - 4, 2, '#faf6ed');
           px(ctx, rx + 1, by + bh - 21, rw - 2, 7, '#99b8cc');
-          px(ctx, rx + 3, by + bh - 19, 9, 2, '#e6f5ff');
-          rpx(ctx, bx - 2, by + bh - 20, 3, 3, OUT);
-          rpx(ctx, bx + bw - 1, by + bh - 20, 3, 3, OUT);
           break;
         }
         default: {
@@ -1574,7 +1298,6 @@
       px(ctx, 21, 34, 10, 18, '#4a311e');
       px(ctx, 19, 48, 14, 4, '#4a311e');
       px(ctx, 22, 35, 8, 16, '#875c3a');
-      px(ctx, 20, 49, 12, 2, '#875c3a');
       px(ctx, 23, 35, 3, 15, '#a87850');
 
       const drawLeafCluster = (cx, cy, r, outCol, darkCol, midCol, hiCol) => {
@@ -1597,9 +1320,6 @@
         drawLeafCluster(35, 25, 11, '#5e3440', '#b8637a', '#db849b', '#f2a7bc');
         drawLeafCluster(26, 17, 13, '#5e3440', '#b8637a', '#e38fa6', '#f7b7c9');
         drawLeafCluster(26, 28, 10, '#5e3440', '#b8637a', '#db849b', '#f2a7bc');
-        px(ctx, 18, 18, 3, 2, '#fff2f6');
-        px(ctx, 30, 14, 3, 2, '#fff2f6');
-        px(ctx, 25, 25, 3, 2, '#fff2f6');
       } else {
         drawLeafCluster(16, 26, 11, '#314d28', '#48753b', '#62964f', '#7eb865');
         drawLeafCluster(36, 26, 11, '#314d28', '#48753b', '#62964f', '#7eb865');
@@ -1611,7 +1331,7 @@
     }
 
     // =========================================================================
-    // 6. STORYBOOK 2.5D 4-DIRECTIONAL CHIBI CHARACTER & ANIMAL RENDERER
+    // 5. STORYBOOK 2.5D CHIBI CHARACTER & ANIMAL RENDERER
     // =========================================================================
     function drawHumanSprite(ctx, ent, x, y, animTime, phase) {
       const OUT = '#3b281c';
@@ -1619,15 +1339,13 @@
       const isSmall = isBaby || ent.size === 'small_child';
       const isChild = ent.size === 'child';
       const scaleH = isBaby ? 0.74 : isSmall ? 0.84 : isChild ? 0.92 : 1.04;
-      const facing = ent.facing || 'S';
 
-      const isSeated = ent.state === 'sit' || ent.state === 'eat' || ent.state === 'work' || ent.state === 'swing';
+      const isSeated = ent.state === 'sit' || ent.state === 'eat' || ent.state === 'work';
       const bob = ent.state === 'walk' ? Math.round(Math.abs(Math.sin(animTime * 10.5)) * 1.6) :
-                  ent.state === 'play' ? Math.round(Math.abs(Math.sin(animTime * 7)) * 1.4) :
-                  isSeated ? Math.round(Math.sin(animTime * 2.6) * 0.5) : 0;
+                  ent.state === 'play' ? Math.round(Math.abs(Math.sin(animTime * 7)) * 1.4) : 0;
       const legSwing = ent.state === 'walk' ? Math.round(Math.sin(animTime * 10.5) * 2) : 0;
 
-      if (ent.state !== 'swim' && ent.state !== 'swing') {
+      if (ent.state !== 'swim' && !isSeated) {
         ctx.fillStyle = 'rgba(34, 22, 14, 0.24)';
         ctx.beginPath(); ctx.ellipse(x, y, 6.5, 2.5, 0, 0, Math.PI * 2); ctx.fill();
       }
@@ -1646,7 +1364,8 @@
       }
 
       const bodyH = Math.round(10 * scaleH);
-      const headY = y - bodyH - (isSeated ? 11 : 14) - bob;
+      const sitDrop = isSeated ? 3 : 0;
+      const headY = y - bodyH - (isSeated ? 11 : 14) - bob + sitDrop;
 
       if (ent.state === 'swim') {
         const rip = Math.round(Math.sin(animTime * 5) * 1.5);
@@ -1654,29 +1373,26 @@
         rpx(ctx, x - 6, y - 8, 12, 4, OUT);
         px(ctx, x - 5, y - 7, 10, 3, ent.shirt);
       } else {
-        if (!isSeated) {
+        // Legs & Shoes (tucked bent knees when seated on chair/sofa)
+        if (isSeated) {
+          rpx(ctx, x - 4, y - 4 + sitDrop, 9, 4, OUT);
+          px(ctx, x - 3, y - 3 + sitDrop, 7, 2, ent.pants);
+        } else {
           rpx(ctx, x - 4, y - 6 + legSwing, 3, 6, OUT);
           px(ctx, x - 3, y - 5 + legSwing, 2, 3, ent.pants);
           px(ctx, x - 3, y - 2 + legSwing, 2, 1, '#543c2c');
           rpx(ctx, x + 1, y - 6 - legSwing, 3, 6, OUT);
           px(ctx, x + 1, y - 5 - legSwing, 2, 3, ent.pants);
           px(ctx, x + 1, y - 2 - legSwing, 2, 1, '#543c2c');
-        } else {
-          // Seated tucked knees & shoes
-          rpx(ctx, x - 4, y - 4, 9, 4, OUT);
-          px(ctx, x - 3, y - 3, 7, 2, ent.pants);
-          px(ctx, x - 3, y - 1, 2, 1, '#543c2c');
-          px(ctx, x + 2, y - 1, 2, 1, '#543c2c');
         }
-
-        const ty = y - bodyH - (isSeated ? 2 : 5) - bob;
+        // Rounded chibi torso
+        const ty = y - bodyH - (isSeated ? 2 : 5) - bob + sitDrop;
         rpx(ctx, x - 5, ty, 11, bodyH + 1, OUT);
         rpx(ctx, x - 4, ty + 1, 9, bodyH - 1, ent.shirt);
         px(ctx, x - 4, ty + 1, 9, 2, 'rgba(255,255,255,0.24)');
         px(ctx, x - 4, ty + bodyH - 2, 9, 1, 'rgba(0,0,0,0.16)');
-
-        // Animated arms for work, cook, eat, play
-        const armY = (ent.state === 'work' || ent.state === 'cook' || ent.state === 'eat') ? Math.round(Math.sin(animTime * 11)) : 0;
+        // Steady arms when seated/eating/working (only subtle cooking motion at stove)
+        const armY = (ent.state === 'cook') ? Math.round(Math.sin(animTime * 8) * 0.6) : 0;
         rpx(ctx, x - 7, ty + 1 + armY, 3, Math.max(5, bodyH - 1), OUT);
         px(ctx, x - 6, ty + 2 + armY, 1, Math.max(2, bodyH - 4), ent.shirt);
         px(ctx, x - 6, ty + Math.max(4, bodyH - 2) + armY, 1, 2, ent.skin);
@@ -1685,7 +1401,7 @@
         px(ctx, x + 6, ty + Math.max(4, bodyH - 2) - armY, 1, 2, ent.skin);
       }
 
-      // Rounded Storybook Chibi Head (11x11 rounded silhouette with 4-direction facing)
+      // Rounded Storybook Chibi Head
       const hy = ent.state === 'swim' ? y - 17 - Math.round(Math.sin(animTime * 4)) : headY;
       rpx(ctx, x - 5, hy, 11, 11, OUT);
       rpx(ctx, x - 4, hy + 1, 9, 9, ent.skin);
@@ -1697,22 +1413,12 @@
         px(ctx, x - 5, hy + 4, 2, 7, ent.hijabCol);
         px(ctx, x + 4, hy + 4, 2, 7, ent.hijabCol);
         rpx(ctx, x - 4, hy + 9, 9, 3, ent.hijabCol);
-        if (facing === 'N') {
-          rpx(ctx, x - 4, hy + 1, 9, 9, ent.hijabCol);
-        }
       } else {
         rpx(ctx, x - 4, hy, 9, 4, ent.hair);
         px(ctx, x - 3, hy + 1, 6, 1, 'rgba(255,255,255,0.22)');
-        if (facing === 'N') {
-          rpx(ctx, x - 4, hy + 2, 9, 8, ent.hair);
-        } else if (facing === 'W') {
-          px(ctx, x + 1, hy + 3, 4, 6, ent.hair);
-        } else if (facing === 'E') {
-          px(ctx, x - 4, hy + 3, 4, 6, ent.hair);
-        } else {
-          px(ctx, x - 4, hy + 3, 2, 2, ent.hair);
-          px(ctx, x + 3, hy + 3, 2, 2, ent.hair);
-        }
+        if (ent.facing === 'N') px(ctx, x - 4, hy + 2, 9, 7, ent.hair);
+        if (ent.facing === 'W') px(ctx, x + 1, hy + 3, 4, 5, ent.hair);
+        if (ent.facing === 'E') px(ctx, x - 4, hy + 3, 4, 5, ent.hair);
         if (ent.kopiah) {
           rpx(ctx, x - 4, hy - 2, 9, 3, OUT);
           px(ctx, x - 3, hy - 1, 7, 2, '#f7f5ee');
@@ -1723,21 +1429,16 @@
         }
       }
 
-      if (facing !== 'N') {
-        const exOff = facing === 'W' ? -1 : facing === 'E' ? 1 : 0;
-        if (facing === 'S') {
-          px(ctx, x - 3, hy + 5, 1, 2, OUT);
-          px(ctx, x + 3, hy + 5, 1, 2, OUT);
-          px(ctx, x - 4, hy + 7, 2, 1, 'rgba(232, 122, 112, 0.45)');
-          px(ctx, x + 3, hy + 7, 2, 1, 'rgba(232, 122, 112, 0.45)');
-        } else {
-          px(ctx, x + exOff * 2, hy + 5, 1, 2, OUT);
-          px(ctx, x + exOff * 2, hy + 7, 2, 1, 'rgba(232, 122, 112, 0.45)');
-        }
-        if (ent.glasses && facing === 'S') {
-          px(ctx, x - 4, hy + 4, 3, 3, 'rgba(210,240,255,0.45)');
-          px(ctx, x + 2, hy + 4, 3, 3, 'rgba(210,240,255,0.45)');
-          px(ctx, x - 1, hy + 5, 3, 1, OUT);
+      if (ent.facing !== 'N') {
+        const eyeOffX = ent.facing === 'W' ? -1 : ent.facing === 'E' ? 1 : 0;
+        px(ctx, x - 3 + eyeOffX, hy + 5, 1, 2, OUT);
+        px(ctx, x + 3 + eyeOffX, hy + 5, 1, 2, OUT);
+        px(ctx, x - 4 + eyeOffX, hy + 7, 2, 1, 'rgba(232, 122, 112, 0.45)');
+        px(ctx, x + 3 + eyeOffX, hy + 7, 2, 1, 'rgba(232, 122, 112, 0.45)');
+        if (ent.glasses) {
+          px(ctx, x - 4 + eyeOffX, hy + 4, 3, 3, 'rgba(210,240,255,0.45)');
+          px(ctx, x + 2 + eyeOffX, hy + 4, 3, 3, 'rgba(210,240,255,0.45)');
+          px(ctx, x - 1 + eyeOffX, hy + 5, 3, 1, OUT);
         }
       }
     }
@@ -1779,8 +1480,35 @@
       }
     }
 
+    function drawBubbleIcon(ctx, kind, ix, iy) {
+      if (kind === 'eat') {
+        px(ctx, ix + 1, iy + 5, 8, 3, '#4c88b8');
+        px(ctx, ix + 2, iy + 4, 6, 1, '#ffffff');
+        px(ctx, ix + 3, iy + 1, 1, 2, '#a8b8c8');
+        px(ctx, ix + 6, iy + 1, 1, 2, '#a8b8c8');
+      } else if (kind === 'play' || kind === 'swim') {
+        px(ctx, ix + 4, iy + 1, 2, 8, '#ebb744');
+        px(ctx, ix + 1, iy + 4, 8, 2, '#ebb744');
+        px(ctx, ix + 3, iy + 3, 4, 4, '#ffe28c');
+      } else if (kind === 'work') {
+        px(ctx, ix + 2, iy + 2, 6, 4, '#38414a');
+        px(ctx, ix + 3, iy + 3, 4, 2, '#63b3ed');
+        px(ctx, ix + 1, iy + 6, 8, 2, '#8c99a6');
+      } else if (kind === 'pet') {
+        px(ctx, ix + 3, iy + 4, 4, 4, '#8f5d32');
+        px(ctx, ix + 2, iy + 2, 2, 2, '#8f5d32');
+        px(ctx, ix + 6, iy + 2, 2, 2, '#8f5d32');
+      } else {
+        px(ctx, ix + 2, iy + 2, 2, 2, '#d9534f');
+        px(ctx, ix + 6, iy + 2, 2, 2, '#d9534f');
+        px(ctx, ix + 1, iy + 3, 8, 3, '#d9534f');
+        px(ctx, ix + 3, iy + 6, 4, 2, '#d9534f');
+        px(ctx, ix + 4, iy + 8, 2, 1, '#d9534f');
+      }
+    }
+
     // =========================================================================
-    // 7. CAMERA (16:9 FIT ZOOM CEILING, PINCH, DRAG PAN, FOLLOW)
+    // 6. CAMERA (16:9 FIT ZOOM CEILING, PINCH, DRAG PAN, FOLLOW)
     // =========================================================================
     class Camera {
       constructor(canvas) {
@@ -1804,7 +1532,6 @@
       fit() {
         const w = this.canvas.width || window.innerWidth;
         const h = this.canvas.height || window.innerHeight;
-        // Lock maximum zoom-out cleanly to 16:9 fit-to-property frame
         const fitZoom = Math.min(w / this.worldW, h / this.worldH);
         this.minZoom = Math.max(0.35, fitZoom);
         this.zoom = this.minZoom;
@@ -1816,15 +1543,15 @@
       clamp() {
         const w = this.canvas.width || window.innerWidth;
         const h = this.canvas.height || window.innerHeight;
-        const halfVisW = (w / 2) / this.zoom;
-        const halfVisH = (h / 2) / this.zoom;
-        if (halfVisW >= this.worldW / 2) {
-          this.x = this.worldW / 2;
+        const halfVisW = (w * 0.5) / this.zoom;
+        const halfVisH = (h * 0.5) / this.zoom;
+        if (halfVisW * 2 >= this.worldW) {
+          this.x = this.worldW * 0.5;
         } else {
           this.x = Math.max(halfVisW, Math.min(this.worldW - halfVisW, this.x));
         }
-        if (halfVisH >= this.worldH / 2) {
-          this.y = this.worldH / 2;
+        if (halfVisH * 2 >= this.worldH) {
+          this.y = this.worldH * 0.5;
         } else {
           this.y = Math.max(halfVisH, Math.min(this.worldH - halfVisH, this.y));
         }
@@ -1859,7 +1586,7 @@
     }
 
     // =========================================================================
-    // 8. HYBRID 2.5D WORLD RENDERER (CONTINUOUS WALLS + CHAIR & PLAY ANIMATION)
+    // 7. STORYBOOK 2.5D WORLD RENDERER (CONTINUOUS WALLS + CHAIR PULL-OUT)
     // =========================================================================
     class WorldRenderer {
       constructor(canvas) {
@@ -1879,7 +1606,7 @@
         const fctx = this.floorCanvas.getContext('2d');
         const wctx = this.wallCanvas.getContext('2d');
 
-        // 1. Soft Organic Sage-Meadow Grass
+        // 1. Soft Sage-Meadow Grass with Wildflowers
         px(fctx, 0, 0, W, H, '#87b569');
         for (let y = 0; y < map.height; y++) {
           for (let x = 0; x < map.width; x++) {
@@ -1904,18 +1631,11 @@
           if (z.kind === 'sand') {
             rpx(fctx, zx - 2, zy - 2, zw + 4, zh + 4, '#c7ab7c');
             rpx(fctx, zx, zy, zw, zh, '#edd8ae');
-            for (let sy = z.y; sy < z.y + z.h; sy++) {
-              for (let sx = z.x; sx < z.x + z.w; sx++) {
-                if ((sx * 19 + sy * 31) % 5 === 0) px(fctx, sx * TILE + 5, sy * TILE + 7, 3, 2, '#dec597');
-              }
-            }
           } else if (z.kind === 'deck') {
             rpx(fctx, zx - 1, zy - 1, zw + 2, zh + 2, '#5e3f28');
             for (let sy = z.y; sy < z.y + z.h; sy++) {
               for (let sx = z.x; sx < z.x + z.w; sx++) {
-                const c = (sx + sy) % 2 === 0 ? '#a87449' : '#9e6b42';
-                px(fctx, sx * TILE + 1, sy * TILE + 1, TILE - 1, TILE - 1, c);
-                px(fctx, sx * TILE + 1, sy * TILE + 1, TILE - 1, 1, 'rgba(255,238,212,0.18)');
+                px(fctx, sx * TILE + 1, sy * TILE + 1, TILE - 1, TILE - 1, (sx + sy) % 2 === 0 ? '#a87449' : '#9e6b42');
               }
             }
           } else if (z.kind === 'deck_stone') {
@@ -1930,12 +1650,8 @@
             rpx(fctx, zx - 3, zy - 3, zw + 6, zh + 6, '#f5f1e8');
             px(fctx, zx, zy, zw, zh, '#5ab2e6');
             px(fctx, zx, zy, zw, 7, '#398bc2');
-            for (let wx = zx; wx < zx + zw; wx += 8) px(fctx, wx, zy, 1, 7, '#67b7eb');
-            px(fctx, zx, zy + 7, zw, 4, 'rgba(20, 65, 110, 0.22)');
-            px(fctx, zx, zy + 7, 4, zh - 7, 'rgba(20, 65, 110, 0.18)');
             px(fctx, zx - 4, zy + 2 * TILE + 2, 8, 2, '#e1ebf2');
             px(fctx, zx - 4, zy + 2 * TILE + 10, 8, 2, '#e1ebf2');
-            px(fctx, zx + 2, zy + 2 * TILE + 2, 2, 10, '#8ea6b8');
           }
         }
 
@@ -1955,18 +1671,13 @@
           fctx.fillStyle = '#68b4de';
           fctx.beginPath(); fctx.ellipse(cx, cy + 3, rx - 4, ry - 4, 0, 0, Math.PI * 2); fctx.fill();
           rpx(fctx, cx - rx - 2, cy - 8, 10, 8, '#8f968c');
-          rpx(fctx, cx - rx - 1, cy - 7, 7, 4, '#b5bdb2');
           rpx(fctx, cx + rx - 8, cy + 12, 11, 8, '#8f968c');
           rpx(fctx, cx - 22, cy - 10, 10, 7, '#58a354');
           rpx(fctx, cx + 14, cy + 8, 11, 8, '#58a354');
           px(fctx, cx + 18, cy + 10, 4, 3, '#f7b2cc');
-          for (const [ox, oy] of [[rx - 6, -16], [rx - 1, -12], [rx - 10, -14]]) {
-            px(fctx, cx + ox, cy + oy, 2, 16, '#487a3b');
-            px(fctx, cx + ox - 1, cy + oy - 3, 4, 5, '#6e472a');
-          }
         }
 
-        // 4. Beveled Cobblestone & Herringbone Driveway Paths
+        // 4. Beveled Cobblestone & Driveway Paths
         for (const p of map.paths) {
           for (let y = p.y; y < p.y + p.h; y++) {
             for (let x = p.x; x < p.x + p.w; x++) {
@@ -1980,7 +1691,6 @@
               } else {
                 px(fctx, gx, gy, TILE, TILE, '#9e9789');
                 rpx(fctx, gx + 1, gy + 1, TILE - 2, TILE - 2, (x + y) % 2 === 0 ? '#dfd9cb' : '#d4cebf');
-                px(fctx, gx + 2, gy + 1, TILE - 4, 1, 'rgba(255,255,255,0.28)');
               }
             }
           }
@@ -1994,7 +1704,7 @@
           }
         }
 
-        // 5. Warm Storybook Interior Floors, Rugs & Runners
+        // 5. Interior Floors & Rugs
         for (const r of map.rooms) {
           for (let y = r.y; y < r.y + r.h; y++) {
             for (let x = r.x; x < r.x + r.w; x++) {
@@ -2014,26 +1724,16 @@
                   px(fctx, rx, ry + py, TILE, 4, col);
                   px(fctx, rx, ry + py + 3, TILE, 1, 'rgba(82, 50, 22, 0.12)');
                 }
-                const seam = ((y * 5 + x * 3) % 2 === 0) ? 4 : 11;
-                px(fctx, rx + seam, ry, 1, 4, 'rgba(82, 50, 22, 0.14)');
-                px(fctx, rx + (15 - seam), ry + 8, 1, 4, 'rgba(82, 50, 22, 0.14)');
               }
             }
           }
           px(fctx, r.x * TILE, r.y * TILE, r.w * TILE, 4, 'rgba(42, 26, 14, 0.14)');
-          px(fctx, r.x * TILE, r.y * TILE, 3, r.h * TILE, 'rgba(42, 26, 14, 0.08)');
-
           if (r.rug) {
             const g = r.rug;
             const gx = g.x * TILE, gy = g.y * TILE, gw = g.w * TILE, gh = g.h * TILE;
             rpx(fctx, gx, gy, gw, gh, 'rgba(42,26,14,0.14)');
             px(fctx, gx + 1, gy + 1, gw - 2, gh - 2, g.c1);
             px(fctx, gx + 4, gy + 4, gw - 8, gh - 8, g.c2);
-            px(fctx, gx + 7, gy + 7, gw - 14, gh - 14, 'rgba(255,250,240,0.28)');
-            for (let fy = gy + 2; fy < gy + gh - 2; fy += 3) {
-              px(fctx, gx - 2, fy, 2, 1, '#f7efde');
-              px(fctx, gx + gw, fy, 2, 1, '#f7efde');
-            }
           }
         }
 
@@ -2042,25 +1742,18 @@
           px(fctx, hx, hy, hw, hh, 'rgba(42,26,14,0.14)');
           px(fctx, hx + 1, hy + 1, hw - 2, hh - 2, '#c98879');
           px(fctx, hx + 4, hy + 4, hw - 8, hh - 8, '#e3b5a8');
-          for (let ry = hy + 10; ry < hy + hh - 10; ry += 22) {
-            px(fctx, hx + 10, ry, 12, 4, '#f7efde');
-            px(fctx, hx + 12, ry + 1, 8, 2, '#c98879');
-          }
           rpx(fctx, 6 * TILE + 2, 16 * TILE + 8, 24, 14, '#7aaad4');
-          px(fctx, 6 * TILE + 4, 16 * TILE + 11, 20, 3, '#d9eefc');
-          px(fctx, 6 * TILE + 4, 16 * TILE + 16, 20, 3, '#d9eefc');
           fctx.fillStyle = '#5a87b0';
           fctx.beginPath(); fctx.ellipse(33 * TILE, 30 * TILE + 8, 18, 14, 0, 0, Math.PI * 2); fctx.fill();
           fctx.fillStyle = '#7baad4';
           fctx.beginPath(); fctx.ellipse(33 * TILE, 30 * TILE + 7, 15, 11, 0, 0, Math.PI * 2); fctx.fill();
         }
 
-        // 6. Seamless Doorway Thresholds + Architectural Door-Swing Arcs
+        // 6. Doorways
         for (const d of map.doorways) {
           for (let y = d.y; y < d.y + d.h; y++) {
             for (let x = d.x; x < d.x + d.w; x++) {
               px(fctx, x * TILE, y * TILE, TILE, TILE, d.type === 'front' ? '#b08256' : '#dbb98a');
-              px(fctx, x * TILE, y * TILE, TILE, 2, 'rgba(60, 35, 16, 0.18)');
             }
           }
           if (d.type === 'interior') {
@@ -2072,7 +1765,7 @@
           }
         }
 
-        // 7. Pointed-Picket Wooden Perimeter Fence & Brick Gate Pillars
+        // 7. Perimeter Picket Fence & Gate Pillars
         for (let x = 0; x < map.width; x++) {
           for (const fy of [0, map.height - 1]) {
             if (fy === map.height - 1 && Math.abs(x - map.gateTile.x) <= 1) continue;
@@ -2081,9 +1774,7 @@
             px(wctx, fx, yBase + 11, TILE, 2, '#6e492d');
             for (const pxOff of [1, 9]) {
               px(wctx, fx + pxOff, yBase + 3, 6, 12, '#4a311e');
-              px(wctx, fx + pxOff + 1, yBase + 2, 4, 1, '#4a311e');
               px(wctx, fx + pxOff + 1, yBase + 3, 4, 11, '#ba8858');
-              px(wctx, fx + pxOff + 1, yBase + 3, 2, 10, '#d4a474');
             }
           }
         }
@@ -2091,34 +1782,36 @@
           for (const fx of [0, map.width - 1]) {
             px(wctx, fx * TILE + 3, y * TILE, 10, TILE, '#4a311e');
             px(wctx, fx * TILE + 4, y * TILE, 8, TILE, '#ba8858');
-            px(wctx, fx * TILE + 5, y * TILE + 2, 5, 4, '#d4a474');
           }
         }
         for (const gx of [map.gateTile.x - 2, map.gateTile.x + 2]) {
           const gy = (map.height - 1) * TILE;
           rpx(wctx, gx * TILE + 1, gy - 2, 14, 17, '#4a311e');
           px(wctx, gx * TILE + 2, gy, 12, 14, '#b88c6a');
-          px(wctx, gx * TILE + 2, gy + 5, 12, 1, '#8c6649');
-          px(wctx, gx * TILE + 2, gy + 10, 12, 1, '#8c6649');
           rpx(wctx, gx * TILE, gy - 3, 16, 4, '#e3ddd0');
         }
 
-        // 8. Neighbor-Aware Continuous Warm-Walnut Cutaway Walls (Zero Zebra Stripes!)
-        for (let y = 0; y < map.height; y++) {
-          for (let x = 0; x < map.width; x++) {
+        // 8. Continuous Neighbor-Aware Cutaway Walls
+        for (let y = 1; y < map.height - 1; y++) {
+          for (let x = 1; x < map.width - 1; x++) {
             if (!grid.isWall(x, y)) continue;
             const wx = x * TILE, wy = y * TILE;
             const wN = grid.isWall(x, y - 1);
             const wS = grid.isWall(x, y + 1);
             const wW = grid.isWall(x - 1, y);
             const wE = grid.isWall(x + 1, y);
+
             px(wctx, wx, wy, TILE, TILE, '#473326');
-            px(wctx, wx + (wW ? 0 : 1), wy + (wN ? 0 : 1), TILE - (wW ? 0 : 1) - (wE ? 0 : 1), TILE - (wN ? 0 : 1) - (wS ? 0 : 1), '#7d5e46');
-            if (!wN) px(wctx, wx + (wW ? 0 : 1), wy + 1, TILE - (wW ? 0 : 1) - (wE ? 0 : 1), 2, '#99775b');
+            const x1 = wW ? wx : wx + 1;
+            const y1 = wN ? wy : wy + 1;
+            const x2 = wE ? wx + TILE : wx + TILE - 1;
+            const y2 = wS ? wy + TILE : wy + TILE - 1;
+            px(wctx, x1, y1, x2 - x1, y2 - y1, '#7d5e46');
+            if (!wN) px(wctx, x1, y1, x2 - x1, 2, '#99775b');
           }
         }
 
-        // North Interior Wall Elevations + Wide Multi-Pane Curtained Windows
+        // North Interior Wall Elevations + Curtained Windows
         for (const r of map.rooms) {
           const ny = r.y - 1;
           for (let x = r.x; x < r.x + r.w; x++) {
@@ -2133,16 +1826,12 @@
             const winY = ny * TILE + 3;
             const isBlueCurtain = r.id.includes('KIDS') || r.id.includes('BATH');
             const curtCol = isBlueCurtain ? '#6d9ec7' : '#e0897b';
-            const curtHi = isBlueCurtain ? '#92bde0' : '#f2aa9e';
             rpx(wctx, winX - 12, winY, 24, 10, '#473326');
             px(wctx, winX - 11, winY + 1, 22, 8, '#bce3f7');
             px(wctx, winX - 11, winY + 6, 22, 3, '#84b86a');
             px(wctx, winX - 1, winY + 1, 2, 8, '#7d5e46');
-            px(wctx, winX - 11, winY + 4, 22, 1, '#7d5e46');
             px(wctx, winX - 11, winY + 1, 4, 8, curtCol);
-            px(wctx, winX - 10, winY + 1, 1, 8, curtHi);
             px(wctx, winX + 7, winY + 1, 4, 8, curtCol);
-            px(wctx, winX + 8, winY + 1, 1, 8, curtHi);
           }
         }
 
@@ -2150,13 +1839,9 @@
           for (const cx of [26, 30]) {
             px(wctx, cx * TILE + 1, 3 * TILE + 3, 28, 9, '#473326');
             px(wctx, cx * TILE + 2, 3 * TILE + 4, 26, 7, '#c79663');
-            px(wctx, cx * TILE + 15, 3 * TILE + 4, 1, 7, '#6e472a');
-            px(wctx, cx * TILE + 13, 3 * TILE + 7, 1, 2, '#f2d072');
-            px(wctx, cx * TILE + 17, 3 * TILE + 7, 1, 2, '#f2d072');
           }
           px(wctx, 8 * TILE + 7, 14 * TILE + 3, 18, 10, '#473326');
           px(wctx, 8 * TILE + 8, 14 * TILE + 4, 16, 8, '#d4effc');
-          px(wctx, 8 * TILE + 10, 14 * TILE + 5, 5, 2, '#ffffff');
           for (const [fx, fy, c1] of [[11, 3, '#82b570'], [25, 15, '#e8a87c'], [33, 15, '#85b3d9']]) {
             px(wctx, fx * TILE + 3, fy * TILE + 4, 11, 8, '#473326');
             px(wctx, fx * TILE + 4, fy * TILE + 5, 9, 6, '#fffaf0');
@@ -2184,11 +1869,10 @@
         ctx.scale(cam.zoom, cam.zoom);
         ctx.translate(Math.round(-cam.x), Math.round(-cam.y));
 
-        // 1. Static Floors & Cutaway Walls
         ctx.drawImage(this.floorCanvas, 0, 0);
         ctx.drawImage(this.wallCanvas, 0, 0);
 
-        // 2. Animated Pool & Pond Water Shimmer
+        // Pool & Pond Ripples
         for (const z of map.outdoorZones) {
           if (z.kind === 'pool') {
             for (let i = 0; i < 6; i++) {
@@ -2210,7 +1894,6 @@
           px(ctx, rx, ry, 12, 2, 'rgba(220, 248, 255, 0.55)');
         }
 
-        // 3. Dynamic Y-Sorted Render Queue
         const queue = [];
 
         const drawStool = (sx, sy, hasBack) => {
@@ -2231,16 +1914,10 @@
           rpx(ctx, nx + 2, ny + 2, 12, 12, '#473326');
           px(ctx, nx + 3, ny + 3, 10, 5, '#c49162');
           px(ctx, nx + 3, ny + 9, 10, 4, '#94633a');
-          px(ctx, nx + 7, ny + 10, 2, 1, '#f2d072');
           if (withLamp) {
             px(ctx, nx + 7, ny + 1, 2, 3, '#6e492d');
             rpx(ctx, nx + 4, ny - 5, 8, 6, '#473326');
             rpx(ctx, nx + 5, ny - 4, 6, 4, '#fff2bd');
-            px(ctx, nx + 6, ny - 4, 4, 1, '#ffffff');
-          } else {
-            px(ctx, nx + 6, ny - 1, 4, 4, '#c46f54');
-            rpx(ctx, nx + 5, ny - 5, 6, 5, '#589c4d');
-            px(ctx, nx + 6, ny - 4, 3, 2, '#7ec26d');
           }
         };
 
@@ -2248,28 +1925,23 @@
           rpx(ctx, px0 + 3, py0 + 13, 10, 3, 'rgba(42,26,14,0.20)');
           rpx(ctx, px0 + 4, py0 + 8, 8, 7, '#473326');
           px(ctx, px0 + 5, py0 + 9, 6, 5, '#c47152');
-          px(ctx, px0 + 4, py0 + 8, 8, 2, '#d98868');
           rpx(ctx, px0 + 2, py0 + 2, 12, 7, '#35592c');
           rpx(ctx, px0 + 3, py0 + 3, 10, 5, '#599c4d');
-          px(ctx, px0 + 1, py0 + 4, 4, 3, '#6eb85e');
-          px(ctx, px0 + 11, py0 + 4, 4, 3, '#6eb85e');
           px(ctx, px0 + 6, py0 + 1, 4, 4, '#83cc70');
         };
 
         const drawBush = (bx, by, flowerCol) => {
-          ctx.fillStyle = 'rgba(38,56,26,0.20)';
-          ctx.beginPath(); ctx.ellipse(bx + 8, by + 13, 8, 3, 0, 0, Math.PI * 2); ctx.fill();
-          rpx(ctx, bx + 1, by + 3, 14, 11, '#314d28');
-          rpx(ctx, bx + 2, by + 4, 12, 9, '#538a45');
-          rpx(ctx, bx + 3, by + 4, 9, 5, '#73b05d');
+          const sway = Math.round(Math.sin(animTime * 1.6 + bx * 0.1) * 0.6);
+          rpx(ctx, bx + 1 + sway, by + 3, 14, 11, '#314d28');
+          rpx(ctx, bx + 2 + sway, by + 4, 12, 9, '#538a45');
+          rpx(ctx, bx + 3 + sway, by + 4, 9, 5, '#73b05d');
           if (flowerCol) {
-            px(ctx, bx + 4, by + 6, 2, 2, flowerCol);
-            px(ctx, bx + 10, by + 8, 2, 2, flowerCol);
-            px(ctx, bx + 7, by + 5, 2, 2, '#fff5b8');
+            px(ctx, bx + 4 + sway, by + 6, 2, 2, flowerCol);
+            px(ctx, bx + 10 + sway, by + 8, 2, 2, flowerCol);
           }
         };
 
-        // Furniture + Live Playground Buaian Swing Ropes
+        // Furniture + Animated Swing Seats + Train
         for (const f of map.furniture) {
           const sp = getPropSprite(f);
           queue.push({
@@ -2278,20 +1950,15 @@
               ctx.drawImage(sp, f.x * TILE - 6, f.y * TILE - 6);
               if (f.kind === 'swing') {
                 const bx = f.x * TILE + 2, by = f.y * TILE + 1, bw = f.w * TILE - 4;
-                const sw1 = Math.sin(animTime * 3.4) * 3.5;
-                const sw2 = Math.sin(animTime * 3.4 + 1.2) * 3.5;
-                const seats = [
-                  { sx: bx + 13, sw: sw1 },
-                  { sx: bx + bw - 24, sw: sw2 }
-                ];
-                seats.forEach(({ sx, sw }) => {
-                  const seatX = sx + Math.round(sw);
+                const sw = Math.sin(animTime * 3.2) * 2.5;
+                for (let idx = 0; idx < 2; idx++) {
+                  const sx = idx === 0 ? bx + 13 : bx + bw - 24;
+                  const dir = idx === 0 ? sw : -sw;
                   px(ctx, sx + 1, by + 6, 1, 14, '#9aa8b5');
                   px(ctx, sx + 9, by + 6, 1, 14, '#9aa8b5');
-                  rpx(ctx, seatX, by + 19, 11, 5, '#3f2c1e');
-                  px(ctx, seatX + 1, by + 20, 9, 3, '#f2be49');
-                  px(ctx, seatX + 1, by + 20, 9, 1, '#ffde8a');
-                });
+                  rpx(ctx, sx + dir, by + 19, 11, 5, '#3f2c1e');
+                  px(ctx, sx + 1 + dir, by + 20, 9, 3, '#f2be49');
+                }
               }
               if (f.kind === 'train_track') {
                 const t = (animTime * 0.45) % 1;
@@ -2304,7 +1971,6 @@
                 else { ty = yMax - (yMax - yMin) * ((t - 0.75) / 0.25); }
                 rpx(ctx, tx, ty, 7, 5, '#3f2c1e');
                 px(ctx, tx + 1, ty + 1, 5, 3, '#d9534f');
-                px(ctx, tx + 2, ty + 1, 2, 1, '#f7d354');
               }
               if (f.kind === 'bbq_grill') {
                 for (let s = 0; s < 3; s++) {
@@ -2316,127 +1982,40 @@
           });
         }
 
-        if (map.phase === 1) {
-          queue.push({ sortY: 18 * TILE, draw: () => {
-            px(ctx, 5 * TILE + 2, 17 * TILE + 6, 18, 4, '#3f2c1e');
-            px(ctx, 6 * TILE + 2, 17 * TILE + 3, 12, 3, '#d9534f');
-            px(ctx, 15 * TILE, 17 * TILE + 2, 3 * TILE, 2, '#6e492d');
-            px(ctx, 15 * TILE + 6, 17 * TILE + 4, 8, 7, '#a8d5f0');
-            px(ctx, 16 * TILE + 8, 17 * TILE + 4, 8, 7, '#f5b8c8');
-          }});
-        }
-        if (map.phase === 3) {
-          queue.push({ sortY: 22 * TILE + 6, draw: () => {
-            px(ctx, 43 * TILE + 3, 21 * TILE + 9, 6, 4, '#3f2c1e');
-            px(ctx, 43 * TILE + 4, 21 * TILE + 10, 4, 2, '#d9534f');
-          }});
-        }
-
-        // Phase 4 Full Storybook Dollhouse Interior & Lush Backyard Details
+        // Phase 4 Interior & Backyard Details + 8 Individual Pull-Out Dining Chairs (1-to-1 with eat_n1..4 & eat_s1..4)
         if (map.phase === 4) {
           const curHour = sim.minutes / 60;
           const lightsOn = this.lightingMode === 'evening' || this.lightingMode === 'golden' ||
             (this.lightingMode === 'auto' && (curHour >= 17 || curHour < 7));
 
-          // 1. Master Bedroom
           queue.push({ sortY: 5 * TILE + 12, draw: () => {
             drawNightstand(5 * TILE, 4 * TILE, true);
             drawNightstand(9 * TILE, 4 * TILE, true);
-            px(ctx, 7 * TILE + 4, 3 * TILE + 5, 7, 7, '#473326');
-            px(ctx, 7 * TILE + 5, 3 * TILE + 6, 5, 5, '#fffaf0');
-            px(ctx, 7 * TILE + 7, 3 * TILE + 7, 1, 2, '#3f2c1e');
           }});
           queue.push({ sortY: 5 * TILE + 14, draw: () => drawLeafyPlant(16 * TILE, 4 * TILE) });
-          queue.push({ sortY: 11 * TILE + 12, draw: () => {
-            const ax = 14 * TILE + 4, ay = 10 * TILE + 2;
-            rpx(ctx, ax + 1, ay + 13, 14, 3, 'rgba(42,26,14,0.18)');
-            rpx(ctx, ax, ay, 15, 14, '#473326');
-            px(ctx, ax + 1, ay + 1, 13, 5, '#c9786b');
-            px(ctx, ax + 2, ay + 6, 11, 6, '#de9487');
-            px(ctx, ax + 18, ay + 4, 2, 11, '#5c3c24');
-            rpx(ctx, ax + 15, ay - 2, 8, 6, '#473326');
-            px(ctx, ax + 16, ay - 1, 6, 4, '#fff2bd');
-          }});
+          queue.push({ sortY: 17 * TILE + 14, draw: () => drawLeafyPlant(12 * TILE, 15 * TILE) });
 
-          // 2. Bathroom
-          queue.push({ sortY: 18 * TILE + 2, draw: () => {
-            px(ctx, 10 * TILE + 2, 15 * TILE + 9, 9, 2, '#5c6670');
-            px(ctx, 10 * TILE + 3, 15 * TILE + 10, 7, 5, '#e895a4');
-            rpx(ctx, 9 * TILE + 4, 20 * TILE + 2, 10, 12, '#473326');
-            px(ctx, 9 * TILE + 5, 20 * TILE + 3, 8, 10, '#d4a674');
-            px(ctx, 9 * TILE + 5, 20 * TILE + 6, 8, 1, '#a87d4f');
-            const showering = entities.some(e => e.active && Math.hypot(e.x - 5.5, e.y - 16.5) < 1.8);
-            if (showering) {
-              for (let d = 0; d < 4; d++) {
-                const ph = (animTime * 1.8 + d * 0.25) % 1;
-                px(ctx, 4 * TILE + 6 + d * 5, 15 * TILE + 6 + ph * 16, 2, 2, `rgba(220,245,255,${(0.7 * (1 - ph)).toFixed(2)})`);
-              }
-            }
-          }});
-
-          // 3. WFH Office (with tarik kerusi pull-out on Papa's swivel chair!)
-          queue.push({ sortY: 17 * TILE + 14, draw: () => {
-            drawLeafyPlant(12 * TILE, 15 * TILE);
-            const workingEnt = entities.find(e => e.active && e.slotId === 'wfh_papa');
-            const chairPull = workingEnt ? Math.round((workingEnt.seatProgress || 0) * 3) : 0;
-            const cx = 14 * TILE + 2, cy = 17 * TILE + 2 + chairPull;
-            px(ctx, cx + 2, cy + 11, 8, 2, '#38414a');
-            rpx(ctx, cx + 1, cy + 2, 10, 9, '#3f2c1e');
-            px(ctx, cx + 2, cy + 3, 8, 7, '#4d5863');
-            px(ctx, cx + 3, cy + 3, 6, 2, '#697785');
-            if (workingEnt && workingEnt.state === 'work') {
-              const blink = Math.sin(animTime * 9) > 0;
-              px(ctx, 13 * TILE + 8, 15 * TILE + 5, 8, 4, blink ? '#9be8ff' : '#63a4d9');
-              px(ctx, 13 * TILE + 22, 15 * TILE + 5, 8, 4, blink ? '#9ef2b2' : '#72b884');
-            }
-          }});
-
-          // 4. Kids Bedroom
-          queue.push({ sortY: 30 * TILE + 12, draw: () => {
-            const tx = 14 * TILE + 2, ty = 29 * TILE + 4;
-            rpx(ctx, tx, ty, 24, 14, '#473326');
-            px(ctx, tx + 1, ty + 1, 22, 5, '#e8b954');
-            px(ctx, tx + 1, ty + 6, 22, 7, '#c7905b');
-            rpx(ctx, tx + 14, ty - 3, 6, 6, '#96613b');
-            px(ctx, tx + 15, ty - 2, 4, 4, '#b87d52');
-            const studyEnt = entities.find(e => e.active && e.slotId === 'study_kids');
-            const sPull = studyEnt ? Math.round((studyEnt.seatProgress || 0) * 3) : 0;
-            rpx(ctx, 6 * TILE + 3, 29 * TILE + 2 - sPull, 10, 9, '#473326');
-            px(ctx, 6 * TILE + 4, 29 * TILE + 3 - sPull, 8, 7, '#5a94c9');
-          }});
-
-          // 5. Kitchen & Dining: 10 Dining Stools with live Tarik Kerusi pull-out animation!
-          for (let i = 0; i < 5; i++) {
-            const sx = 27 * TILE + i * 13 - 1;
-            const occN = entities.find(e => e.active && e.slotId && currentMap.activitySlots.find(s => s.id === e.slotId)?.stoolIdx === i);
-            const occS = entities.find(e => e.active && e.slotId && currentMap.activitySlots.find(s => s.id === e.slotId)?.stoolIdx === i + 5);
+          // 8 Dining Stools (4 North + 4 South) aligned 1-to-1 with eat_n1..4 and eat_s1..4 + tarik kerusi pull-out!
+          for (let i = 0; i < 4; i++) {
+            const sx = (27 + i) * TILE + 1;
+            const occN = entities.find(e => e.active && e.slotId === `eat_n${i + 1}`);
+            const occS = entities.find(e => e.active && e.slotId === `eat_s${i + 1}`);
             const pullN = occN ? Math.round((occN.seatProgress || 0) * 3) : 0;
             const pullS = occS ? Math.round((occS.seatProgress || 0) * 3) : 0;
-            queue.push({ sortY: 8 * TILE + 12 - pullN, draw: () => drawStool(sx, 8 * TILE + 1 - pullN, true) });
-            queue.push({ sortY: 12 * TILE + 12 + pullS, draw: () => drawStool(sx, 12 * TILE + 1 + pullS, false) });
+            // North row (Tokma's row) keeps current Y-sort; South row (Mummy Ngah & Atok's row) sorts underneath seated characters
+            queue.push({ sortY: 8 * TILE + 5 - pullN, draw: () => drawStool(sx, 8 * TILE + 1 - pullN, true) });
+            queue.push({ sortY: 12 * TILE + 2 + pullS, draw: () => drawStool(sx, 12 * TILE + 1 + pullS, false) });
           }
+
           queue.push({ sortY: 9 * TILE + 14, draw: () => {
             const kx = 34 * TILE + 2, ky = 6 * TILE;
             rpx(ctx, kx, ky, 14, 34, '#473326');
             px(ctx, kx + 1, ky + 1, 12, 32, '#f5f2eb');
             rpx(ctx, kx + 3, ky + 5, 8, 8, '#38414a');
-            px(ctx, kx + 4, ky + 17, 4, 4, '#e07b7b');
-            px(ctx, kx + 7, ky + 23, 4, 4, '#6d9ec7');
           }});
           queue.push({ sortY: 13 * TILE + 12, draw: () => drawLeafyPlant(34 * TILE, 12 * TILE) });
-          queue.push({ sortY: 6 * TILE + 4, draw: () => {
-            px(ctx, 30 * TILE + 3, 4 * TILE + 6, 6, 5, '#3f2c1e');
-            px(ctx, 30 * TILE + 4, 4 * TILE + 7, 4, 3, '#dce6ed');
-            const cookingNow = entities.some(e => e.active && (e.state === 'cook' || Math.hypot(e.x - 28.5, e.y - 6.5) < 2.1));
-            if (cookingNow) {
-              for (let s = 0; s < 3; s++) {
-                const ph = (animTime * 1.1 + s * 0.33) % 1;
-                px(ctx, 28 * TILE + 4 + Math.sin(animTime * 4 + s * 2) * 2.5, 4 * TILE + 3 - ph * 11, 3, 2, `rgba(255,255,255,${(0.65 * (1 - ph)).toFixed(2)})`);
-              }
-            }
-          }});
 
-          // 6. Living Room
+          // Living Room Plants, Lamps & Coffee Table
           queue.push({ sortY: 17 * TILE + 14, draw: () => {
             drawLeafyPlant(25 * TILE + 4, 16 * TILE + 2);
             drawLeafyPlant(31 * TILE + 6, 16 * TILE + 2);
@@ -2447,96 +2026,51 @@
           }});
           queue.push({ sortY: 20 * TILE + 8, draw: () => {
             const cx = 28 * TILE + 2, cy = 19 * TILE + 5;
-            rpx(ctx, cx + 1, cy + 10, 26, 3, 'rgba(42,26,14,0.18)');
             rpx(ctx, cx, cy, 28, 12, '#473326');
             px(ctx, cx + 1, cy + 1, 26, 8, '#cc9663');
-            px(ctx, cx + 1, cy + 9, 26, 2, '#96653e');
             px(ctx, cx + 5, cy + 3, 7, 5, '#fffaf0');
-            px(ctx, cx + 8, cy + 3, 1, 5, '#c7bfb0');
             px(ctx, cx + 15, cy + 3, 7, 5, '#5fa3b8');
           }});
-          queue.push({ sortY: 18 * TILE + 2, draw: () => {
-            const watchingTV = entities.some(e => e.active && e.state === 'sit' && e.x >= 24 && e.x <= 35 && e.y >= 18 && e.y <= 24);
-            if (watchingTV) {
-              const flick = 0.22 + 0.14 * Math.sin(animTime * 7.5);
-              px(ctx, 27 * TILE + 8, 16 * TILE + 4, 48, 10, `rgba(140, 215, 255, ${flick.toFixed(2)})`);
-            }
-          }});
 
-          // 7. Playroom & Front Porch
-          queue.push({ sortY: 29 * TILE + 12, draw: () => {
-            const ex = 33 * TILE + 4, ey = 27 * TILE + 4;
-            px(ctx, ex + 2, ey + 14, 2, 6, '#6e492d');
-            px(ctx, ex + 10, ey + 14, 2, 6, '#6e492d');
-            rpx(ctx, ex, ey, 14, 15, '#473326');
-            px(ctx, ex + 1, ey + 1, 12, 13, '#fffaf0');
-            px(ctx, ex + 3, ey + 3, 4, 4, '#f2c955');
-            px(ctx, ex + 3, ey + 9, 8, 3, '#6eb05a');
-          }});
+          // Foyer Welcome Mat & Porch Plants
           queue.push({ sortY: 32 * TILE + 6, draw: () => {
             const mx = 19 * TILE + 2, my = 32 * TILE + 6;
             rpx(ctx, mx, my, 28, 9, '#473326');
             px(ctx, mx + 1, my + 1, 26, 7, '#cc9562');
-            px(ctx, mx + 3, my + 2, 22, 5, '#e0b07e');
             drawLeafyPlant(18 * TILE, 34 * TILE - 4);
             drawLeafyPlant(22 * TILE, 34 * TILE - 4);
           }});
 
-          // 8. Outdoor Playground: Animated Jongkang-Jongkit (Seesaw) & Sandbox
+          // Seesaw & Sandbox
           queue.push({ sortY: 13 * TILE + 4, draw: () => {
             const sx = 46 * TILE + 2, sy = 12 * TILE + 4;
-            const tilt = Math.sin(animTime * 2.8) * 2.2;
-            rpx(ctx, sx + 2, sy + 7, 28, 3, 'rgba(42,26,14,0.18)');
+            const tilt = Math.sin(animTime * 2.2) * 1.5;
             px(ctx, sx + 14, sy + 3, 4, 6, '#38414a');
             px(ctx, sx + 1, sy + 2 + tilt, 15, 3, '#473326');
             px(ctx, sx + 2, sy + 3 + tilt, 13, 1, '#e86a58');
             px(ctx, sx + 16, sy + 2 - tilt, 15, 3, '#473326');
             px(ctx, sx + 17, sy + 3 - tilt, 13, 1, '#4c88b8');
           }});
-          queue.push({ sortY: 12 * TILE + 12, draw: () => {
-            const bx = 42 * TILE, by = 10 * TILE + 4;
-            rpx(ctx, bx, by, 30, 22, '#6e492d');
-            px(ctx, bx + 2, by + 2, 26, 18, '#f5dfa6');
-            px(ctx, bx + 6, by + 7, 6, 6, '#e0685a');
-            px(ctx, bx + 16, by + 10, 8, 3, '#5a94c9');
-          }});
 
-          // 9. Poolside Sun Loungers & Striped Umbrella
+          // Poolside Sun Loungers & Umbrella
           queue.push({ sortY: 5 * TILE + 12, draw: () => {
             for (const lx of [58 * TILE, 62 * TILE]) {
               rpx(ctx, lx, 4 * TILE + 4, 24, 10, '#473326');
               px(ctx, lx + 1, 4 * TILE + 5, 22, 8, '#f7f0e1');
-              px(ctx, lx + 2, 4 * TILE + 6, 6, 6, '#e07a6b');
             }
-            ctx.fillStyle = 'rgba(24,20,14,0.18)';
-            ctx.beginPath(); ctx.arc(61 * TILE + 8, 4 * TILE + 9, 8, 0, Math.PI * 2); ctx.fill();
             rpx(ctx, 61 * TILE, 4 * TILE, 15, 11, '#d95c57');
             px(ctx, 61 * TILE + 3, 4 * TILE + 1, 9, 9, '#fffaf0');
-            px(ctx, 61 * TILE + 6, 4 * TILE + 2, 3, 7, '#d95c57');
           }});
 
-          // 10. BBQ Patio
+          // BBQ String Lights & Garden Beds
           queue.push({ sortY: 27 * TILE, draw: () => {
             const lx = 41 * TILE + 4, ly = 16 * TILE + 6, span = 11 * TILE;
             px(ctx, lx, ly, span, 1, '#473326');
             for (let i = 0; i < 8; i++) {
               const bx = lx + 6 + i * 22;
-              const sag = Math.round(Math.sin((i / 7) * Math.PI) * 3);
-              px(ctx, bx, ly + 1 + sag, 3, 3, lightsOn ? '#fff2a6' : '#e0d9cc');
-              if (lightsOn) px(ctx, bx - 2, ly - 1 + sag, 7, 7, 'rgba(255,224,128,0.24)');
+              px(ctx, bx, ly + 1, 3, 3, lightsOn ? '#fff2a6' : '#e0d9cc');
             }
           }});
-          queue.push({ sortY: 25 * TILE + 14, draw: () => {
-            drawLeafyPlant(41 * TILE, 17 * TILE);
-            drawLeafyPlant(51 * TILE, 17 * TILE);
-            drawLeafyPlant(41 * TILE, 26 * TILE - 4);
-            drawLeafyPlant(51 * TILE, 26 * TILE - 4);
-            rpx(ctx, 42 * TILE + 2, 23 * TILE + 4, 14, 10, '#3f2c1e');
-            px(ctx, 42 * TILE + 3, 23 * TILE + 5, 12, 3, '#ffffff');
-            px(ctx, 42 * TILE + 3, 23 * TILE + 8, 12, 5, '#5a94c9');
-          }});
-
-          // 11. Backyard Raised Garden Beds
           queue.push({ sortY: 26 * TILE + 12, draw: () => {
             for (const gy of [18, 22]) {
               const vx = 58 * TILE, vy = gy * TILE;
@@ -2549,75 +2083,31 @@
             }
           }});
 
-          // 12. Animal Area, Pondside Bench, Red Bicycle, Clothesline & Front Flowerbeds
-          queue.push({ sortY: 34 * TILE + 6, draw: () => {
-            px(ctx, 45 * TILE + 3, 33 * TILE + 8, 6, 4, '#3f2c1e');
-            px(ctx, 45 * TILE + 4, 33 * TILE + 9, 4, 2, '#d95c57');
-            px(ctx, 48 * TILE + 2, 33 * TILE + 10, 2, 1, '#ebc56c');
-            px(ctx, 48 * TILE + 6, 33 * TILE + 12, 2, 1, '#ebc56c');
-            px(ctx, 47 * TILE + 6, 33 * TILE + 8, 4, 5, '#6e523a');
-            px(ctx, 47 * TILE + 7, 33 * TILE + 9, 2, 3, '#fffdf5');
-            const bx = 57 * TILE + 8, by = 41 * TILE + 4;
-            rpx(ctx, bx, by, 32, 11, '#473326');
-            px(ctx, bx + 1, by + 1, 30, 4, '#cc9562');
-            px(ctx, bx + 1, by + 6, 30, 4, '#b57e4f');
-          }});
-
-          queue.push({ sortY: 39 * TILE + 10, draw: () => {
-            const bx = 11 * TILE, by = 38 * TILE + 4;
-            rpx(ctx, bx, by + 6, 6, 6, '#38414a');
-            rpx(ctx, bx + 14, by + 6, 6, 6, '#38414a');
-            px(ctx, bx + 3, by + 5, 14, 2, '#d9534f');
-            px(ctx, bx + 9, by + 2, 2, 6, '#d9534f');
-            const cx = 26 * TILE, cy = 36 * TILE;
-            px(ctx, cx, cy, 2, 14, '#6e492d');
-            px(ctx, cx + 48, cy, 2, 14, '#6e492d');
-            px(ctx, cx, cy + 2, 48, 1, '#473326');
-            px(ctx, cx + 6, cy + 3, 9, 8, '#9ec9eb');
-            px(ctx, cx + 19, cy + 3, 9, 9, '#f7b2c6');
-            px(ctx, cx + 33, cy + 3, 9, 8, '#f5e29d');
-          }});
-
+          // Front Planters & Bushes
           queue.push({ sortY: 35 * TILE + 2, draw: () => {
             for (const fx of [5, 8, 11, 24, 27, 30, 33]) {
               rpx(ctx, fx * TILE, 34 * TILE + 2, 28, 12, '#6e492d');
-              px(ctx, fx * TILE + 2, 34 * TILE + 4, 24, 8, '#7a563b');
               drawBush(fx * TILE, 33 * TILE + 12, '#f7b2c6');
               drawBush(fx * TILE + 12, 33 * TILE + 12, '#fff29c');
             }
           }});
-
           const bushes = [
             [39,5,'#f7b2c6'],[39,9,'#fff29c'],[52,4,'#fff29c'],[52,13,'#f7b2c6'],
             [65,15,'#fff29c'],[65,30,'#f7b2c6'],[55,33,'#fff29c'],[62,33,'#f7b2c6'],
-            [63,40,'#fff29c'],[42,36,'#f7b2c6'],[45,42,'#fff29c'],[50,44,'#f7b2c6'],
-            [29,44,'#fff29c'],[10,45,'#f7b2c6'],[4,36,'#fff29c'],[4,13,'#f7b2c6']
+            [63,40,'#fff29c'],[42,36,'#f7b2c6'],[45,42,'#fff29c'],[50,44,'#f7b2c6']
           ];
           for (const [bx, by, fc] of bushes) {
             queue.push({ sortY: (by + 1) * TILE, draw: () => drawBush(bx * TILE, by * TILE, fc) });
           }
-
-          queue.push({ sortY: 48 * TILE + 8, draw: () => {
-            const bx = 22 * TILE + 3, by = 47 * TILE + 2;
-            px(ctx, bx + 4, by + 5, 2, 7, '#6e492d');
-            rpx(ctx, bx + 1, by, 8, 6, '#3f2c1e');
-            px(ctx, bx + 2, by + 1, 6, 4, '#5a82a8');
-            px(ctx, bx + 7, by + 2, 2, 2, '#d95c57');
-            const sx = 24 * TILE, sy = 47 * TILE + 1;
-            px(ctx, sx + 4, sy + 8, 2, 6, '#473326');
-            px(ctx, sx + 26, sy + 8, 2, 6, '#473326');
-            rpx(ctx, sx, sy, 32, 10, '#473326');
-            px(ctx, sx + 1, sy + 1, 30, 8, '#cc9562');
-            px(ctx, sx + 3, sy + 4, 26, 2, '#5e3c24');
-          }});
         }
 
-        // Shade, Blossom & Cypress Trees
+        // Shade Trees
         for (const t of map.trees) {
           const sp = getTreeSprite(t.kind);
+          const sway = Math.round(Math.sin(animTime * 1.4 + t.x * 0.2) * 0.7);
           queue.push({
             sortY: (t.y + 2) * TILE + 8,
-            draw: () => ctx.drawImage(sp, t.x * TILE - 10, t.y * TILE - 20)
+            draw: () => ctx.drawImage(sp, t.x * TILE - 10 + sway, t.y * TILE - 20)
           });
         }
 
@@ -2627,7 +2117,6 @@
             sortY: (lp.y + 1) * TILE,
             draw: () => {
               const lx = lp.x * TILE + 6, ly = lp.y * TILE - 6;
-              px(ctx, lx - 1, ly + 17, 6, 2, 'rgba(34,22,14,0.22)');
               px(ctx, lx + 1, ly + 4, 2, 14, '#38414a');
               rpx(ctx, lx - 1, ly, 6, 5, '#38414a');
               px(ctx, lx, ly + 1, 4, 3, '#fff2b3');
@@ -2635,30 +2124,22 @@
           });
         }
 
-        // Humans & Animals (with live slide/swing/chair-pull animation offsets)
+        // Humans & Animals (Seated characters render ON TOP of chair seat and behind dining tabletop!)
         for (const ent of entities) {
           if (!ent.active) continue;
-          let ex = Math.round(ent.x * TILE);
-          let ey = Math.round(ent.y * TILE);
+          let pullOffset = 0;
+          if (ent.slotId && ent.slotId.startsWith('eat_n')) pullOffset = -Math.round((ent.seatProgress || 0) * 3);
+          else if (ent.slotId && ent.slotId.startsWith('eat_s')) pullOffset = Math.round((ent.seatProgress || 0) * 3);
 
-          if (ent.state === 'slide') {
-            const slidePhase = (animTime * 0.65) % 1;
-            ex += Math.round(-6 + slidePhase * 22);
-            ey += Math.round(-3 + slidePhase * 5);
-          } else if (ent.state === 'swing') {
-            const sw = Math.sin(animTime * 3.4 + (ent.slotId === 'swing_2' ? 1.2 : 0)) * 3.5;
-            ex += Math.round(sw);
-            ey += Math.round(Math.abs(sw) * 0.4);
-          } else if (ent.slotId && ent.seatProgress > 0) {
-            const pull = Math.round(ent.seatProgress * 3);
-            if (ent.slotId.startsWith('eat_n')) ey -= pull;
-            else if (ent.slotId.startsWith('eat_s')) ey += pull;
-            else if (ent.slotId === 'wfh_papa') ey += pull;
-            else if (ent.slotId === 'study_kids') ey -= pull;
-          }
+          const ex = Math.round(ent.x * TILE);
+          const ey = Math.round(ent.y * TILE) + pullOffset;
+          const isNorthSeated = ent.slotId && (ent.slotId.startsWith('eat_n') || ent.slotId === 'bbq_eat_1' || ent.slotId === 'eat_1' || ent.slotId === 'eat_2');
+          const isSouthSeated = ent.slotId && (ent.slotId.startsWith('eat_s') || ent.slotId === 'bbq_eat_2');
+          // North diners (Tokma) keep current sortAdj (-2); South diners (Mummy Ngah & Atok) sort cleanly above south stool (12*TILE+2)
+          const sortAdj = isNorthSeated ? -2 : isSouthSeated ? 4 : (ent.state === 'play' && ent.slotId && ent.slotId.startsWith('swing')) ? 6 : 0;
 
           queue.push({
-            sortY: ey,
+            sortY: ey + sortAdj,
             draw: () => {
               if (selectedId === ent.id) {
                 ctx.strokeStyle = '#f2c96b';
@@ -2676,7 +2157,7 @@
         queue.sort((a, b) => a.sortY - b.sortY);
         for (const item of queue) item.draw();
 
-        // Debug Collision Grid Overlay
+        // Debug Grid Overlay
         if (this.showGrid) {
           for (let y = 0; y < grid.h; y++) {
             for (let x = 0; x < grid.w; x++) {
@@ -2688,7 +2169,7 @@
           }
         }
 
-        // 4. Dynamic 4-Phase In-Game Lighting
+        // Dynamic Lighting
         const hour = sim.minutes / 60;
         let phaseLight = this.lightingMode;
         if (phaseLight === 'auto') {
@@ -2707,28 +2188,19 @@
         } else if (phaseLight === 'evening') {
           ctx.fillStyle = 'rgba(18, 28, 58, 0.42)';
           ctx.fillRect(0, 0, map.width * TILE, map.height * TILE);
-          ctx.fillStyle = 'rgba(255, 214, 130, 0.15)';
+          ctx.fillStyle = 'rgba(255, 214, 130, 0.16)';
           for (const r of map.rooms) ctx.fillRect(r.x * TILE, r.y * TILE, r.w * TILE, r.h * TILE);
-          for (const lp of map.lamps) {
-            const lx = lp.x * TILE + 8, ly = lp.y * TILE + 2;
-            const g = ctx.createRadialGradient(lx, ly, 4, lx, ly, 44);
-            g.addColorStop(0, 'rgba(255, 232, 150, 0.42)');
-            g.addColorStop(1, 'rgba(255, 232, 150, 0)');
-            ctx.fillStyle = g;
-            ctx.fillRect(lx - 44, ly - 44, 88, 88);
-          }
         }
 
         ctx.restore();
 
-        // 5. Screen-Space Crisp Nameplates & Speech Bubbles (with Anti-Overlap Spacing)
+        // Screen-Space Anti-Overlap Nameplates & Clamped Speech Bubbles with Icons
         ctx.save();
         ctx.setTransform(1, 0, 0, 1, 0, 0);
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
-        ctx.font = '700 9px "Silkscreen", monospace';
 
-        const labels = [];
+        const placedLabels = [];
         for (const ent of entities) {
           if (!ent.active) continue;
           const labelMode = sim.labelMode || 'auto';
@@ -2738,48 +2210,45 @@
           if (labelMode === 'auto' && cam.zoom < 1.15 && !isImportant) continue;
 
           const sx = Math.round(w / 2 + (ent.x * TILE - cam.x) * cam.zoom);
-          const sy = Math.round(h / 2 + ((ent.y * TILE - 23) - cam.y) * cam.zoom);
+          let sy = Math.round(h / 2 + ((ent.y * TILE - 25) - cam.y) * cam.zoom);
           if (sx < -60 || sx > w + 60 || sy < -30 || sy > h + 30) continue;
 
+          ctx.font = '700 9px "Silkscreen", monospace';
           const txt = ent.name.toUpperCase();
           const tw = Math.round(ctx.measureText(txt).width + 10);
-          const showName = labelMode !== 'off' && (labelMode === 'all' || cam.zoom >= 1.15 || isImportant);
-          labels.push({ ent, sx, sy, tw, txt, showName, speaking });
-        }
 
-        // Prevent adjacent nameplates from overlapping
-        labels.sort((a, b) => a.sy - b.sy);
-        for (let i = 0; i < labels.length; i++) {
-          for (let j = 0; j < i; j++) {
-            const a = labels[i], b = labels[j];
-            if (Math.abs(a.sx - b.sx) < (a.tw + b.tw) * 0.5 + 3 && Math.abs(a.sy - b.sy) < 15) {
-              a.sy = b.sy - 15;
+          for (const prev of placedLabels) {
+            if (Math.abs(sx - prev.x) < (tw + prev.w) * 0.5 + 4 && Math.abs(sy - prev.y) < 15) {
+              sy = prev.y - 16;
             }
           }
-        }
+          placedLabels.push({ x: sx, y: sy, w: tw });
 
-        for (const lbl of labels) {
-          if (lbl.showName) {
-            ctx.fillStyle = selectedId === lbl.ent.id ? 'rgba(65, 42, 18, 0.94)' : 'rgba(34, 24, 18, 0.84)';
-            ctx.fillRect(lbl.sx - lbl.tw / 2, lbl.sy - 7, lbl.tw, 14);
-            ctx.strokeStyle = selectedId === lbl.ent.id ? '#f2c96b' : '#5e4635';
+          if (labelMode !== 'off' && (labelMode === 'all' || cam.zoom >= 1.15 || isImportant)) {
+            const lx = Math.max(tw / 2 + 4, Math.min(w - tw / 2 - 4, sx));
+            const ly = Math.max(46, Math.min(h - 46, sy));
+            ctx.fillStyle = selectedId === ent.id ? 'rgba(65, 42, 18, 0.94)' : 'rgba(34, 24, 18, 0.86)';
+            ctx.fillRect(lx - tw / 2, ly - 7, tw, 14);
+            ctx.strokeStyle = selectedId === ent.id ? '#f2c96b' : '#5e4635';
             ctx.lineWidth = 1;
-            ctx.strokeRect(lbl.sx - lbl.tw / 2 + 0.5, lbl.sy - 6.5, lbl.tw - 1, 13);
+            ctx.strokeRect(lx - tw / 2 + 0.5, ly - 6.5, tw - 1, 13);
             ctx.fillStyle = '#fffaf0';
-            ctx.fillText(lbl.txt, lbl.sx, lbl.sy + 0.5);
+            ctx.fillText(txt, lx, ly + 0.5);
           }
 
-          if (lbl.speaking) {
-            const stxt = lbl.ent.speech;
-            const bw = Math.round(ctx.measureText(stxt).width + 14);
-            const by = lbl.sy - 24;
+          if (speaking) {
+            const stxt = ent.speech;
+            const bw = Math.round(ctx.measureText(stxt).width + 24);
+            const bx = Math.max(bw / 2 + 6, Math.min(w - bw / 2 - 6, sx));
+            const by = Math.max(52, Math.min(h - 52, sy - 21));
             ctx.fillStyle = '#ffffff';
-            ctx.fillRect(lbl.sx - bw / 2, by - 9, bw, 18);
+            ctx.fillRect(bx - bw / 2, by - 9, bw, 18);
             ctx.strokeStyle = '#3f2c1e';
             ctx.lineWidth = 1.5;
-            ctx.strokeRect(lbl.sx - bw / 2 + 0.5, by - 8.5, bw - 1, 17);
+            ctx.strokeRect(bx - bw / 2 + 0.5, by - 8.5, bw - 1, 17);
+            drawBubbleIcon(ctx, ent.speechCat || 'social', bx - bw / 2 + 4, by - 5);
             ctx.fillStyle = '#3f2c1e';
-            ctx.fillText(stxt, lbl.sx, by + 0.5);
+            ctx.fillText(stxt, bx + 5, by + 0.5);
           }
         }
         ctx.restore();
@@ -2787,7 +2256,7 @@
     }
 
     // =========================================================================
-    // 9. SIMULATION ENGINE (UTILITY AI, SCHEDULES, ECONOMY, SAVE/LOAD)
+    // 8. SIMULATION ENGINE (UTILITY AI, SCHEDULES, ECONOMY, SAVE/LOAD)
     // =========================================================================
     const canvas = document.getElementById('game-canvas');
     const camera = new Camera(canvas);
@@ -2802,7 +2271,7 @@
     const sim = {
       phase: 4,
       dayCount: 1,
-      dayOfWeek: 5, // SAT
+      dayOfWeek: 5,
       minutes: 10 * 60 + 30,
       speed: 1,
       savings: 30000,
@@ -2830,6 +2299,7 @@
       }
       const pool = BILINGUAL_LINES[category] || BILINGUAL_LINES.social;
       ent.speech = pool[Math.floor(Math.random() * pool.length)];
+      ent.speechCat = category;
       ent.speechTimer = 3.8;
     }
 
@@ -2838,7 +2308,7 @@
         const lock = slotLocks.get(ent.slotId);
         if (lock && lock.holderId === ent.id) slotLocks.delete(ent.slotId);
         const s = currentMap.activitySlots.find(x => x.id === ent.slotId);
-        if (s && ['sleep', 'swim', 'sit', 'work', 'eat', 'slide', 'swing'].includes(ent.state)) {
+        if (s && ['sleep', 'swim', 'sit', 'work', 'eat'].includes(ent.state)) {
           ent.x = s.approach[0] + 0.5;
           ent.y = s.approach[1] + 0.5;
         }
@@ -2880,13 +2350,14 @@
           x: safe.x, y: safe.y,
           facing: 'S',
           state: 'idle',
+          seatProgress: 0,
           active,
           offScreenWork: false,
           path: [],
           slotId: null,
-          seatProgress: 0,
           timer: 1 + Math.random() * 4,
           speech: null,
+          speechCat: 'social',
           speechTimer: 0,
           activityLabel: 'AT HOME',
           needs: { energy: 82, hunger: 78, fun: 80, social: 84 }
@@ -3037,17 +2508,12 @@
         if (!ent.active) continue;
         if (ent.speechTimer > 0) ent.speechTimer = Math.max(0, ent.speechTimer - dt);
 
-        // Smooth chair pull-out (tarik kerusi) interpolation
-        const isSitting = ent.state === 'sit' || ent.state === 'eat' || ent.state === 'work';
-        if (isSitting) {
-          ent.seatProgress = Math.min(1, (ent.seatProgress || 0) + simDt * 3.5);
-        } else {
-          ent.seatProgress = Math.max(0, (ent.seatProgress || 0) - simDt * 4.5);
-        }
+        const isSeated = ent.state === 'sit' || ent.state === 'eat' || ent.state === 'work';
+        ent.seatProgress = Math.max(0, Math.min(1, (ent.seatProgress || 0) + (isSeated ? 3.5 : -4.0) * dt));
 
         ent.needs.energy = Math.max(5, Math.min(100, ent.needs.energy + (ent.state === 'sleep' ? 8 : -0.35) * simDt));
         ent.needs.hunger = Math.max(5, Math.min(100, ent.needs.hunger + (ent.state === 'eat' ? 12 : -0.45) * simDt));
-        ent.needs.fun = Math.max(5, Math.min(100, ent.needs.fun + ((ent.state === 'play' || ent.state === 'slide' || ent.state === 'swing' || ent.state === 'swim' || ent.state === 'sit') ? 9 : -0.35) * simDt));
+        ent.needs.fun = Math.max(5, Math.min(100, ent.needs.fun + ((ent.state === 'play' || ent.state === 'swim' || ent.state === 'sit') ? 9 : -0.35) * simDt));
         ent.needs.social = Math.max(5, Math.min(100, ent.needs.social + ((ent.state === 'sit' || ent.state === 'eat') ? 6 : -0.25) * simDt));
 
         if (ent.state === 'walk' && ent.path.length > 0) {
@@ -3076,10 +2542,11 @@
               if (s) {
                 ent.x = s.target[0];
                 ent.y = s.target[1];
+                ent.facing = s.facing || 'S';
                 ent.state = s.state;
                 ent.activityLabel = `${s.state.toUpperCase()} AT ${s.objId.replace(/^F_|^Z\d+_/, '').replace(/_/g, ' ')}`;
                 if (Math.random() < 0.45) {
-                  say(ent, ent.species === 'human' ? (s.state === 'eat' ? 'eat' : s.state === 'swim' ? 'swim' : (s.state === 'play' || s.state === 'slide' || s.state === 'swing') ? 'play' : s.state === 'work' ? 'work' : 'social') : 'pet');
+                  say(ent, ent.species === 'human' ? (s.state === 'eat' ? 'eat' : s.state === 'swim' ? 'swim' : s.state === 'play' ? 'play' : s.state === 'work' ? 'work' : 'social') : 'pet');
                 }
               }
             } else {
@@ -3095,7 +2562,7 @@
     }
 
     // =========================================================================
-    // 10. SAVE / LOAD (LOCAL-FIRST + JSON EXPORT / IMPORT)
+    // 9. SAVE / LOAD (LOCAL-FIRST + JSON EXPORT / IMPORT)
     // =========================================================================
     function buildSavePayload() {
       return {
@@ -3154,7 +2621,7 @@
     }
 
     // =========================================================================
-    // 11. HUD, DRAWERS & INTERACTIVE HOVER TOOLTIPS
+    // 10. HUD, DRAWERS & INTERACTIVE HOVER TOOLTIPS
     // =========================================================================
     function getZoneName(x, y) {
       if (!currentMap) return 'GARDEN YARD';
@@ -3352,7 +2819,7 @@
     }
 
     // =========================================================================
-    // 12. INPUT CONTROLS (PAN, PINCH/WHEEL ZOOM, CLICK-TO-INTERACT, HOVER)
+    // 11. INPUT CONTROLS (PAN, PINCH/WHEEL ZOOM, CLICK-TO-INTERACT, HOVER)
     // =========================================================================
     function screenToWorld(clientX, clientY) {
       const rect = canvas.getBoundingClientRect();
@@ -3369,7 +2836,7 @@
       bed: 'Sleep in Bed', crib: 'Check Baby Crib', dining_table: 'Eat at Dining Table',
       stove: 'Cook Meal', sink: 'Wash Dishes', fridge: 'Grab a Snack',
       desk: 'Work at Desk', shower: 'Take a Shower', toilet: 'Use Bathroom',
-      train_track: 'Play Toy Train', slide: 'Play Gelongsor', swing: 'Play Buaian',
+      train_track: 'Play Toy Train', slide: 'Play on Slide', swing: 'Play on Swing',
       bbq_grill: 'Grill BBQ', picnic_table: 'Eat at BBQ Patio',
       cat_house: 'Visit Tamtam', chicken_coop: 'Visit Ciken'
     };
@@ -3553,7 +3020,6 @@
       ctx.restore();
     }
 
-    // Wire HUD Buttons
     document.querySelectorAll('.speed-section button').forEach(btn => {
       btn.addEventListener('click', () => {
         sim.speed = Number(btn.dataset.speed);
@@ -3595,7 +3061,6 @@
       document.querySelectorAll('.dock-btn').forEach(b => b.classList.remove('active'));
     });
 
-    // Dev Bar & Live BFS Map Audit
     document.querySelectorAll('#phase-controls button').forEach(btn => {
       btn.addEventListener('click', () => loadPhase(Number(btn.dataset.phase), false));
     });
@@ -3616,7 +3081,6 @@
     });
     document.getElementById('btn-close-validator').addEventListener('click', () => document.getElementById('validator-drawer').classList.add('hidden'));
 
-    // Import JSON File Listener
     document.getElementById('import-file-input').addEventListener('change', (e) => {
       const file = e.target.files && e.target.files[0];
       if (!file) return;
@@ -3632,7 +3096,7 @@
     });
 
     // =========================================================================
-    // 13. MAIN LOOP & BOOTSTRAP
+    // 12. MAIN LOOP & BOOTSTRAP
     // =========================================================================
     function resizeCanvas() {
       canvas.width = window.innerWidth;
