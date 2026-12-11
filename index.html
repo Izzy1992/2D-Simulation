@@ -24,12 +24,18 @@
     * { box-sizing: border-box; user-select: none; -webkit-user-select: none; }
     html, body {
       margin: 0; padding: 0; width: 100%; height: 100%;
-      overflow: hidden; background: #263824;
+      overflow: hidden; background: #141f13;
+      display: flex; align-items: center; justify-content: center;
       font-family: var(--font-px); color: var(--ink);
     }
     #viewport {
-      position: relative; width: 100%; height: 100%;
+      position: relative;
+      width: min(100vw, calc(100vh * 16 / 9));
+      height: min(100vh, calc(100vw * 9 / 16));
+      aspect-ratio: 16 / 9;
+      max-width: 100%; max-height: 100%;
       overflow: hidden; touch-action: none;
+      box-shadow: 0 0 0 2px #0d140c, 0 12px 32px rgba(0,0,0,0.65);
     }
     #game-canvas {
       display: block; width: 100%; height: 100%;
@@ -189,9 +195,12 @@
 
     @media (max-width: 880px) {
       .game-logo { display: none; }
-      #selected-card, #zone-badge { display: none; }
-      .ui-btn { font-size: 9px; padding: 4px 5px; }
-      .dock-btn { font-size: 9px; padding: 6px 7px; }
+      #selected-card { bottom: 48px; left: 6px; padding: 4px 7px; min-width: 135px; max-width: 185px; }
+      #selected-avatar { width: 22px; height: 22px; }
+      #zone-badge { bottom: 48px; right: 6px; padding: 4px 7px; font-size: 8px; }
+      #hud-dock { bottom: 6px; padding: 4px 6px; gap: 3px; }
+      .ui-btn { font-size: 8px; padding: 3px 5px; }
+      .dock-btn { font-size: 8px; padding: 5px 6px; gap: 3px; }
     }
   </style>
 </head>
@@ -653,10 +662,10 @@
           { x: 39, y: 16 }, { x: 39, y: 24 }, { x: 23, y: 35 }, { x: 17, y: 47 }
         ],
         activitySlots: [
-          { id: 'sleep_papa',   objId: 'F_MASTER_BED', roles: ['papa'],   approach: [5, 7],  target: [6.7, 5.6],  facing: 'S', state: 'sleep', need: 'energy' },
-          { id: 'sleep_mama',   objId: 'F_MASTER_BED', roles: ['mama'],   approach: [9, 6],  target: [8.3, 5.6],  facing: 'S', state: 'sleep', need: 'energy' },
-          { id: 'sleep_isaac',  objId: 'F_KIDS_BED_1', roles: ['isaac'],  approach: [7, 25], target: [6.0, 25.5], facing: 'S', state: 'sleep', need: 'energy' },
-          { id: 'sleep_hayyan', objId: 'F_KIDS_BED_2', roles: ['hayyan'], approach: [9, 25], target: [11.0, 25.5],facing: 'S', state: 'sleep', need: 'energy' },
+          { id: 'sleep_papa',   objId: 'F_MASTER_BED', roles: ['papa'],   approach: [5, 7],  target: [6.8, 5.75],  facing: 'S', state: 'sleep', need: 'energy' },
+          { id: 'sleep_mama',   objId: 'F_MASTER_BED', roles: ['mama'],   approach: [9, 6],  target: [8.2, 5.75],  facing: 'S', state: 'sleep', need: 'energy' },
+          { id: 'sleep_isaac',  objId: 'F_KIDS_BED_1', roles: ['isaac'],  approach: [7, 25], target: [6.0, 25.75], facing: 'S', state: 'sleep', need: 'energy' },
+          { id: 'sleep_hayyan', objId: 'F_KIDS_BED_2', roles: ['hayyan'], approach: [9, 25], target: [11.0, 25.75],facing: 'S', state: 'sleep', need: 'energy' },
           { id: 'wfh_papa',     objId: 'F_DESK',       roles: ['papa'],   approach: [14, 18],target: [14.5, 17.6],facing: 'N', state: 'work',  need: 'fun' },
           { id: 'study_kids',   objId: 'F_KIDS_DESK',  roles: ['isaac', 'hayyan'], approach: [6, 29], target: [6.5, 29.6], facing: 'S', state: 'work', need: 'fun' },
           { id: 'shower_1',     objId: 'F_SHOWER',     roles: ['human'],  approach: [6, 16], target: [5.0, 16.6], facing: 'E', state: 'bathe', need: 'energy' },
@@ -1488,8 +1497,8 @@
       }
 
       fit() {
-        const w = this.canvas.width || window.innerWidth;
-        const h = this.canvas.height || window.innerHeight;
+        const w = this.canvas.width || this.canvas.parentElement.clientWidth || window.innerWidth;
+        const h = this.canvas.height || this.canvas.parentElement.clientHeight || window.innerHeight;
         const fitZoom = Math.min(w / this.worldW, h / this.worldH);
         this.minZoom = Math.max(0.35, fitZoom);
         this.zoom = this.minZoom;
@@ -2082,7 +2091,8 @@
           const isToiletSeated = ent.slotId === 'toilet_1';
           const isBatheInTub = ent.state === 'bathe';
           const isSwingSeated = Boolean(ent.slotId && ent.slotId.startsWith('swing'));
-          const sortAdj = isNorthSeated ? -2 : (isToiletSeated ? 10 : (isSouthSeated || isBatheInTub || isSwingSeated) ? 6 : 0);
+          const isBedSleeping = ent.state === 'sleep' && ent.species === 'human';
+          const sortAdj = isNorthSeated ? -2 : (isBedSleeping ? 22 : (isToiletSeated ? 10 : (isSouthSeated || isBatheInTub || isSwingSeated) ? 6 : 0));
 
           queue.push({
             sortY: ey + sortAdj,
@@ -3225,8 +3235,9 @@
 
     // Main render and simulation loop bootstrap
     function resizeCanvas() {
-      canvas.width = window.innerWidth;
-      canvas.height = window.innerHeight;
+      const vp = document.getElementById('viewport');
+      canvas.width = vp ? vp.clientWidth : window.innerWidth;
+      canvas.height = vp ? vp.clientHeight : window.innerHeight;
       if (currentMap) camera.fit();
     }
 
