@@ -1,3 +1,1524 @@
+
+User attachment
+
+Pasted text(4).txt
+Document
+based on your memory of my simulation project, what do you think of my latest design
+
+and need to be improve.
+
+my focus now is on design of house, object, surrounding, wall, global size, interaction between characters inluding animal, interaction using object. any possible idea please let me know.
+
+Analysis output 1
+Analysis output 1
+My honest assessment: your Phase 4 design is already a good foundation, but I think it is still at the stage of a functional pixel-art house simulation rather than a truly immersive virtual family world.
+
+The biggest opportunity now is not adding more buttons, menus or activities. It is making the world itself feel more realistic, detailed, spacious and alive.
+
+I would actually recommend that you treat the next development stage as a major Environment & Interaction Overhaul, rather than simply another feature upgrade.
+
+I remember your original vision clearly:
+
+This should feel like a living virtual family, not a conventional game.
+
+Characters should autonomously live their daily lives.
+
+Children should interact naturally with their parents, cousins, pets and surroundings.
+
+Objects should be functional, not merely decorative.
+
+Activities should have proper animations, not characters standing next to objects.
+
+The house should feel like a real family home that develops with the family.
+
+Your latest screenshot is moving in the right direction. However, I can identify several opportunities to take it considerably further.
+
+1. Overall assessment of your latest design
+Mod The Sims - Garden Heights (aka Best in Show): Neighborhood Recreation - No CC *Update! (V2)* (04/22/2024)
+Area
+
+Current assessment
+
+Priority
+
+House layout
+
+Good room separation, but rooms feel somewhat empty
+
+Very high
+
+Furniture and objects
+
+Basic visual representations
+
+Very high
+
+Walls and architecture
+
+Too flat; limited architectural depth
+
+Very high
+
+Character design
+
+Recognisable, but needs more expressive animation
+
+Very high
+
+Character interactions
+
+Needs more contextual and social behaviours
+
+Critical
+
+Animal interactions
+
+Good foundation, needs proper animal behaviours
+
+Very high
+
+Outdoor environment
+
+Good use of space, but landscaping is sparse
+
+High
+
+Global proportions
+
+Needs better consistency between characters, furniture and buildings
+
+Critical
+
+Camera and zoom
+
+Useful controls already exist
+
+Medium
+
+UI
+
+Functional, but could be less game-like
+
+Low
+
+One thing I particularly like is that you have separated the house, swimming pool, playground, BBQ area and duck pond.
+
+I would preserve that overall concept.
+
+However, I would change how these environments are constructed and how characters interact with them.
+
+2. House design – make it look like a real family home
+My highest design priority
+Your current house has the correct basic room arrangement, but most rooms currently look like furniture placed on a wooden or tiled floor.
+
+I want to move towards a much more sophisticated architectural presentation.
+
+A. Introduce proper 2.5D architectural walls
+AI Game Map Generator for RPG, Roguelike & Strategy Games
+Stardew Valley Farmhouse Layout
+Everholm on Steam
+I recommend a hybrid approach:
+
+Maintain your existing top-down camera.
+
+Use 2.5D architectural details to give walls depth.
+
+Give walls visible thickness instead of simple outlines.
+
+Add wall shadows and floor contact shadows.
+
+Add skirting boards (baseboards).
+
+Add windows with frames, glass reflections and curtains.
+
+Add doors with visible hinges and opening animations.
+
+Add wall decorations, switches, clocks and paintings.
+
+An important detail: I don't recommend fully enclosing every room with tall walls because it will hide the characters.
+
+Instead, use a cutaway architectural system:
+
+Wall position
+
+Design
+
+Back wall
+
+Full-height visible wall
+
+Left wall
+
+Full-height or partial wall
+
+Right wall
+
+Partial wall where needed
+
+Front wall
+
+Low wall or hidden cutaway
+
+Doorways
+
+Actual door sprites with open/close animations
+
+The player should always be able to see what the family is doing inside the house.
+
+B. Make every room feel individually designed
+At the moment, your rooms have different floor colours, which is good. But they need more personality.
+
+Ideia Stardew Valley decoração de quarto 🌲
+Master bedroom
+
+Proper double bed.
+
+Two bedside tables.
+
+Lamps and wall paintings.
+
+Curtains and windows.
+
+Wardrobe with opening animation.
+
+Separate Papa and Mama sleeping positions.
+
+stardew valley kids bedroom theme | Vale de stardew, Layout de fazenda, Fazendas bonitas
+Children's bedroom
+
+Two individual beds.
+
+Toy storage.
+
+Study desks.
+
+Bookshelves.
+
+Wall decorations.
+
+Toys scattered naturally.
+
+Moonstone Island Cooking update, Chef's Kiss DLC out next week
+Kitchen
+
+Upper and lower cabinets.
+
+Proper countertops.
+
+Refrigerator with opening animation.
+
+Cooking utensils.
+
+Microwave and kettle.
+
+Food preparation area.
+
+Lazy Sunday [HABBO] | Isometric art, Pixel art design, Pixel art games
+Living room
+
+Larger comfortable sofa.
+
+Coffee table.
+
+Television cabinet.
+
+Indoor plants.
+
+Family photographs.
+
+Cushions and carpet.
+
+Relaxing Cozy Games That Help Me Sleep When My Brain Won’t Shut Off |  PeaPodGirlGaming
+WFH office
+
+Computer monitor.
+
+Keyboard and mouse.
+
+Office chair.
+
+Printer.
+
+Filing cabinet.
+
+Desk lamp.
+
+Unpacking - Zen Puzzle Game | Free Download
+Bathroom
+
+Glass shower partition.
+
+Proper vanity and mirror.
+
+Toilet roll.
+
+Towels.
+
+Bathroom cabinet.
+
+Wet floor and water effects.
+
+My suggestion is to give every room a coherent interior-design theme rather than randomly adding furniture.
+
+For example, the children's bedroom could use light blue, pastel green and warm wood, while the master bedroom could have a more mature, neutral palette.
+
+C. Improve furniture proportions
+This is particularly important.
+
+Your map currently uses a 16-pixel tile system, and furniture dimensions are specified in tile units. That's a good foundation for consistent placement. However, the actual sprite proportions need to be standardised. 
+Pasted text(4).txt
+
+I would establish a global measurement standard.
+
+Pixel Interior – Cozy 16x16 Living Room & Kitchen Top Down Tileset by bitglow
+For example:
+
+Object
+
+Suggested footprint
+
+Single bed
+
+2 × 3 tiles
+
+Double bed
+
+4 × 3 tiles
+
+Sofa
+
+3–4 × 2 tiles
+
+Dining table
+
+4 × 3 tiles
+
+Dining chair
+
+1 × 1 tile
+
+Wardrobe
+
+2 × 2 tiles
+
+Refrigerator
+
+2 × 2 tiles
+
+Office desk
+
+3 × 2 tiles
+
+Bathtub
+
+3 × 2 tiles
+
+Swimming pool
+
+7 × 8 tiles or larger
+
+These are logical footprints, not mandatory sprite pixel dimensions.
+
+The important thing is that a character should look correctly proportioned when standing next to, sitting on or using an object.
+
+3. Character design – make the family feel alive
+Your current characters are recognisable, but they still look quite small compared to the overall environment.
+
+I would improve three things.
+
+A. Character proportions and appearance
+Pixel art commission: Orange Season :: Behance
+Boy (2000s) - Delicious - Emily's Childhood Memories - PC / Computer - The Spriters Resource
+Pixel art commission: Orange Season :: Behance
+ドット絵アニメ_歩行グラフィック(4方向) | SKIMA（スキマ）
+【RPGツクールMV/MZ】歩行グラフィック素材 村人セット02 - sabbath-workshop - BOOTH
+Crystal realms yearly review 2024 - Crystal Realms - itch.io
+Diverse Pixel Student Sprite Sheet Collection | AI Art Generator | Easy-Peasy.AI
+Civilian Characters Pixel Art Assets Pack by 2D Game Assets on Dribbble
+Walking Animation Sprites by Xenachen
+RPG characters animated "8 directions" 64x64px Canvas by Di3goalmeida
+Calis Overworld Template by Minorthreat0987 on DeviantArt
+Images | ACDB
+Pixel Art Character Animation
+8-dir Characters Sprites Template 64x48 by buchidot
+My recommendations:
+
+Increase character visual detail without making the sprites disproportionately large.
+
+Improve hair, hijab, clothing and facial features.
+
+Give children visibly different body proportions from adults.
+
+Introduce walking, running, sitting, sleeping and working animation frames.
+
+Add facial expressions and body language.
+
+Give each family member their own walking style and idle behaviour.
+
+For example:
+
+Papa: occasionally checks his phone, stretches after working and drinks coffee.
+
+Mama: cooks, tidies the house, reads and interacts with the children.
+
+Isaac: runs around, plays with toys and invites Hayyan to play.
+
+Hayyan: follows Isaac, plays with toys and occasionally asks for attention.
+
+Grandparents: sit down, chat with family and interact with grandchildren.
+
+These should be autonomous behaviours, not button-triggered actions.
+
+B. Introduce contextual character-to-character interactions
+Children of Morta Delayed into 2019 - mxdwn Games
+Eastward - Between Two Worlds Bundle for Nintendo Switch - Nintendo Official Site for Canada
+Neue magische Farm-Sim Ashwood Valley für Switch, PS5 & Xbox angekündigt
+'Mother 3' Switch release date might finally happen, new book tease suggests
+Citampi Stories - All Characters And Locations 2023 - Talk Android
+Steam Community :: Children of Morta
+Global Game Jam 2025 and First Impressions from Godot
+Galaxy S24 Ultra will update the screen and the camera! - Game News 24
+
+
+Knuckle Sandwich is like a grown-up EarthBound | PC Gamer
+Kozue's Strange Journey - GameHypes
+ママ！うわぎをきせないでZ | ProtoPedia
+Cover Your Eyes on Steam
+I would introduce the following interaction library:
+
+Interaction
+
+Characters
+
+Animation
+
+Hug
+
+Parents and children
+
+Move closer, embrace, release
+
+Hand-holding
+
+Parent and child
+
+Walk together
+
+Carry child
+
+Parents and young children
+
+Lift and carry
+
+Pat head
+
+Parents and children
+
+Reach and pat
+
+High five
+
+Children and cousins
+
+Hands meet
+
+Play together
+
+Children
+
+Turn-taking animations
+
+Conversation
+
+Any family members
+
+Face each other and gesture
+
+Sitting together
+
+Family
+
+Find seats and sit
+
+Comfort
+
+Parent and child
+
+Kneel, hug and comfort
+
+Family photograph
+
+Group
+
+Gather and pose
+
+One additional idea: introduce relationship-driven interactions.
+
+For example, if Isaac and Hayyan have been playing together frequently, their relationship develops naturally. They might:
+
+Look for each other when they arrive.
+
+Invite each other to play.
+
+Hug each other.
+
+Sit together.
+
+Become upset when the other is unavailable.
+
+Share toys.
+
+This makes the simulation much more interesting to observe.
+
+4. Animal interaction – make pets actual family members
+I think this is an area with considerable potential.
+
+You already have Tamtam, Ciken and Kwek Kwek in your character definitions. They should have their own independent behaviours rather than functioning as decorative NPCs. 
+Pasted text(4).txt
+
+Charming Cat Walking Spritesheets - 8-bit & 16-bit Pixel Art Animation
+The Chicken Game by Trevor DePodesta — Kickstarter
+Quirky Pixel Ducks Swimming in a Lush Forest Pond
+DDRKirby(ISQ) - Goodnight Meowmie Post-mortem
+AI 16-Bit Character Generator: 30 Examples and Prompts
+Tiny Characters Animals Pack Hand-Drawn Top Down 8 Directions | GameDev Market
+Steam Community :: Double Cheeseburger, Medium Fries
+Cute pixel cartoon 8bit character woman play with cat kitty kitten fun lifestyle decoration life style 8 bit female girl cat love owner vector.
+[Godot] Create Your First 2D Minimap | by Merxon22 | Medium
+Cattails Windows, Mac, Linux game - IndieDB
+A. Tamtam – family cat
+Possible interactions:
+
+Cat walks around the house.
+
+Cat sleeps on the sofa.
+
+Cat sits beside Papa while he works.
+
+Cat follows children.
+
+Children pet the cat.
+
+Mama feeds the cat.
+
+Cat drinks water.
+
+Cat plays with a toy ball.
+
+Cat chases butterflies.
+
+Cat scratches its scratching post.
+
+Cat occasionally runs away when startled.
+
+B. Ciken – backyard chicken
+Possible interactions:
+
+Walk around the garden.
+
+Peck the ground.
+
+Search for food.
+
+Drink water.
+
+Return to chicken coop.
+
+Lay eggs.
+
+Children feed the chicken.
+
+Children observe or approach it.
+
+Chicken reacts when someone approaches.
+
+C. Kwek Kwek – duck
+Possible interactions:
+
+Swim around the pond.
+
+Dive underwater.
+
+Shake its body after swimming.
+
+Walk around the pond.
+
+Eat duck food.
+
+Follow other ducks if you introduce more.
+
+Children feed the duck.
+
+Children watch the duck swimming.
+
+D. Introduce actual human–animal interactions
+Starsand Island Hands-On Preview - A Wholesome Life Sim with Heart and Depth
+This is particularly important.
+
+I want to see the following animation sequence:
+
+Isaac notices Tamtam.
+
+Isaac walks towards the cat.
+
+Isaac stops at the correct position.
+
+Isaac bends down.
+
+Isaac extends his hand.
+
+Tamtam approaches or remains in position.
+
+Isaac pets the cat.
+
+Cat reacts by purring or moving its tail.
+
+Isaac stands up and returns to his previous activity.
+
+This is what I mean by genuine object and character interaction.
+
+The same principle should apply to feeding, carrying, hugging and playing.
+
+5. Object interaction – probably your most important technical upgrade
+Critical development priority
+I want to highlight something about your existing architecture.
+
+Your current code already has an activitySlots system, including approach positions, target positions, facing directions and activity states. It even has multiple seating positions for dining and multiple positions for swimming and swings. 
+Pasted text(4).txt
+ 
+Pasted text(4).txt
+ 
+Pasted text(4).txt
+
+That is a good starting point.
+
+But I would take it much further.
+
+An object should not simply be a destination. It should be an interactive entity with its own animation, state and behaviour.
+
+For example:
+
+A. Sitting on a chair
+Single Pixel Prototype Character Sprite Pack 4 - CraftPix.net
+Instead of walking towards a chair and suddenly appearing seated:
+
+Character identifies an available chair.
+
+Walks towards the chair.
+
+Stops at the correct approach position.
+
+Turns towards the chair.
+
+Pulls the chair slightly backwards, if appropriate.
+
+Performs sitting animation.
+
+Chair returns to its resting position.
+
+Character remains seated.
+
+When leaving, character stands up and pushes the chair back.
+
+The chair itself should have a small movement animation.
+
+B. Playground
+ちびこん@小規模ゲーム会社 (@chibicon_net) on X
+vector pixel art isolated cartoon
+Pixel Art Image Of Children Building Sandcastle On Beach
+Animated Kids Slide Playground Illustration by Noreen on Dribbble
+vector pixel art cartoon isolated
+@wanyo.bsky.social on Bluesky
+فن الرمل ولعب الكرتون ، الأطفال يلعبون مواد الشاطئ, دفع مركب إلى البحر, ثديي png
+vector pixel art isolated cartoon
+Steam :: Farlands :: Hostile Mobs Have Arrived in Farlands!
+Square Couine de Fabrice Luang-Vija (2002) - Unifrance
+vector pixel art isolated cartoon
+I would expand your playground with:
+
+Swing.
+
+Slide.
+
+Seesaw.
+
+Sandbox.
+
+Climbing frame.
+
+Spring rider.
+
+Small playhouse.
+
+The interactions should be physically represented.
+
+For example, with the swing:
+
+Character approaches the swing.
+
+Turns towards it.
+
+Sits on the seat.
+
+Legs move slightly.
+
+Swing moves backwards and forwards.
+
+Character gets off.
+
+With the seesaw:
+
+Two children approach opposite sides.
+
+Both climb onto the seesaw.
+
+One side moves down while the other moves up.
+
+Their movement is synchronised.
+
+Both get off when finished.
+
+The playground should become a place where children naturally spend time together.
+
+C. Swimming pool
+Free Swimming Characters Animation Pixel Art by 2D Game Assets on Dribbble
+5 Rekomendasi Game Rilisan Kairosoft, Didominasi Gaya Pixel | IDN Times
+The Sims 2 served as an extension of an already-embarrassing teen existence | PC Gamer
+Crawl Swimmer Sprite Sheet | HD Pixel Art Animation | Free AI Art Generator
+Pin by fsjdhfij on 生活篇 | Pixel art, Pixel, Illustration
+Maltese's Fluffy Onsen - Summer Fever DLC | Stats, Updates & Content - StmStat
+Swimming Man Gif by Tabitha Stead on Dribbble
+Modern+ Study Time (48x48) by Kauzz
+Browse thousands of Water Ripple Animation images for design inspiration | Dribbble
+Animation : Les lieux vides de Geoffroy de Crécy - KIBLIND
+Summer, swimming pool,  png | PNGEgg
+Your current pool looks clean, but it feels like a static blue rectangle.
+
+I would introduce:
+
+Animated water ripples.
+
+Reflections from sunlight.
+
+Swimming animations.
+
+Splash effects.
+
+Pool ladder.
+
+Character entering and exiting the pool.
+
+Floating pool toys.
+
+Poolside sun loungers.
+
+Towels and umbrellas.
+
+A character should walk to the pool ladder, climb down, enter the water and begin swimming.
+
+When swimming, the character should have a different movement and animation system from walking.
+
+D. Kitchen and dining
+welcome image - Eastward - IndieDB
+Habbo Is There Food GIF - Habbo Is There Food Fridge - Discover & Share GIFs
+Cozy Game Review #3: Eastward
+ – Mochigardens Store
+Sunkissed City - Screenshots zum Quasi-Nachfolger von Stardew Valley
+door fridge refrigerator game pixel art vector illustration
+Культурный код Германии: как понять немецкий менталитет - Skyeng
+Diner Bros 2 (2025) - Steam Games
+Estas son las mejores recetas de cocina en Fields of Mistria - Fields of Mistria - 3DJuegos
+Boy daily activities. little kid sleeps bed, wake up and takes bath, does homework and eats in school. routine active  eating sitting happy tidying  cartoon set | Premium Vector
+Sunflower Land - The Leading Web3 Farming Game on Polygon
+Reina Fields Of Mistria GIF - Reina fields of Mistria Fields of Mistria - Discover & Share GIFs
+Until Then Review | GameGrin
+I would add:
+
+Open refrigerator.
+
+Take ingredients.
+
+Prepare food.
+
+Chop vegetables.
+
+Cook at the stove.
+
+Stir a pot.
+
+Place food on dining table.
+
+Pull out chairs.
+
+Sit down.
+
+Eat using utensil animations.
+
+Drink water.
+
+Clear plates.
+
+Wash dishes.
+
+Imagine Mama preparing food while Papa sets the dining table. Isaac and Hayyan come running when the meal is ready.
+
+That is the kind of storytelling I want your simulation to support.
+
+E. Other objects worth introducing
+Area
+
+Object
+
+Interaction
+
+Bedroom
+
+Wardrobe
+
+Open, choose clothes
+
+Bedroom
+
+Bedside lamp
+
+Switch on/off
+
+Living room
+
+Television
+
+Turn on, watch
+
+Living room
+
+Coffee table
+
+Put down drinks
+
+Living room
+
+Sofa
+
+Sit, lie down
+
+Office
+
+Computer
+
+Type, use mouse
+
+Office
+
+Printer
+
+Print documents
+
+Bathroom
+
+Shower
+
+Water animation, bathing
+
+Bathroom
+
+Basin
+
+Wash hands, brush teeth
+
+Garden
+
+Plants
+
+Water plants
+
+Garden
+
+Mailbox
+
+Collect letters
+
+Garden
+
+Car
+
+Open door, enter, exit
+
+Playroom
+
+Toy train
+
+Move train around track
+
+Playroom
+
+Toy blocks
+
+Pick up, build, put away
+
+BBQ
+
+Grill
+
+Cook food, smoke animation
+
+Pond
+
+Duck feeder
+
+Feed ducks
+
+The important part is that these interactions should be reusable. You shouldn't have to create a completely separate interaction engine every time you add a new piece of furniture.
+
+6. Surrounding environment – make the garden feel like a real property
+Your outdoor environment currently has a lot of green space, which is good for visibility. But the grass is quite uniform and the garden feels somewhat empty.
+
+I would turn it into a landscaped family property.
+
+Main Character’s Home – Free Top-Down Pixel Art Asset - CraftPix.net
+30th update: Neighborhood 30/? - Modern Exteriors - RPG Tileset [16X16] by LimeZu
+GARDEN AT HOME PACK | Patreon
+
+Best Relaxing Games To Play After A Stressful Day!
+ – RoyalCDKeys
+Gourdlets - Images & Screenshots | GameGrin
+Stardew valley aesthetic mods – Artofit
+Unity 6 Resources Hub: Docs, Samples, and Tutorials | Unity
+24th update: Neighborhood 24/? - Modern Exteriors - RPG Tileset [16X16] by LimeZu
+Stardew valley farm layout – Artofit
+Closed Alpha Release #1 - Part One
+Mod The Sims - Veronaville Home Makeover Contest- We are finished!
+Нейросеть для ландшафтного дизайна: визуализация участка по фото | RoomGPT | RoomGPT
+April's Treasures Location - Chef RPG Walkthrough - Neoseeker
+Neta Studio — AI World Builder & Game Generator
+Онлайн-сервис для планировки и дизайна садового участка
+Симуляторы жизни на ПК 2025: лучшие игры и что выбрать
+KR Country Cottage Tileset for RPGs by Kokoro Reflections
+KR Everyday Town Tileset for RPGs | Kokoro Reflections
+A. Introduce different landscape zones
+I would divide the garden into these areas:
+
+April's Treasures Location - Chef RPG Walkthrough - Neoseeker
+Front garden
+
+Entrance gate.
+
+Boundary fence.
+
+Mailbox.
+
+Flower beds.
+
+Driveway.
+
+Decorative plants.
+
+Spring of Year 5: Reflecting on Stardew Valley with Eric "ConcernedApe" Barone | TechRaptor
+Children's playground
+
+Swing and slide.
+
+Sandbox.
+
+Seesaw.
+
+Safety flooring.
+
+Toys and benches.
+
+Love n Life: Happy Student - Secret Edicts на GOG.com
+Swimming pool area
+
+Pool deck.
+
+Sun loungers.
+
+Umbrellas.
+
+Pool ladder.
+
+Pool toys.
+
+Outdoor shower.
+
+アプリ版ピグライフ | 北条早雲のブログ
+BBQ and family patio
+
+Pergola.
+
+Outdoor dining table.
+
+BBQ grill.
+
+Outdoor sofa.
+
+Hanging lights.
+
+Decorative plants.
+
+Discover 7 Pony Town and pony ideas on this Pinterest board | pony games, pony creator, town building and more
+Animal area
+
+Duck pond.
+
+Chicken coop.
+
+Cat shelter.
+
+Feeding stations.
+
+Water bowls.
+
+Small garden fence.
+
+B. Improve the grass and terrain
+I would introduce multiple terrain variations:
+
+Short grass.
+
+Slightly darker grass.
+
+Flower patches.
+
+Small rocks.
+
+Fallen leaves.
+
+Bushes.
+
+Different tree species.
+
+Small puddles after rain.
+
+Garden soil.
+
+Decorative stepping stones.
+
+Avoid randomly placing too many objects. Landscaping should look deliberately designed.
+
+C. Add boundary fencing
+This is something I particularly recommend.
+
+Emberville: Release Date, Price & Pre-Order (2026) | DayOne
+Your current property looks like an open map without a clearly defined boundary.
+
+Add:
+
+Front boundary fence.
+
+Side fences.
+
+Garden gates.
+
+Small gates separating pet areas.
+
+Proper entrance and driveway.
+
+This will make the house feel like a property rather than a collection of rooms surrounded by grass.
+
+7. Global size and proportions – establish one consistent world scale
+This is one of the most important technical decisions before you add more objects.
+
+I don't recommend randomly increasing the size of everything.
+
+Instead, establish a global world-scale standard.
+
+Your current code uses:
+
+16-pixel base tiles.
+
+70 × 50 tiles for Phase 4.
+
+A tile-based collision grid.
+
+A 2.5D rendering system.
+
+Y-sorted objects and characters.
+
+These are sensible foundations. 
+Pasted text(4).txt
+
+I would preserve the underlying system but introduce a consistent visual specification.
+
+WIP (Work In Progress): top down indoor
+My proposed design standards:
+
+Element
+
+Proposed standard
+
+Base logical tile
+
+16 × 16 pixels
+
+Adult character
+
+Approximately 24–30 px tall
+
+Child character
+
+Approximately 18–24 px tall
+
+Small child
+
+Approximately 15–20 px tall
+
+Furniture
+
+Scale according to realistic footprints
+
+Walls
+
+Consistent thickness and height
+
+Doors
+
+Proportionate to adult characters
+
+Trees
+
+Multiple heights and canopy sizes
+
+Camera
+
+Smooth zoom with consistent pixel scaling
+
+These are initial visual targets, not fixed requirements. The final sprite dimensions should be validated together in the actual game.
+
+My recommendation: keep the logical 16 × 16 tile grid for navigation and collision, but allow sprites to extend beyond individual tiles. This gives you much more artistic freedom.
+
+For example, a tree canopy can occupy 3 × 3 tiles visually while its collision footprint only occupies 1 × 1 tile at the trunk.
+
+This is especially important for:
+
+Trees.
+
+Sofas.
+
+Beds.
+
+Swimming pools.
+
+Playground equipment.
+
+Characters.
+
+8. Rendering and visual quality – upgrade the world itself
+I would like to see your simulation move towards a polished 2.5D pixel-art environment.
+
+Medieval House Top-Down Interior Map by Kibyra
+Explore Environment Pixel Art
+AI Game Map Generator for RPG, Roguelike & Strategy Games
+Steam像素風獨立遊戲《囈語小鎮》8/27發售，幫忙小鎮居民佈置他們的家 | 4Gamers
+Must-Have Mods for Stardew Valley Fans | Winorm
+ponytown cabin house build in 2025 | Pony games, Pony creator, Fantasy town
+Stardew Valley Decoration Ideas
+#Everholm | 4Gamers
+Check out this Celtic-Inspired Retro JRPG set in a Pixelated World
+Pixel Art Furniture by Joao9396
+Stardew Valley Çiftliği Ad Oluşturucu: Çiftliğinize şimdi bir ad verin!
+星露谷物语农舍怎么升级和改装_925G手游网
+Pin by Olivia McKelvey on Stardew Valley | Stardew valley, Stardew valley elliott, Stardew valley layout
+Voice of Nature on Steam
+E3 2021 Mini-Preview: Book your stay with Bear and Breakfast
+Average Game Review: Kynseed. It’s like Stardew Valley, but less… | by Average Consumer | Medium
+CRYSTAL KINGDOM - 16-bit Action JRPG
+Little Sim World (2025)
+Aimon's Tidy Cozy Farmhouse at Stardew Valley Nexus - Mods and community | Stardew valley, Farmhouse layout, Stardew valley tips
+pony town - house | Cottage house plans, Small house design, Architecture house
+Here are the improvements I would prioritise:
+
+Visual feature
+
+Expected result
+
+Dynamic shadows
+
+Furniture and characters feel grounded
+
+Ambient lighting
+
+Rooms feel warmer and more natural
+
+Window lighting
+
+Sunlight enters rooms
+
+Water animation
+
+Pools and ponds feel alive
+
+Object highlights
+
+Better depth and visual separation
+
+Floor texture
+
+Less repetitive flat surfaces
+
+Wall depth
+
+Stronger architectural appearance
+
+Environmental animation
+
+Leaves, flowers and grass move
+
+Day/night lighting
+
+House appearance changes with time
+
+Weather effects
+
+Rain, clouds and sunshine
+
+One detail I particularly like is the idea of the world changing with time.
+
+Imagine:
+
+Morning: sunlight enters the bedroom.
+
+Afternoon: children play in the garden.
+
+Evening: warm lights turn on inside the house.
+
+Night: bedroom lights switch off.
+
+Rainy day: characters spend more time indoors.
+
+After rain: small puddles appear in the garden.
+
+These details would make the simulation considerably more immersive.
+
+9. The interaction architecture I would introduce
+This is where I would be careful not to let Gemini simply add hundreds of individual animation conditions.
+
+Your existing activitySlots system is a good starting point, but I recommend moving towards a reusable interaction architecture.
+
+Proposed interaction lifecycle
+
+Discover
+
+Character identifies an object or another character worth interacting with.
+
+Evaluate
+
+Check needs, personality, relationship, availability and distance.
+
+Reserve
+
+Reserve the object, seat or interaction position to prevent multiple characters occupying the same space.
+
+Approach
+
+Character walks to the correct approach position using pathfinding.
+
+Align
+
+Character faces the correct direction and positions itself.
+
+Interact
+
+Character performs the appropriate animation while the object also responds.
+
+React
+
+Other characters and animals can respond to the activity.
+
+Complete
+
+Update needs, relationships, object condition and memories.
+
+Release
+
+Character exits the interaction and makes the object available again.
+
+The object should have its own state
+For example, a chair should support:
+
+Available.
+
+Being approached.
+
+Being pulled out.
+
+Occupied.
+
+Being vacated.
+
+Returning to resting position.
+
+A swing should support:
+
+Available.
+
+Occupied.
+
+Swinging.
+
+Stopping.
+
+Vacated.
+
+A refrigerator should support:
+
+Closed.
+
+Opening.
+
+Open.
+
+Item being retrieved.
+
+Closing.
+
+A swimming pool should support multiple swimmers without treating the entire pool as one occupied object.
+
+This is a much better long-term approach than writing separate hardcoded movement logic for every character and object.
+
+Introduce interaction categories
+Category
+
+Examples
+
+Character ↔ Character
+
+Hugging, talking, playing
+
+Character ↔ Furniture
+
+Sitting, sleeping, working
+
+Character ↔ Equipment
+
+Swing, slide, seesaw
+
+Character ↔ Household object
+
+Fridge, TV, computer
+
+Character ↔ Animal
+
+Feeding, petting, playing
+
+Animal ↔ Environment
+
+Swimming, sleeping, exploring
+
+Object ↔ Object
+
+Chair movement, doors, appliances
+
+Environment ↔ Character
+
+Rain, sunlight, temperature
+
+This last category is interesting because it allows the environment to influence the family's behaviour.
+
+For example, when it rains, children may stop playing outside and return indoors.
+
+10. Additional ideas I would love to see in your simulation
+These are features that could make the virtual family world feel much more organic.
+
+Cottage - Habbo by Disclored on DeviantArt
+Architecture expansion
+
+Add a balcony, front porch, rooftop area, staircase if you introduce another floor, and a proper entrance.
+
+Neta Studio — AI World Builder & Game Generator
+Gardening
+
+Mama and children can water plants, pick flowers, harvest vegetables and plant seeds.
+
+AI Creativity Community for Art, Video, Chat & Tools | SeaArt AI
+Family routines
+
+Movie nights, weekend breakfast, family prayers, reading bedtime stories and birthday celebrations.
+
+"Anime cats sleeping, pixel art- Cozy " Poster for Sale by octoboobs | Redbubble
+Autonomous animal behaviour
+
+Pets should decide where to sleep, explore, eat and interact based on their needs and surroundings.
+
+Dreemurr residence - The Deltarune Wiki
+Vehicle interactions
+
+Papa and Mama can leave the house, enter the car, drive away and return home.
+
+🍣 SĦIṈJU 🍣 (@ShinjuKoros) on X
+Dynamic weather
+
+Rain, thunderstorms, sunny days, cloudy weather and changing environmental ambience.
+
+11. My recommended development roadmap
+I would not implement all these features simultaneously. That would risk breaking your existing simulation, especially its time system, pathfinding and character behaviour.
+
+I recommend these development stages:
+
+Stage 1 – Environment & Architecture
+
+Start here
+Highest visual impact
+
+Rebuild house walls and architectural details.
+
+Improve room proportions and layouts.
+
+Upgrade furniture and object sprites.
+
+Establish consistent global scale.
+
+Improve outdoor landscaping and fencing.
+
+Stage 2 – Character Visual Upgrade
+
+Redesign adult and child sprites.
+
+Improve walking and idle animations.
+
+Add sitting, sleeping and working poses.
+
+Add facial expressions and body language.
+
+Stage 3 – Object Interaction Engine
+
+Reusable interaction lifecycle.
+
+Object states and animations.
+
+Chair movement and sitting.
+
+Doors, cupboards and appliances.
+
+Playground and swimming pool interactions.
+
+Stage 4 – Social & Animal Interaction
+
+Hugging, carrying and playing.
+
+Character relationship behaviours.
+
+Human–animal interactions.
+
+Animal autonomy.
+
+Multi-character activities.
+
+Stage 5 – Living Environment
+
+Dynamic lighting.
+
+Weather.
+
+Environmental animation.
+
+Day/night atmosphere.
+
+Sound effects and ambient audio.
+
+12. My most important recommendations before you ask Gemini to code
+There are five rules I would make mandatory.
+
+1. Do not break the existing simulation. Preserve Phase 1–4, the family members, visitors, economy, time system, save data and existing autonomous behaviours.
+
+2. Do not simply add decorative sprites. Every object introduced should have a defined purpose, interaction potential or environmental function.
+
+3. Do not hardcode individual character animations for every object. Build reusable animation and interaction systems.
+
+4. Do not compromise character visibility. Architectural improvements must preserve the cutaway view.
+
+5. Do not sacrifice visual consistency for quantity. Ten beautifully designed, functional objects are better than fifty poorly proportioned objects.
+
+13. The design direction I would choose
+Cozy Living World – 2.5D Pixel Art
+Proposed visual identity for the next major upgrade
+
+Steam Community :: Whisper of the House
+30th update: Neighborhood 30/? - Modern Exteriors - RPG Tileset [16X16] by LimeZu
+Steam Community :: Whisper of the House
+Isometric Cutaway Home | AI Models, Ranked
+Sweet Home Bundle 3 - Habbox Wiki
+Glyk🌰 on Instagram: "I finally decorated my kitchen in Stardew valley 🤍 Tags 💌 #stardewvalley #stardewvalleygame #stardewmods #modded #pixelgames #pixelart #… | Stardew valley layout, Stardew valley, Stardew valley farms
+Eastward - Octopia on GOG.com
+Ist Ihr Lebensraum gesund?
+Save 20% on Whisper of the House on Steam
+かわいくて、ちょっぴり不穏。片付け＆インテリアだけじゃない、ミステリー風味の『夢物語の街』プレイレポ
+[스타듀밸리] 스타듀밸리 사용하는 모드/리텍 모음 (SDV 1.6) - POMPOM LAND
+Planta de Sobrado Com 3 Quartos, 1 Suite e Closet | Planner 5D
+kitchen and living room interior stardew valley | Stardew valley, Stardew valley layout, Stardew valley tips
+Dreamy Room Level 372 Walkthrough & Solution
+Project CHERENE Krungthep Kreetha–Romklao Detached house
+My little farmhouse at Fields of Mistria Nexus - Mods and community
+BIPED Review: Two Players, Four Feet, And Challenging Teamwork — GameTyrant
+KR Urban Modern Tiles for RPGs | Kokoro Reflections
+Пять уютных симуляторов для создания идеального пространства
+46 Stardew Valley - Interior Decorating for Buildings ideas to save today | stardew valley, stardew valley layout, valley and more
+Design characteristics
+
+Modern, warm and family-friendly.
+
+Detailed pixel-art furniture.
+
+Proper architectural depth.
+
+Natural character proportions.
+
+Rich landscaping.
+
+Smooth and believable animations.
+
+Interactive environments.
+
+Calm, immersive atmosphere.
+
+Reference direction: A combination of the environmental detail of Stardew Valley, the architectural presentation of The Sims and the relaxed living-world concept of a virtual family simulation.
+
+One final decision I want to make with you
+Before producing the major Gemini Pro implementation prompt, I want to establish the visual direction because this decision will affect the entire rendering engine.
+
+1. What architectural style do you prefer?
+
+
+Modern family home – contemporary furniture, clean architecture, landscaped garden.
+
+Cozy family home – warm wood, traditional furniture, homely atmosphere.
+
+Luxury family home – larger spaces, premium interiors, sophisticated landscaping.
+
+Modern exterior with cozy interior.
+2. How should the house walls look?
+
+
+Hybrid cutaway – full back walls, partial side walls, open front for visibility.
+
+Fully open top-down – minimal walls, maximum visibility.
+
+Detailed architectural cutaway – visible wall height, windows, doors and shadows.
+3. How large should characters and objects appear?
+
+
+Balanced – realistic proportions, slightly larger characters and detailed furniture.
+
+Large – bigger characters and objects, more visible animations.
+
+Fine detail – smaller characters, more environmental detail and larger world coverage.
+4. What should the next overhaul cover?
+
+
+Everything – architecture, environment, characters, animals and object interactions.
+
+Environment first – house, walls, furniture, landscaping and global scale.
+
+Interaction first – characters, animals, furniture and animation engine.
+My personal recommendation is modern exterior with cozy interior, hybrid cutaway walls, balanced proportions and everything included.
+
+I would rather see you build one beautifully detailed, fully interactive family home than keep expanding the map with more empty rooms and decorative objects.
+
+That is the direction I believe will take your project to the next level.
+
+
+
+
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -7,108 +1528,3096 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&display=swap" rel="stylesheet" />
-<!-- ... existing code ... -->
-          { id: 'bbq_chef',     objId: 'F_BBQ',        roles: ['papa', 'tokpa', 'atok_bas'], approach: [42, 20], target: [43.0, 20.2], facing: 'N', state: 'cook', need: 'social' },
-          { id: 'bbq_eat_1',    objId: 'F_PICNIC',     roles: ['human'],  approach: [47, 20],target: [47.5, 20.88],facing:'S', state: 'sit',   need: 'social' },
-          { id: 'bbq_eat_2',    objId: 'F_PICNIC',     roles: ['human'],  approach: [48, 24],target: [48.5, 24.48],facing:'N', state: 'sit',   need: 'hunger' },
-          { id: 'cat_nap',      objId: 'F_CAT_HOUSE',  roles: ['tamtam'], approach: [43, 33],target: [44.0, 32.6],facing: 'S', state: 'sleep', need: 'energy' },
-<!-- ... existing code ... -->
-          { id: 'brush_1',      objId: 'F_BASIN',      roles: ['human'],  approach: [9, 17], target: [9.0, 17.15],facing: 'N', state: 'brush', need: 'energy' },
-          { id: 'toilet_1',     objId: 'F_TOILET',     roles: ['human'],  approach: [5, 19], target: [4.56, 19.95],facing: 'E', state: 'sit',  need: 'energy' },
+  <style>
+    :root {
+      --wood-dark: #3b2618;
+      --wood-mid: #63412b;
+      --wood-light: #8f6241;
+      --cream-bg: #f7efde;
+      --cream-soft: #efe2c8;
+      --ink: #241812;
+      --gold: #f2c96b;
+      --green: #3c8c4c;
+      --red: #c94a44;
+      --blue: #467bb0;
+      --font-px: "Silkscreen", monospace;
+    }
+    * { box-sizing: border-box; user-select: none; -webkit-user-select: none; }
+    html, body {
+      margin: 0; padding: 0; width: 100%; height: 100%;
+      overflow: hidden; background: #263824;
+      font-family: var(--font-px); color: var(--ink);
+    }
+    #viewport {
+      position: relative; width: 100%; height: 100%;
+      overflow: hidden; touch-action: none;
+    }
+    #game-canvas {
+      display: block; width: 100%; height: 100%;
+      image-rendering: pixelated; image-rendering: crisp-edges;
+      cursor: grab;
+    }
+    #game-canvas:active { cursor: grabbing; }
+
+    .cozy-panel {
+      background: var(--cream-bg);
+      border: 3px solid var(--ink);
+      box-shadow: inset 0 0 0 2px #fffaf0, 0 4px 0 rgba(24, 16, 10, 0.35);
+      border-radius: 6px;
+    }
+    .ui-btn {
+      font-family: var(--font-px); font-size: 9px; font-weight: 700;
+      color: var(--ink); background: var(--cream-soft);
+      border: 2px solid var(--ink); border-radius: 4px;
+      padding: 4px 7px; cursor: pointer;
+      box-shadow: inset 0 -2px 0 rgba(0,0,0,0.14);
+      transition: transform 0.06s ease, background 0.1s ease;
+    }
+    .ui-btn:hover { background: #fff7e6; }
+    .ui-btn:active { transform: translateY(1px); }
+    .ui-btn.active {
+      background: var(--gold); color: var(--ink);
+      box-shadow: inset 0 -2px 0 rgba(120, 75, 10, 0.3);
+    }
+    .ui-btn.primary { background: var(--green); color: #fffdf5; }
+    .ui-btn.danger { background: var(--red); color: #fffdf5; }
+    .icon-btn { min-width: 24px; padding: 4px 5px; text-align: center; }
+
+    #hud-top {
+      position: absolute; top: 6px; left: 6px; right: 6px;
+      display: flex; flex-wrap: nowrap; align-items: center; justify-content: space-between;
+      gap: 4px; padding: 4px 8px; z-index: 20; overflow-x: auto;
+    }
+    .hud-section { display: flex; align-items: center; gap: 4px; flex-shrink: 0; }
+    .game-logo {
+      font-size: 10px; font-weight: 700; letter-spacing: 0.4px;
+      color: var(--wood-dark); margin-right: 3px; white-space: nowrap;
+    }
+    .stat-pill {
+      display: inline-flex; align-items: center; gap: 3px;
+      background: #fffaf0; border: 2px solid var(--wood-mid);
+      border-radius: 4px; padding: 2px 6px; font-size: 9px; font-weight: 700;
+      white-space: nowrap;
+    }
+    .stat-pill.phase-pill { background: #fce8b2; border-color: #9e6b21; color: #543308; }
+    .stat-pill.funds { background: #e3f5e6; border-color: #2f703d; color: #1d4d27; }
+
+    .floating-expand {
+      position: absolute; top: 8px; right: 8px; z-index: 25;
+      background: var(--gold); padding: 6px 10px;
+    }
+
+    #hud-dock {
+      position: absolute; bottom: 8px; left: 50%; transform: translateX(-50%);
+      display: flex; align-items: center; gap: 5px; padding: 5px 8px; z-index: 20;
+      max-width: calc(100% - 16px); overflow-x: auto;
+    }
+    .dock-btn {
+      display: inline-flex; align-items: center; gap: 5px;
+      font-family: var(--font-px); font-size: 10px; font-weight: 700;
+      background: var(--cream-soft); color: var(--ink);
+      border: 2px solid var(--ink); border-radius: 4px;
+      padding: 6px 9px; cursor: pointer; white-space: nowrap;
+    }
+    .dock-btn.active { background: var(--gold); }
+    .px-ico { width: 12px; height: 12px; flex-shrink: 0; image-rendering: pixelated; }
+
+    #selected-card {
+      position: absolute; bottom: 8px; left: 8px; z-index: 18;
+      display: flex; align-items: center; gap: 8px; padding: 6px 10px;
+      min-width: 170px; max-width: 240px; cursor: pointer;
+    }
+    #selected-avatar {
+      width: 28px; height: 28px; border: 2px solid var(--ink);
+      background: #fffaf0; border-radius: 4px; image-rendering: pixelated;
+    }
+    .sel-meta { display: flex; flex-direction: column; gap: 2px; overflow: hidden; }
+    .sel-name { font-size: 10px; font-weight: 700; color: var(--ink); }
+    .sel-act { font-size: 8px; color: var(--wood-mid); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    #zone-badge {
+      position: absolute; bottom: 8px; right: 8px; z-index: 18;
+      padding: 6px 10px; font-size: 9px; font-weight: 700; color: var(--wood-dark);
+    }
+
+    #side-drawer {
+      position: absolute; top: 52px; right: 8px; bottom: 58px;
+      width: 310px; max-width: calc(100% - 16px);
+      display: flex; flex-direction: column; z-index: 30; overflow: hidden;
+    }
+    .drawer-head {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 8px 10px; background: var(--wood-mid); color: #fffaf0;
+      border-bottom: 3px solid var(--ink); font-size: 11px;
+    }
+    #drawer-body {
+      padding: 10px; overflow-y: auto; flex: 1;
+      display: flex; flex-direction: column; gap: 8px; font-size: 10px;
+    }
+
+    .entity-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 6px 8px; background: #fffaf0; border: 2px solid var(--wood-mid);
+      border-radius: 5px; cursor: pointer;
+    }
+    .entity-row.selected { border-color: var(--ink); background: #fceec7; }
+    .entity-row .sub { font-size: 8px; color: #6e523a; margin-top: 2px; }
+    .bond-pill {
+      display: inline-block; margin-top: 3px; padding: 1px 5px;
+      background: #fce4ec; border: 1px solid #c94a6a; border-radius: 3px;
+      font-size: 8px; font-weight: 700; color: #8c2640;
+    }
+    .need-box { background: #fffaf0; border: 2px solid var(--wood-mid); border-radius: 5px; padding: 8px; }
+    .need-row { display: flex; align-items: center; gap: 6px; margin-top: 5px; font-size: 9px; }
+    .need-label { width: 68px; }
+    .need-bar { flex: 1; height: 10px; background: #dfd2ba; border: 2px solid var(--ink); border-radius: 3px; overflow: hidden; }
+    .need-fill { height: 100%; transition: width 0.2s ease; }
+    .setting-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 7px 8px; background: #fffaf0; border: 2px solid var(--wood-mid); border-radius: 5px;
+    }
+    .mem-item {
+      padding: 6px 8px; background: #fffaf0; border-left: 4px solid var(--gold);
+      border-radius: 4px; font-size: 9px; line-height: 1.4;
+    }
+
+    #dev-bar {
+      position: absolute; top: 52px; left: 8px; z-index: 25;
+      display: flex; align-items: center; gap: 5px; padding: 5px 8px; flex-wrap: wrap;
+      background: #2b2420; color: #fffaf0;
+    }
+    .dev-tag { background: #d9534f; color: #fff; padding: 2px 5px; border-radius: 3px; font-size: 9px; }
+    #validator-drawer {
+      position: absolute; top: 98px; left: 8px; width: 320px; max-width: calc(100% - 16px);
+      max-height: 60vh; display: flex; flex-direction: column; z-index: 35;
+    }
+    #validator-summary { padding: 8px 10px; font-size: 10px; border-bottom: 2px solid var(--wood-mid); background: #fffaf0; }
+    #validator-list {
+      margin: 0; padding: 8px 10px; list-style: none; overflow-y: auto;
+      display: flex; flex-direction: column; gap: 6px; font-size: 9px;
+    }
+    .tag-pass { color: #267336; font-weight: 700; }
+    .tag-fail { color: #c93b36; font-weight: 700; }
+
+    #toast-box {
+      position: absolute; top: 54px; left: 50%; transform: translateX(-50%);
+      z-index: 40; padding: 7px 14px; font-size: 10px; font-weight: 700;
+      background: #241812; color: #fff8e6; border: 2px solid var(--gold);
+      border-radius: 6px; pointer-events: none; opacity: 0; transition: opacity 0.2s ease;
+    }
+    #toast-box.show { opacity: 1; }
+    .hidden { display: none !important; }
+
+    @media (max-width: 880px) {
+      .game-logo { display: none; }
+      #selected-card, #zone-badge { display: none; }
+      .ui-btn { font-size: 9px; padding: 4px 5px; }
+      .dock-btn { font-size: 9px; padding: 6px 7px; }
+    }
+  </style>
+</head>
+<body>
+  <div id="viewport">
+    <canvas id="game-canvas"></canvas>
+
+    <header id="hud-top" class="cozy-panel">
+      <div class="hud-section">
+        <span class="game-logo">VIRTUAL FAMILY LIFE</span>
+        <span id="phase-pill" class="stat-pill phase-pill">PHASE 4 ★</span>
+        <span id="clock-pill" class="stat-pill">SAT D1 • 10:30</span>
+        <span id="funds-pill" class="stat-pill funds">RM 30,000</span>
+      </div>
+
+      <div class="hud-section speed-section" aria-label="Simulation Speed">
+        <button data-speed="0" class="ui-btn icon-btn" title="Pause (Space)">❚❚</button>
+        <button data-speed="1" class="ui-btn icon-btn active" title="1x Speed">1×</button>
+        <button data-speed="2" class="ui-btn icon-btn" title="2x Speed">2×</button>
+        <button data-speed="3" class="ui-btn icon-btn" title="3x Speed">3×</button>
+      </div>
+
+      <div class="hud-section" aria-label="Camera Controls">
+        <button id="btn-fit" class="ui-btn" title="Fit-to-Property">FIT</button>
+        <button id="btn-zoom-out" class="ui-btn icon-btn" title="Zoom Out">−</button>
+        <span id="zoom-label" class="stat-pill">1.0×</span>
+        <button id="btn-zoom-in" class="ui-btn icon-btn" title="Zoom In">+</button>
+        <button id="btn-follow" class="ui-btn" title="Follow Selected">FOLLOW</button>
+        <button id="btn-collapse" class="ui-btn icon-btn" title="Hide Top Bar">▲</button>
+      </div>
+    </header>
+
+    <button id="btn-expand" class="ui-btn floating-expand hidden" title="Show Top Bar">▼ MENU</button>
+
+    <div id="selected-card" class="cozy-panel" title="Click to center on character">
+      <canvas id="selected-avatar" width="24" height="24"></canvas>
+      <div class="sel-meta">
+        <span id="sel-name" class="sel-name">PAPA</span>
+        <span id="sel-act" class="sel-act">RELAXING AT HOME</span>
+      </div>
+    </div>
+
+    <nav id="hud-dock" class="cozy-panel" aria-label="Main Navigation">
+      <button data-tab="family" class="dock-btn">
+        <svg class="px-ico" viewBox="0 0 12 12"><rect x="4" y="1" width="4" height="4" fill="#4a3222"/><rect x="2" y="6" width="8" height="5" fill="#3e73b0"/></svg>
+        <span>FAMILY</span>
+      </button>
+      <button data-tab="needs" class="dock-btn">
+        <svg class="px-ico" viewBox="0 0 12 12"><rect x="2" y="2" width="3" height="3" fill="#d9534f"/><rect x="7" y="2" width="3" height="3" fill="#d9534f"/><rect x="1" y="4" width="10" height="3" fill="#d9534f"/><rect x="3" y="7" width="6" height="2" fill="#d9534f"/><rect x="5" y="9" width="2" height="2" fill="#d9534f"/></svg>
+        <span>NEEDS</span>
+      </button>
+      <button data-tab="activities" class="dock-btn">
+        <svg class="px-ico" viewBox="0 0 12 12"><rect x="5" y="1" width="2" height="10" fill="#e8b343"/><rect x="1" y="5" width="10" height="2" fill="#e8b343"/><rect x="3" y="3" width="6" height="6" fill="#f7d354"/></svg>
+        <span>ACTIVITIES</span>
+      </button>
+      <button data-tab="inventory" class="dock-btn">
+        <svg class="px-ico" viewBox="0 0 12 12"><rect x="2" y="3" width="8" height="7" fill="#8f5d32"/><rect x="1" y="2" width="10" height="3" fill="#b87e4d"/><rect x="5" y="5" width="2" height="2" fill="#f7d354"/></svg>
+        <span>INVENTORY</span>
+      </button>
+      <button data-tab="settings" class="dock-btn">
+        <svg class="px-ico" viewBox="0 0 12 12"><rect x="4" y="1" width="4" height="10" fill="#555b66"/><rect x="1" y="4" width="10" height="4" fill="#555b66"/><rect x="4" y="4" width="4" height="4" fill="#f6eedc"/></svg>
+        <span>SETTINGS</span>
+      </button>
+    </nav>
+
+    <div id="zone-badge" class="cozy-panel">GARDEN YARD</div>
+
+    <aside id="side-drawer" class="cozy-panel hidden">
+      <div class="drawer-head">
+        <strong id="drawer-title">FAMILY</strong>
+        <button id="btn-close-drawer" class="ui-btn icon-btn">✕</button>
+      </div>
+      <div id="drawer-body"></div>
+    </aside>
+
+    <div id="dev-bar" class="cozy-panel hidden">
+      <span class="dev-tag">DEV</span>
+      <span id="phase-badge" class="stat-pill" style="color:#241812">P4 (70×50)</span>
+      <div id="phase-controls" class="hud-section">
+        <button data-phase="1" class="ui-btn">P1</button>
+        <button data-phase="2" class="ui-btn">P2</button>
+        <button data-phase="3" class="ui-btn">P3</button>
+        <button data-phase="4" class="ui-btn active">P4</button>
+      </div>
+      <button id="btn-debug" class="ui-btn">GRID</button>
+      <button id="btn-validator" class="ui-btn">AUDIT</button>
+    </div>
+
+    <aside id="validator-drawer" class="cozy-panel hidden">
+      <div class="drawer-head">
+        <strong>MAP VALIDATOR AUDIT</strong>
+        <button id="btn-close-validator" class="ui-btn icon-btn">✕</button>
+      </div>
+      <div id="validator-summary"></div>
+      <ul id="validator-list"></ul>
+    </aside>
+
+    <div id="toast-box"></div>
+    <input type="file" id="import-file-input" accept=".json" class="hidden" />
+  </div>
+
+  <script>
+  (() => {
+    'use strict';
+
+    // Core simulation constants, RM economy rates, and bilingual lines
+    const TILE = 16;
+    const SAVE_KEY = 'rumah_kita_save_v1';
+    const DAYS = ['MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT', 'SUN'];
+
+    const PHASE_ECONOMY = {
+      1: { name: 'Starter Studio',      papaSal: 2400, mamaSal: 2000, bills: 1650, upgradeCost: 0,     nextCost: 5500 },
+      2: { name: 'Family Expansion',    papaSal: 3300, mamaSal: 2700, bills: 2500, upgradeCost: 5500,  nextCost: 14000 },
+      3: { name: 'Growing Family',      papaSal: 4400, mamaSal: 3500, bills: 3450, upgradeCost: 14000, nextCost: 30000 },
+      4: { name: 'Complete Dream Home', papaSal: 6000, mamaSal: 4600, bills: 4700, upgradeCost: 30000, nextCost: 0 }
+    };
+
+    const BILINGUAL_LINES = {
+      social:  ['HOW IS EVERYONE?', 'ASSALAMUALAIKUM!', 'JOM LEPAK!', 'SO COZY AT HOME.'],
+      eat:     ['JOM MAKAN!', 'SEDAPNYA LAUK!', 'FAMILY MEAL TIME!', 'ALHAMDULILLAH!'],
+      play:    ['JOM MAIN!', 'WHEEE! MY TURN!', 'FUN PLAYTIME!', 'BEST PLAYROOM!'],
+      work:    ['FOCUS ON WORK.', 'FINISHING REPORT!', 'OFF TO WORK!', 'PRODUCTIVE DAY!'],
+      swim:    ['REFRESHING POOL!', 'SPLASH! SWIM!', 'SEJUKNYA AIR!'],
+      visitor: ['ASSALAMUALAIKUM!', 'RINDUNYA CUCU!', 'JOM BBQ BERSAMA!', 'SERONOK DATANG!'],
+      pet:     ['MEOW~ PURR!', 'BAWK BAWK!', 'KWEK KWEK!', '*HAPPY WADDLE*']
+    };
+
+    // 14-entity cast: 4 core household members, 7 weekend visitors, and 3 pets
+    const CAST_DEFS = [
+      { id: 'papa', name: 'Papa', role: 'parent', species: 'human', desc: 'IT Executive (34)', minPhase: 1, size: 'adult',
+        skin: '#e8b996', hair: '#2b2019', shirt: '#4c7fb0', pants: '#3b4452', glasses: true,
+        home: { 1: [9, 8], 2: [12, 9], 3: [18, 12], 4: [20, 18] } },
+      { id: 'mama', name: 'Mama', role: 'parent', species: 'human', desc: 'Admin Officer (31)', minPhase: 1, size: 'adult',
+        skin: '#ecc1a1', hair: '#2b2019', shirt: '#e08ca4', pants: '#735666', hijab: true, hijabCol: '#f2b8c9',
+        home: { 1: [12, 8], 2: [15, 9], 3: [22, 12], 4: [28, 10] } },
+      { id: 'isaac', name: 'Isaac', role: 'child', species: 'human', desc: 'Older Son', minPhase: 2, size: 'child',
+        skin: '#ecc1a1', hair: '#2e221b', shirt: '#5fa86c', pants: '#45596e',
+        home: { 2: [8, 8], 3: [10, 18], 4: [28, 30] } },
+      { id: 'hayyan', name: 'Hayyan', role: 'child', species: 'human', desc: 'Younger Son', minPhase: 3, size: 'small_child',
+        skin: '#ecc1a1', hair: '#382920', shirt: '#eb9d4b', pants: '#4f5d70',
+        home: { 3: [14, 18], 4: [30, 29] } },
+      { id: 'atok', name: 'Atok', role: 'visitor', species: 'human', desc: "Papa's Mother (55)", minPhase: 4, size: 'adult',
+        skin: '#e3b391', hair: '#8c8a88', shirt: '#9c7eb8', pants: '#5c4c6e', hijab: true, hijabCol: '#c4aed9',
+        home: { 4: [28, 22] } },
+      { id: 'atok_bas', name: 'Atok Bas', role: 'visitor', species: 'human', desc: "Papa's Father (57)", minPhase: 4, size: 'adult',
+        skin: '#dca886', hair: '#8a8885', shirt: '#6c8c68', pants: '#4a453c',
+        home: { 4: [44, 21] } },
+      { id: 'tokpa', name: 'TokPa', role: 'visitor', species: 'human', desc: "Mama's Father (65)", minPhase: 4, size: 'adult',
+        skin: '#d9a482', hair: '#b8b6b2', shirt: '#7a8a9e', pants: '#45484f', kopiah: true,
+        home: { 4: [48, 21] } },
+      { id: 'tokma', name: 'Tokma', role: 'visitor', species: 'human', desc: "Mama's Mother (63)", minPhase: 4, size: 'adult',
+        skin: '#e3b391', hair: '#b0aeaa', shirt: '#6ba398', pants: '#4c6661', hijab: true, hijabCol: '#a6cfc7',
+        home: { 4: [26, 7] } },
+      { id: 'mummy_ngah', name: 'Mummy Ngah', role: 'visitor', species: 'human', desc: 'Aunt (31)', minPhase: 4, size: 'adult',
+        skin: '#ecc1a1', hair: '#2b2019', shirt: '#d9886a', pants: '#6e4e44', hijab: true, hijabCol: '#f0b8a3',
+        home: { 4: [30, 8] } },
+      { id: 'zaef', name: 'Zaef', role: 'visitor', species: 'human', desc: 'Cousin Boy (7)', minPhase: 4, size: 'child',
+        skin: '#e8b996', hair: '#2b2019', shirt: '#5b9bd5', pants: '#3f5066',
+        home: { 4: [48, 9] } },
+      { id: 'alina', name: 'Alina', role: 'visitor', species: 'human', desc: 'Cousin Girl (5)', minPhase: 4, size: 'small_child',
+        skin: '#ecc1a1', hair: '#2e221b', shirt: '#e67e96', pants: '#734c5b', pigtails: true,
+        home: { 4: [45, 9] } },
+      { id: 'tamtam', name: 'Tamtam', role: 'pet', species: 'cat', desc: 'Family Cat (2yo)', minPhase: 3,
+        fur: '#e39e54', accent: '#fff4e0',
+        home: { 3: [43, 22], 4: [43, 35] } },
+      { id: 'ciken', name: 'Ciken', role: 'pet', species: 'chicken', desc: 'Backyard Chicken (1yo)', minPhase: 4,
+        fur: '#fffaf0', accent: '#d9534f',
+        home: { 4: [50, 35] } },
+      { id: 'kwek_kwek', name: 'Kwek Kwek', role: 'pet', species: 'duck', desc: 'Pond Duck (1yo)', minPhase: 4,
+        fur: '#ffffff', accent: '#f29f38',
+        home: { 4: [55, 37] } }
+    ];
+
+    function px(ctx, x, y, w, h, col) {
+      ctx.fillStyle = col;
+      ctx.fillRect(Math.round(x), Math.round(y), Math.round(w), Math.round(h));
+    }
+
+    function rpx(ctx, x, y, w, h, col) {
+      const rx = Math.round(x), ry = Math.round(y), rw = Math.round(w), rh = Math.round(h);
+      ctx.fillStyle = col;
+      if (rw >= 4 && rh >= 4) {
+        ctx.fillRect(rx + 1, ry, rw - 2, rh);
+        ctx.fillRect(rx, ry + 1, rw, rh - 2);
+      } else {
+        ctx.fillRect(rx, ry, rw, rh);
+      }
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const box = document.getElementById('toast-box');
+      if (!box) return;
+      box.textContent = msg;
+      box.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => box.classList.remove('show'), 2600);
+    }
+
+    // Phase 1-4 room, outdoor zone, furniture, and 1-to-1 activity slot blueprints
+    function buildPhaseMap(phase) {
+      if (phase === 1) {
+        return {
+          phase: 1, width: 26, height: 22,
+          gateTile: { x: 12, y: 20 },
+          rooms: [
+            { id: 'Z01_STUDIO_P1', name: 'Starter Studio', x: 4, y: 4, w: 14, h: 11, floor: 'wood_warm', wallCol: '#f5ebd8',
+              rug: { x: 11, y: 11, w: 5, h: 3, c1: '#c98879', c2: '#e3b5a8' } },
+            { id: 'Z02_BATH_P1', name: 'Bathroom', x: 19, y: 4, w: 4, h: 7, floor: 'tile_bath', wallCol: '#dcecf5' }
+          ],
+          doorways: [
+            { x: 18, y: 7, w: 1, h: 2, type: 'interior' },
+            { x: 11, y: 15, w: 2, h: 1, type: 'front' }
+          ],
+          paths: [{ x: 11, y: 16, w: 2, h: 5, kind: 'path' }],
+          outdoorZones: [],
+          pond: null,
+          furniture: [
+            { id: 'F_BED_P1', kind: 'bed', x: 5, y: 4, w: 3, h: 3, color: '#4d7cb0' },
+            { id: 'F_FRIDGE_P1', kind: 'fridge', x: 10, y: 4, w: 2, h: 2 },
+            { id: 'F_STOVE_P1', kind: 'stove', x: 12, y: 4, w: 2, h: 2 },
+            { id: 'F_SINK_P1', kind: 'sink', x: 14, y: 4, w: 2, h: 2 },
+            { id: 'F_DINING_P1', kind: 'dining_table', x: 11, y: 8, w: 3, h: 2 },
+            { id: 'F_SOFA_P1', kind: 'sofa', x: 12, y: 12, w: 3, h: 2 },
+            { id: 'F_SHOWER_P1', kind: 'shower', x: 19, y: 4, w: 2, h: 3 },
+            { id: 'F_TOILET_P1', kind: 'toilet', x: 21, y: 9, w: 1, h: 2 }
+          ],
+          trees: [{ x: 2, y: 16, kind: 'oak' }, { x: 22, y: 15, kind: 'fruit' }],
+          lamps: [{ x: 10, y: 19 }, { x: 14, y: 19 }],
+          activitySlots: [
+            { id: 'sleep_papa', objId: 'F_BED_P1', roles: ['papa'], approach: [8, 6], target: [6, 5.5], facing: 'S', state: 'sleep', need: 'energy' },
+            { id: 'sleep_mama', objId: 'F_BED_P1', roles: ['mama'], approach: [8, 5], target: [7, 5.5], facing: 'S', state: 'sleep', need: 'energy' },
+            { id: 'eat_1', objId: 'F_DINING_P1', roles: ['human'], approach: [11, 7], target: [11.5, 7.65], facing: 'S', state: 'eat', need: 'hunger' },
+            { id: 'eat_2', objId: 'F_DINING_P1', roles: ['human'], approach: [13, 7], target: [13.5, 7.65], facing: 'S', state: 'eat', need: 'hunger' },
+            { id: 'cook_1', objId: 'F_STOVE_P1', roles: ['human'], approach: [12, 6], target: [12.5, 6.2], facing: 'N', state: 'cook', need: 'hunger' },
+            { id: 'sofa_1', objId: 'F_SOFA_P1', roles: ['human'], approach: [12, 11], target: [12.8, 12.6], facing: 'N', state: 'sit', need: 'fun' },
+            { id: 'sofa_2', objId: 'F_SOFA_P1', roles: ['human'], approach: [14, 11], target: [14.2, 12.6], facing: 'N', state: 'sit', need: 'social' },
+            { id: 'bath_1', objId: 'F_SHOWER_P1', roles: ['human'], approach: [21, 5], target: [20, 5.5], facing: 'W', state: 'idle', need: 'energy' }
+          ]
+        };
+      }
+
+      if (phase === 2) {
+        return {
+          phase: 2, width: 38, height: 30,
+          gateTile: { x: 18, y: 28 },
+          rooms: [
+            { id: 'Z01_MASTER_P2', name: 'Master Bedroom', x: 4, y: 4, w: 12, h: 9, floor: 'wood_oak', wallCol: '#f5ebd8',
+              rug: { x: 6, y: 8, w: 5, h: 3, c1: '#d4a399', c2: '#ebd0c9' } },
+            { id: 'Z02_BATH_P2', name: 'Bathroom', x: 4, y: 14, w: 7, h: 7, floor: 'tile_bath', wallCol: '#dcecf5' },
+            { id: 'Z05_KITCHEN_P2', name: 'Kitchen & Dining', x: 17, y: 4, w: 14, h: 9, floor: 'tile_cream', wallCol: '#f7f0df' },
+            { id: 'Z06_LIVING_P2', name: 'Living Room', x: 12, y: 14, w: 19, h: 7, floor: 'wood_warm', wallCol: '#f5ebd8',
+              rug: { x: 18, y: 16, w: 7, h: 4, c1: '#c98879', c2: '#e3b5a8' } }
+          ],
+          doorways: [
+            { x: 16, y: 8, w: 1, h: 2, type: 'interior' },
+            { x: 11, y: 17, w: 1, h: 2, type: 'interior' },
+            { x: 22, y: 13, w: 2, h: 1, type: 'interior' },
+            { x: 17, y: 21, w: 2, h: 1, type: 'front' }
+          ],
+          paths: [
+            { x: 16, y: 22, w: 4, h: 7, kind: 'driveway' },
+            { x: 11, y: 23, w: 5, h: 5, kind: 'driveway' }
+          ],
+          outdoorZones: [{ id: 'Z_PORCH_P2', name: 'Front Porch', kind: 'deck', x: 15, y: 22, w: 6, h: 2 }],
+          pond: null,
+          furniture: [
+            { id: 'F_BED_P2', kind: 'bed', x: 6, y: 4, w: 3, h: 3, color: '#4d7cb0' },
+            { id: 'F_CRIB_P2', kind: 'crib', x: 11, y: 4, w: 2, h: 2 },
+            { id: 'F_WARDROBE_P2', kind: 'wardrobe', x: 13, y: 4, w: 2, h: 2 },
+            { id: 'F_SHOWER_P2', kind: 'shower', x: 4, y: 14, w: 2, h: 3 },
+            { id: 'F_TOILET_P2', kind: 'toilet', x: 4, y: 18, w: 1, h: 2 },
+            { id: 'F_FRIDGE_P2', kind: 'fridge', x: 18, y: 4, w: 2, h: 2 },
+            { id: 'F_STOVE_P2', kind: 'stove', x: 21, y: 4, w: 2, h: 2 },
+            { id: 'F_SINK_P2', kind: 'sink', x: 23, y: 4, w: 2, h: 2 },
+            { id: 'F_DINING_P2', kind: 'dining_table', x: 22, y: 8, w: 4, h: 3 },
+            { id: 'F_TV_P2', kind: 'tv', x: 19, y: 14, w: 4, h: 2 },
+            { id: 'F_SOFA_P2', kind: 'sofa', x: 19, y: 18, w: 4, h: 2 },
+            { id: 'F_CAR_P2', kind: 'car', x: 12, y: 23, w: 3, h: 4 }
+          ],
+          trees: [{ x: 2, y: 6, kind: 'fruit' }, { x: 33, y: 8, kind: 'oak' }, { x: 33, y: 22, kind: 'cypress' }],
+          lamps: [{ x: 15, y: 27 }, { x: 20, y: 27 }],
+          activitySlots: [
+            { id: 'sleep_papa', objId: 'F_BED_P2', roles: ['papa'], approach: [5, 6], target: [6.5, 5.5], facing: 'S', state: 'sleep', need: 'energy' },
+            { id: 'sleep_mama', objId: 'F_BED_P2', roles: ['mama'], approach: [9, 6], target: [8.2, 5.5], facing: 'S', state: 'sleep', need: 'energy' },
+            { id: 'sleep_isaac', objId: 'F_CRIB_P2', roles: ['isaac'], approach: [11, 6], target: [12, 5.2], facing: 'S', state: 'sleep', need: 'energy' },
+            { id: 'eat_1', objId: 'F_DINING_P2', roles: ['human'], approach: [22, 7], target: [22.8, 7.65], facing: 'S', state: 'eat', need: 'hunger' },
+            { id: 'eat_2', objId: 'F_DINING_P2', roles: ['human'], approach: [24, 7], target: [24.8, 7.65], facing: 'S', state: 'eat', need: 'hunger' },
+            { id: 'cook_1', objId: 'F_STOVE_P2', roles: ['human'], approach: [21, 6], target: [21.8, 6.2], facing: 'N', state: 'cook', need: 'hunger' },
+            { id: 'sofa_1', objId: 'F_SOFA_P2', roles: ['human'], approach: [20, 17], target: [20.2, 18.8], facing: 'N', state: 'sit', need: 'fun' },
+            { id: 'sofa_2', objId: 'F_SOFA_P2', roles: ['human'], approach: [22, 17], target: [22, 18.8], facing: 'N', state: 'sit', need: 'social' }
+          ]
+        };
+      }
+
+      if (phase === 3) {
+        return {
+          phase: 3, width: 52, height: 38,
+          gateTile: { x: 19, y: 36 },
+          rooms: [
+            { id: 'Z01_MASTER_P3', name: 'Master Bedroom', x: 4, y: 4, w: 13, h: 9, floor: 'wood_oak', wallCol: '#f5ebd8',
+              rug: { x: 6, y: 8, w: 6, h: 3, c1: '#d4a399', c2: '#ebd0c9' } },
+            { id: 'Z02_BATH_P3', name: 'Bathroom', x: 4, y: 14, w: 7, h: 7, floor: 'tile_bath', wallCol: '#dcecf5' },
+            { id: 'Z04_KIDS_P3', name: "Kids' Bedroom", x: 4, y: 22, w: 13, h: 8, floor: 'wood_light', wallCol: '#e8f1fa',
+              rug: { x: 7, y: 26, w: 6, h: 3, c1: '#8ab4d9', c2: '#b8d7f2' } },
+            { id: 'Z08_HALL_P3', name: 'Hallway', x: 18, y: 4, w: 3, h: 26, floor: 'wood_warm', wallCol: '#f5ebd8' },
+            { id: 'Z05_KITCHEN_P3', name: 'Kitchen & Dining', x: 22, y: 4, w: 13, h: 11, floor: 'tile_cream', wallCol: '#f7f0df' },
+            { id: 'Z06_LIVING_P3', name: 'Living Room', x: 22, y: 16, w: 13, h: 14, floor: 'wood_oak', wallCol: '#f5ebd8',
+              rug: { x: 24, y: 19, w: 9, h: 6, c1: '#c98879', c2: '#e3b5a8' } }
+          ],
+          doorways: [
+            { x: 17, y: 8, w: 1, h: 2, type: 'interior' },
+            { x: 11, y: 17, w: 7, h: 2, type: 'interior' },
+            { x: 17, y: 25, w: 1, h: 2, type: 'interior' },
+            { x: 21, y: 8, w: 1, h: 2, type: 'interior' },
+            { x: 21, y: 20, w: 1, h: 2, type: 'interior' },
+            { x: 18, y: 30, w: 3, h: 1, type: 'front' }
+          ],
+          paths: [
+            { x: 17, y: 31, w: 5, h: 6, kind: 'driveway' },
+            { x: 12, y: 31, w: 5, h: 5, kind: 'driveway' },
+            { x: 36, y: 14, w: 12, h: 2, kind: 'path' }
+          ],
+          outdoorZones: [{ id: 'Z09_PLAY_P3', name: 'Playground', kind: 'sand', x: 38, y: 4, w: 11, h: 9 }],
+          pond: null,
+          furniture: [
+            { id: 'F_BED_P3', kind: 'bed', x: 6, y: 4, w: 3, h: 3, color: '#4d7cb0' },
+            { id: 'F_WARDROBE_P3', kind: 'wardrobe', x: 12, y: 4, w: 3, h: 2 },
+            { id: 'F_SHOWER_P3', kind: 'shower', x: 4, y: 14, w: 2, h: 3 },
+            { id: 'F_TOILET_P3', kind: 'toilet', x: 4, y: 18, w: 1, h: 2 },
+            { id: 'F_KBED1_P3', kind: 'bed', x: 5, y: 22, w: 2, h: 3, color: '#6ba873' },
+            { id: 'F_KBED2_P3', kind: 'bed', x: 10, y: 22, w: 2, h: 3, color: '#e8a854' },
+            { id: 'F_FRIDGE_P3', kind: 'fridge', x: 23, y: 4, w: 2, h: 2 },
+            { id: 'F_STOVE_P3', kind: 'stove', x: 26, y: 4, w: 2, h: 2 },
+            { id: 'F_SINK_P3', kind: 'sink', x: 28, y: 4, w: 2, h: 2 },
+            { id: 'F_DINING_P3', kind: 'dining_table', x: 26, y: 9, w: 4, h: 3 },
+            { id: 'F_TV_P3', kind: 'tv', x: 26, y: 16, w: 4, h: 2 },
+            { id: 'F_SOFA_P3', kind: 'sofa', x: 26, y: 21, w: 4, h: 2 },
+            { id: 'F_SLIDE_P3', kind: 'slide', x: 39, y: 5, w: 3, h: 2 },
+            { id: 'F_SWING_P3', kind: 'swing', x: 44, y: 5, w: 4, h: 2 },
+            { id: 'F_CAT_P3', kind: 'cat_house', x: 41, y: 20, w: 2, h: 2 },
+            { id: 'F_CAR_P3', kind: 'car', x: 13, y: 31, w: 3, h: 4 }
+          ],
+          trees: [{ x: 2, y: 5, kind: 'fruit' }, { x: 2, y: 26, kind: 'oak' }, { x: 47, y: 28, kind: 'cypress' }],
+          lamps: [{ x: 16, y: 35 }, { x: 22, y: 35 }],
+          activitySlots: [
+            { id: 'sleep_papa', objId: 'F_BED_P3', roles: ['papa'], approach: [5, 6], target: [6.5, 5.5], facing: 'S', state: 'sleep', need: 'energy' },
+            { id: 'sleep_mama', objId: 'F_BED_P3', roles: ['mama'], approach: [9, 6], target: [8.2, 5.5], facing: 'S', state: 'sleep', need: 'energy' },
+            { id: 'sleep_isaac', objId: 'F_KBED1_P3', roles: ['isaac'], approach: [7, 24], target: [6, 23.5], facing: 'S', state: 'sleep', need: 'energy' },
+            { id: 'sleep_hayyan', objId: 'F_KBED2_P3', roles: ['hayyan'], approach: [9, 24], target: [11, 23.5], facing: 'S', state: 'sleep', need: 'energy' },
+            { id: 'eat_1', objId: 'F_DINING_P3', roles: ['human'], approach: [26, 8], target: [26.8, 8.65], facing: 'S', state: 'eat', need: 'hunger' },
+            { id: 'eat_2', objId: 'F_DINING_P3', roles: ['human'], approach: [28, 8], target: [28.8, 8.65], facing: 'S', state: 'eat', need: 'hunger' },
+            { id: 'sofa_1', objId: 'F_SOFA_P3', roles: ['human'], approach: [27, 20], target: [27.3, 21.8], facing: 'N', state: 'sit', need: 'fun' },
+            { id: 'sofa_2', objId: 'F_SOFA_P3', roles: ['human'], approach: [29, 20], target: [28.8, 21.8], facing: 'N', state: 'sit', need: 'social' },
+            { id: 'swing_1', objId: 'F_SWING_P3', roles: ['isaac', 'hayyan'], approach: [45, 7], target: [45.2, 6.4], facing: 'S', state: 'sit', need: 'fun' },
+            { id: 'cat_nap', objId: 'F_CAT_P3', roles: ['tamtam'], approach: [41, 22], target: [42, 21.6], facing: 'S', state: 'sleep', need: 'energy' }
+          ]
+        };
+      }
+
+      return {
+        phase: 4, width: 70, height: 50,
+        gateTile: { x: 20, y: 48 },
+        rooms: [
+          { id: 'Z01_MASTER',   name: 'Master Bedroom',   x: 4,  y: 4,  w: 14, h: 9,  floor: 'wood_oak',   wallCol: '#f5ebd8',
+            rug: { x: 6, y: 8, w: 6, h: 4, c1: '#d4a399', c2: '#ebd0c9' } },
+          { id: 'Z02_BATH',     name: 'Bathroom',         x: 4,  y: 15, w: 7,  h: 7,  floor: 'tile_bath',  wallCol: '#dcecf5' },
+          { id: 'Z03_OFFICE',   name: 'WFH Office',       x: 12, y: 15, w: 6,  h: 7,  floor: 'wood_light', wallCol: '#ebefe8',
+            rug: { x: 13, y: 18, w: 4, h: 3, c1: '#95b09c', c2: '#bdd4c3' } },
+          { id: 'Z04_KIDS_BED', name: "Kids' Bedroom",    x: 4,  y: 23, w: 14, h: 10, floor: 'wood_light', wallCol: '#e8f1fa',
+            rug: { x: 7, y: 28, w: 6, h: 3, c1: '#8ab4d9', c2: '#b8d7f2' } },
+          { id: 'Z08_HALL',     name: 'Main Hallway',     x: 19, y: 4,  w: 3,  h: 29, floor: 'wood_warm',  wallCol: '#f5ebd8' },
+          { id: 'Z05_KITCHEN',  name: 'Kitchen & Dining', x: 23, y: 4,  w: 13, h: 10, floor: 'tile_cream', wallCol: '#f7f0df' },
+          { id: 'Z06_LIVING',   name: 'Living Room',      x: 23, y: 16, w: 13, h: 9,  floor: 'wood_oak',   wallCol: '#f5ebd8',
+            rug: { x: 25, y: 18, w: 8, h: 6, c1: '#c98879', c2: '#e3b5a8' } },
+          { id: 'Z07_PLAYROOM', name: 'Playroom',         x: 23, y: 26, w: 13, h: 7,  floor: 'wood_warm',  wallCol: '#f7edd2' }
+        ],
+        doorways: [
+          { x: 18, y: 8,  w: 1, h: 2, type: 'interior' },
+          { x: 11, y: 18, w: 1, h: 2, type: 'interior' },
+          { x: 18, y: 18, w: 1, h: 2, type: 'interior' },
+          { x: 18, y: 27, w: 1, h: 2, type: 'interior' },
+          { x: 22, y: 8,  w: 1, h: 2, type: 'interior' },
+          { x: 22, y: 19, w: 1, h: 2, type: 'interior' },
+          { x: 22, y: 29, w: 1, h: 2, type: 'interior' },
+          { x: 36, y: 19, w: 1, h: 2, type: 'interior' },
+          { x: 19, y: 33, w: 3, h: 1, type: 'front' }
+        ],
+        paths: [
+          { x: 18, y: 34, w: 5, h: 15, kind: 'driveway' },
+          { x: 14, y: 37, w: 4, h: 7,  kind: 'driveway' },
+          { x: 23, y: 39, w: 16, h: 2, kind: 'path' },
+          { x: 37, y: 15, w: 2, h: 26, kind: 'path' },
+          { x: 39, y: 15, w: 15, h: 2, kind: 'path' },
+          { x: 39, y: 28, w: 14, h: 2, kind: 'path' }
+        ],
+        outdoorZones: [
+          { id: 'Z09_PLAYGROUND', name: 'Playground',     kind: 'sand',       x: 41, y: 4,  w: 12, h: 10 },
+          { id: 'Z10_POOL_DECK',  name: 'Pool Deck',      kind: 'deck_stone', x: 54, y: 4,  w: 11, h: 11 },
+          { id: 'Z10_POOL',       name: 'Swimming Pool',  kind: 'pool',       x: 56, y: 6,  w: 7,  h: 8  },
+          { id: 'Z11_BBQ',        name: 'BBQ Patio',      kind: 'deck',       x: 41, y: 17, w: 12, h: 10 },
+          { id: 'Z13_PORCH',      name: 'Front Porch',    kind: 'deck',       x: 15, y: 34, w: 3,  h: 2  }
+        ],
+        pond: { id: 'Z12_POND', name: 'Duck Pond', x: 56, y: 35, w: 6, h: 5 },
+        furniture: [
+          { id: 'F_MASTER_BED', kind: 'bed',      x: 6,  y: 4,  w: 3, h: 3, color: '#4d7cb0' },
+          { id: 'F_WARDROBE',   kind: 'wardrobe', x: 13, y: 4,  w: 3, h: 2 },
+          { id: 'F_DRESSER',    kind: 'dresser',  x: 4,  y: 9,  w: 2, h: 2 },
+          { id: 'F_SHOWER',     kind: 'shower',   x: 4,  y: 15, w: 2, h: 3 },
+          { id: 'F_BASIN',      kind: 'sink',     x: 8,  y: 15, w: 2, h: 2 },
+          { id: 'F_TOILET',     kind: 'toilet',   x: 4,  y: 19, w: 1, h: 2 },
+          { id: 'F_DESK',       kind: 'desk',     x: 13, y: 15, w: 3, h: 2 },
+          { id: 'F_OFF_BOOK',   kind: 'bookshelf',x: 16, y: 15, w: 2, h: 2 },
+          { id: 'F_KIDS_BED_1', kind: 'bed',      x: 5,  y: 24, w: 2, h: 3, color: '#6ba873' },
+          { id: 'F_KIDS_BED_2', kind: 'bed',      x: 10, y: 24, w: 2, h: 3, color: '#e8a854' },
+          { id: 'F_KIDS_DRESS', kind: 'dresser',  x: 14, y: 24, w: 3, h: 2 },
+          { id: 'F_KIDS_DESK',  kind: 'desk',     x: 5,  y: 30, w: 3, h: 2 },
+          { id: 'F_FRIDGE',     kind: 'fridge',   x: 24, y: 4,  w: 2, h: 2 },
+          { id: 'F_COUNTER',    kind: 'counter',  x: 26, y: 4,  w: 2, h: 2 },
+          { id: 'F_STOVE',      kind: 'stove',    x: 28, y: 4,  w: 2, h: 2 },
+          { id: 'F_SINK',       kind: 'sink',     x: 30, y: 4,  w: 2, h: 2 },
+          { id: 'F_DINING',     kind: 'dining_table', x: 27, y: 9, w: 4, h: 3 },
+          { id: 'F_TV',         kind: 'tv',       x: 27, y: 16, w: 4, h: 2 },
+          { id: 'F_CHAIR_L',    kind: 'armchair', x: 25, y: 19, w: 1, h: 2 },
+          { id: 'F_CHAIR_R',    kind: 'armchair', x: 32, y: 19, w: 1, h: 2 },
+          { id: 'F_SOFA',       kind: 'sofa',     x: 27, y: 21, w: 4, h: 2 },
+          { id: 'F_PLAY_BOOK',  kind: 'bookshelf',   x: 24, y: 27, w: 2, h: 2 },
+          { id: 'F_TRAIN',      kind: 'train_track', x: 27, y: 28, w: 4, h: 3 },
+          { id: 'F_SLIDE',      kind: 'slide',        x: 42, y: 5,  w: 3, h: 2 },
+          { id: 'F_SWING',      kind: 'swing',        x: 47, y: 5,  w: 4, h: 2 },
+          { id: 'F_BBQ',        kind: 'bbq_grill',    x: 42, y: 18, w: 2, h: 2 },
+          { id: 'F_PICNIC',     kind: 'picnic_table', x: 46, y: 21, w: 4, h: 3 },
+          { id: 'F_CAT_HOUSE',  kind: 'cat_house',    x: 43, y: 31, w: 2, h: 2 },
+          { id: 'F_CHICK_COOP', kind: 'chicken_coop', x: 49, y: 31, w: 3, h: 2 },
+          { id: 'F_CAR',        kind: 'car',          x: 14, y: 39, w: 3, h: 4 }
+        ],
+        trees: [
+          { x: 1,  y: 4,  kind: 'fruit' },   { x: 1,  y: 21, kind: 'fruit' },
+          { x: 2,  y: 41, kind: 'oak' },     { x: 6,  y: 43, kind: 'cypress' },
+          { x: 33, y: 42, kind: 'fruit' },   { x: 66, y: 3,  kind: 'oak' },
+          { x: 66, y: 19, kind: 'fruit' },   { x: 66, y: 38, kind: 'oak' },
+          { x: 64, y: 44, kind: 'cypress' }
+        ],
+        lamps: [
+          { x: 39, y: 16 }, { x: 39, y: 24 }, { x: 23, y: 35 }, { x: 17, y: 47 }
+        ],
+        activitySlots: [
+          { id: 'sleep_papa',   objId: 'F_MASTER_BED', roles: ['papa'],   approach: [5, 7],  target: [6.7, 5.6],  facing: 'S', state: 'sleep', need: 'energy' },
+          { id: 'sleep_mama',   objId: 'F_MASTER_BED', roles: ['mama'],   approach: [9, 6],  target: [8.3, 5.6],  facing: 'S', state: 'sleep', need: 'energy' },
+          { id: 'sleep_isaac',  objId: 'F_KIDS_BED_1', roles: ['isaac'],  approach: [7, 25], target: [6.0, 25.5], facing: 'S', state: 'sleep', need: 'energy' },
+          { id: 'sleep_hayyan', objId: 'F_KIDS_BED_2', roles: ['hayyan'], approach: [9, 25], target: [11.0, 25.5],facing: 'S', state: 'sleep', need: 'energy' },
+          { id: 'wfh_papa',     objId: 'F_DESK',       roles: ['papa'],   approach: [14, 18],target: [14.5, 17.6],facing: 'N', state: 'work',  need: 'fun' },
+          { id: 'study_kids',   objId: 'F_KIDS_DESK',  roles: ['isaac', 'hayyan'], approach: [6, 29], target: [6.5, 29.6], facing: 'S', state: 'work', need: 'fun' },
+          { id: 'shower_1',     objId: 'F_SHOWER',     roles: ['human'],  approach: [6, 16], target: [5.2, 16.5], facing: 'W', state: 'idle',  need: 'energy' },
+          { id: 'toilet_1',     objId: 'F_TOILET',     roles: ['human'],  approach: [5, 19], target: [4.5, 19.65],facing: 'E', state: 'sit',   need: 'energy' },
           { id: 'cook_stove',   objId: 'F_STOVE',      roles: ['mama', 'tokma', 'papa'], approach: [28, 6], target: [28.6, 6.2], facing: 'N', state: 'cook', need: 'hunger' },
-<!-- ... existing code ... -->
+          { id: 'snack_fridge', objId: 'F_FRIDGE',     roles: ['human'],  approach: [25, 6], target: [25.0, 6.2], facing: 'N', state: 'eat',   need: 'hunger' },
+          { id: 'eat_n1',       objId: 'F_DINING',     roles: ['human'],  approach: [27, 7], target: [27.5, 8.72],facing: 'S', chairIdx: 0, state: 'eat', need: 'hunger' },
+          { id: 'eat_n2',       objId: 'F_DINING',     roles: ['human'],  approach: [28, 7], target: [28.5, 8.72],facing: 'S', chairIdx: 1, state: 'eat', need: 'hunger' },
+          { id: 'eat_n3',       objId: 'F_DINING',     roles: ['human'],  approach: [29, 7], target: [29.5, 8.72],facing: 'S', chairIdx: 2, state: 'eat', need: 'hunger' },
+          { id: 'eat_n4',       objId: 'F_DINING',     roles: ['human'],  approach: [30, 7], target: [30.5, 8.72],facing: 'S', chairIdx: 3, state: 'eat', need: 'hunger' },
+          { id: 'eat_s1',       objId: 'F_DINING',     roles: ['human'],  approach: [27, 13],target: [27.5, 12.55],facing:'N', chairIdx: 4, state: 'eat', need: 'hunger' },
+          { id: 'eat_s2',       objId: 'F_DINING',     roles: ['human'],  approach: [28, 13],target: [28.5, 12.55],facing:'N', chairIdx: 5, state: 'eat', need: 'hunger' },
+          { id: 'eat_s3',       objId: 'F_DINING',     roles: ['human'],  approach: [29, 13],target: [29.5, 12.55],facing:'N', chairIdx: 6, state: 'eat', need: 'hunger' },
+          { id: 'eat_s4',       objId: 'F_DINING',     roles: ['human'],  approach: [30, 13],target: [30.5, 12.55],facing:'N', chairIdx: 7, state: 'eat', need: 'hunger' },
+          { id: 'sofa_1',       objId: 'F_SOFA',       roles: ['human'],  approach: [27, 23],target: [27.6, 22.0],facing: 'N', state: 'sit',   need: 'social' },
+          { id: 'sofa_2',       objId: 'F_SOFA',       roles: ['human'],  approach: [29, 23],target: [29.0, 22.0],facing: 'N', state: 'sit',   need: 'fun' },
+          { id: 'sofa_3',       objId: 'F_SOFA',       roles: ['human'],  approach: [30, 23],target: [30.3, 22.0],facing: 'N', state: 'sit',   need: 'social' },
+          { id: 'chair_l',      objId: 'F_CHAIR_L',    roles: ['human'],  approach: [26, 20],target: [25.6, 20.2],facing: 'E', state: 'sit',   need: 'social' },
+          { id: 'chair_r',      objId: 'F_CHAIR_R',    roles: ['human'],  approach: [31, 20],target: [32.4, 20.2],facing: 'W', state: 'sit',   need: 'fun' },
+          { id: 'train_1',      objId: 'F_TRAIN',      roles: ['isaac', 'hayyan', 'zaef', 'alina'], approach: [26, 29], target: [26.5, 29.5], facing: 'E', state: 'play', need: 'fun' },
+          { id: 'train_2',      objId: 'F_TRAIN',      roles: ['isaac', 'hayyan', 'zaef', 'alina'], approach: [31, 29], target: [31.3, 29.5], facing: 'W', state: 'play', need: 'fun' },
+          { id: 'slide_1',      objId: 'F_SLIDE',      roles: ['isaac', 'hayyan', 'zaef', 'alina'], approach: [42, 7],  target: [43.5, 7.2],  facing: 'E', state: 'play', need: 'fun' },
           { id: 'swing_1',      objId: 'F_SWING',      roles: ['isaac', 'hayyan', 'zaef', 'alina'], approach: [48, 7],  target: [48.1, 6.42], facing: 'S', swingIdx: 0, state: 'sit', need: 'fun' },
           { id: 'swing_2',      objId: 'F_SWING',      roles: ['isaac', 'hayyan', 'zaef', 'alina'], approach: [50, 7],  target: [49.9, 6.42], facing: 'S', swingIdx: 1, state: 'sit', need: 'fun' },
-          { id: 'swim_1',       objId: 'Z10_POOL',     roles: ['human'],  approach: [55, 8], target: [57.5, 7.6], facing: 'E', state: 'swim',  need: 'fun' },
-          { id: 'swim_2',       objId: 'Z10_POOL',     roles: ['human'],  approach: [55, 8], target: [61.2, 7.6], facing: 'W', state: 'swim',  need: 'fun' },
-          { id: 'swim_3',       objId: 'Z10_POOL',     roles: ['human'],  approach: [55, 9], target: [57.8, 10.2],facing: 'E', state: 'swim',  need: 'fun' },
-          { id: 'swim_4',       objId: 'Z10_POOL',     roles: ['human'],  approach: [55, 9], target: [61.4, 10.2],facing: 'W', state: 'swim',  need: 'fun' },
-          { id: 'swim_5',       objId: 'Z10_POOL',     roles: ['human'],  approach: [55, 10],target: [57.5, 12.6],facing: 'E', state: 'swim',  need: 'fun' },
-          { id: 'swim_6',       objId: 'Z10_POOL',     roles: ['human'],  approach: [55, 10],target: [61.2, 12.6],facing: 'W', state: 'swim',  need: 'fun' },
+          { id: 'swim_1',       objId: 'Z10_POOL',     roles: ['human'],  approach: [55, 8], target: [58.0, 9.0], facing: 'E', state: 'swim',  need: 'fun' },
+          { id: 'swim_2',       objId: 'Z10_POOL',     roles: ['human'],  approach: [55, 9], target: [60.5, 11.5],facing: 'W', state: 'swim',  need: 'fun' },
           { id: 'bbq_chef',     objId: 'F_BBQ',        roles: ['papa', 'tokpa', 'atok_bas'], approach: [42, 20], target: [43.0, 20.2], facing: 'N', state: 'cook', need: 'social' },
-<!-- ... existing code ... -->
+          { id: 'bbq_eat_1',    objId: 'F_PICNIC',     roles: ['human'],  approach: [47, 20],target: [47.5, 20.6],facing: 'S', state: 'eat',   need: 'social' },
+          { id: 'bbq_eat_2',    objId: 'F_PICNIC',     roles: ['human'],  approach: [48, 24],target: [48.5, 24.4],facing: 'N', state: 'eat',   need: 'hunger' },
+          { id: 'cat_nap',      objId: 'F_CAT_HOUSE',  roles: ['tamtam'], approach: [43, 33],target: [44.0, 32.6],facing: 'S', state: 'sleep', need: 'energy' },
+          { id: 'ciken_peck',   objId: 'F_CHICK_COOP', roles: ['ciken'],  approach: [50, 33],target: [50.5, 34.2],facing: 'S', state: 'play',  need: 'fun' },
+          { id: 'duck_swim',    objId: 'Z12_POND',     roles: ['kwek_kwek'], approach: [55, 37], target: [58.5, 37.5], facing: 'E', state: 'swim', need: 'fun' }
+        ]
+      };
+    }
+
+    // Tile collision grid and orthogonal A* / BFS reachability checks
+    class CollisionGrid {
+      constructor(map) {
+        this.w = map.width;
+        this.h = map.height;
+        this.cells = new Uint8Array(this.w * this.h);
+
+        for (let x = 0; x < this.w; x++) {
+          this.set(x, 0, 1);
+          if (Math.abs(x - map.gateTile.x) > 1) this.set(x, this.h - 1, 1);
+        }
+        for (let y = 0; y < this.h; y++) {
+          this.set(0, y, 1);
+          this.set(this.w - 1, y, 1);
+        }
+
+        for (const r of map.rooms) {
+          for (let x = r.x - 1; x <= r.x + r.w; x++) {
+            this.set(x, r.y - 1, 1);
+            this.set(x, r.y + r.h, 1);
+          }
+          for (let y = r.y - 1; y <= r.y + r.h; y++) {
+            this.set(r.x - 1, y, 1);
+            this.set(r.x + r.w, y, 1);
+          }
+        }
+        for (const r of map.rooms) {
+          for (let y = r.y; y < r.y + r.h; y++) {
+            for (let x = r.x; x < r.x + r.w; x++) this.set(x, y, 0);
+          }
+        }
+        for (const d of map.doorways) {
+          for (let y = d.y; y < d.y + d.h; y++) {
+            for (let x = d.x; x < d.x + d.w; x++) this.set(x, y, 0);
+          }
+        }
+        for (const z of map.outdoorZones) {
+          if (z.kind === 'pool') {
+            for (let y = z.y; y < z.y + z.h; y++) {
+              for (let x = z.x; x < z.x + z.w; x++) this.set(x, y, 3);
+            }
+          }
+        }
+        if (map.pond) {
+          const pd = map.pond;
+          for (let y = pd.y; y < pd.y + pd.h; y++) {
+            for (let x = pd.x; x < pd.x + pd.w; x++) this.set(x, y, 3);
+          }
+        }
+        for (const f of map.furniture) {
+          for (let y = f.y; y < f.y + f.h; y++) {
+            for (let x = f.x; x < f.x + f.w; x++) this.set(x, y, 2);
+          }
+        }
+      }
+      inBounds(x, y) { return x >= 0 && y >= 0 && x < this.w && y < this.h; }
+      get(x, y) { return this.inBounds(x, y) ? this.cells[y * this.w + x] : 1; }
+      set(x, y, v) { if (this.inBounds(x, y)) this.cells[y * this.w + x] = v; }
+      isWall(x, y) { return this.get(x, y) === 1; }
+      isWalkable(x, y) { return this.get(x, y) === 0; }
+    }
+
+    function findNearestWalkable(grid, tx, ty) {
+      const cx = Math.max(1, Math.min(grid.w - 2, Math.floor(tx)));
+      const cy = Math.max(1, Math.min(grid.h - 2, Math.floor(ty)));
+      if (grid.isWalkable(cx, cy)) return { x: cx + 0.5, y: cy + 0.5 };
+      for (let r = 1; r <= 8; r++) {
+        for (let dy = -r; dy <= r; dy++) {
+          for (let dx = -r; dx <= r; dx++) {
+            if (grid.isWalkable(cx + dx, cy + dy)) return { x: cx + dx + 0.5, y: cy + dy + 0.5 };
+          }
+        }
+      }
+      return { x: cx + 0.5, y: cy + 0.5 };
+    }
+
+    function findPathAStar(grid, sx, sy, ex, ey) {
+      const startX = Math.floor(sx), startY = Math.floor(sy);
+      const goalX = Math.floor(ex), goalY = Math.floor(ey);
+      if (startX === goalX && startY === goalY) return [{ x: goalX + 0.5, y: goalY + 0.5 }];
+      if (!grid.isWalkable(goalX, goalY)) return [];
+
+      const W = grid.w, H = grid.h, size = W * H;
+      const gScore = new Float32Array(size).fill(1e9);
+      const cameFrom = new Int32Array(size).fill(-1);
+      const closed = new Uint8Array(size);
+      const startIdx = startY * W + startX;
+      const goalIdx = goalY * W + goalX;
+
+      gScore[startIdx] = 0;
+      const open = [{ idx: startIdx, f: Math.abs(goalX - startX) + Math.abs(goalY - startY) }];
+      const dirs = [[1, 0], [-1, 0], [0, 1], [0, -1]];
+      let iters = 0;
+
+      while (open.length > 0 && iters++ < 2800) {
+        let bestI = 0;
+        for (let i = 1; i < open.length; i++) if (open[i].f < open[bestI].f) bestI = i;
+        const cur = open.splice(bestI, 1)[0].idx;
+        if (cur === goalIdx) {
+          const path = [];
+          let p = cur;
+          while (p !== -1 && p !== startIdx) {
+            path.push({ x: (p % W) + 0.5, y: Math.floor(p / W) + 0.5 });
+            p = cameFrom[p];
+          }
+          path.reverse();
+          return path;
+        }
+        if (closed[cur]) continue;
+        closed[cur] = 1;
+        const cx = cur % W, cy = Math.floor(cur / W);
+        for (const [dx, dy] of dirs) {
+          const nx = cx + dx, ny = cy + dy;
+          if (!grid.isWalkable(nx, ny)) continue;
+          const nIdx = ny * W + nx;
+          if (closed[nIdx]) continue;
+          const ng = gScore[cur] + 1;
+          if (ng < gScore[nIdx]) {
+            gScore[nIdx] = ng;
+            cameFrom[nIdx] = cur;
+            open.push({ idx: nIdx, f: ng + Math.abs(goalX - nx) + Math.abs(goalY - ny) });
+          }
+        }
+      }
+      return [];
+    }
+
+    function runMapAudit(map, grid) {
+      const results = [];
+      let allPass = true;
+      const add = (check, ok, detail) => {
+        if (!ok) allPass = false;
+        results.push({ check, status: ok ? 'PASS' : 'FAIL', detail });
+      };
+
+      let outBounds = 0;
+      for (const f of map.furniture) {
+        if (f.x < 1 || f.y < 1 || f.x + f.w >= map.width || f.y + f.h >= map.height) outBounds++;
+      }
+      add('Property Boundaries', outBounds === 0, outBounds === 0 ? `All ${map.furniture.length} props inside ${map.width}×${map.height}` : `${outBounds} props out of bounds`);
+
+      const visited = new Uint8Array(grid.w * grid.h);
+      const q = [[map.gateTile.x, map.gateTile.y]];
+      if (grid.isWalkable(map.gateTile.x, map.gateTile.y)) visited[map.gateTile.y * grid.w + map.gateTile.x] = 1;
+      let head = 0;
+      while (head < q.length) {
+        const [cx, cy] = q[head++];
+        for (const [dx, dy] of [[1,0],[-1,0],[0,1],[0,-1]]) {
+          const nx = cx + dx, ny = cy + dy;
+          if (grid.isWalkable(nx, ny) && !visited[ny * grid.w + nx]) {
+            visited[ny * grid.w + nx] = 1;
+            q.push([nx, ny]);
+          }
+        }
+      }
+
+      const blockedRooms = [];
+      for (const r of map.rooms) {
+        let reached = false;
+        for (let y = r.y; y < r.y + r.h && !reached; y++) {
+          for (let x = r.x; x < r.x + r.w; x++) {
+            if (visited[y * grid.w + x]) { reached = true; break; }
+          }
+        }
+        if (!reached) blockedRooms.push(r.name);
+      }
+      add('Room BFS Connectivity', blockedRooms.length === 0, blockedRooms.length === 0 ? `All ${map.rooms.length} rooms reachable from Front Gate` : `Unreachable: ${blockedRooms.join(', ')}`);
+
+      const badSlots = [];
+      for (const s of map.activitySlots) {
+        const [ax, ay] = s.approach;
+        if (!grid.isWalkable(ax, ay) || !visited[ay * grid.w + ax]) badSlots.push(s.id);
+      }
+      add('Activity Slot Approaches', badSlots.length === 0, badSlots.length === 0 ? `All ${map.activitySlots.length} interaction slots reachable` : `Blocked slots: ${badSlots.join(', ')}`);
+
+      return { phase: map.phase, passed: allPass, results };
+    }
+
+    // Offscreen 2.5D furniture and tree sprite generators
+    const propSpriteCache = new Map();
+
+    function getPropSprite(f) {
+      const key = `${f.kind}_${f.w}_${f.h}_${f.color || ''}`;
+      if (propSpriteCache.has(key)) return propSpriteCache.get(key);
+
+      const pad = 6;
+      const cw = f.w * TILE + pad * 2;
+      const ch = f.h * TILE + pad * 2;
+      const c = document.createElement('canvas');
+      c.width = cw; c.height = ch;
+      const ctx = c.getContext('2d');
+      const x0 = pad, y0 = pad, fw = f.w * TILE, fh = f.h * TILE;
+
+      const OUT = '#3f2c1e';
+      const SHADOW = 'rgba(42, 28, 16, 0.22)';
+
+      switch (f.kind) {
+        case 'bed': {
+          const bx = x0 + 2, bw = fw - 4, by = y0 + 2, bh = fh - 4;
+          const col = f.color === '#4d7cb0' ? '#d9846c' : (f.color || '#d9846c');
+          const colHi = f.color === '#4d7cb0' ? '#eb9e88' : 'rgba(255,255,255,0.28)';
+          const colSh = f.color === '#4d7cb0' ? '#b8634d' : 'rgba(0,0,0,0.20)';
+          rpx(ctx, bx + 1, by + bh - 1, bw, 4, SHADOW);
+          rpx(ctx, bx, by, bw, 9, OUT);
+          px(ctx, bx + 1, by + 1, bw - 2, 2, '#d4a373');
+          px(ctx, bx + 1, by + 3, bw - 2, 5, '#9e6b43');
+          rpx(ctx, bx, by - 1, 4, 10, OUT);
+          px(ctx, bx + 1, by, 2, 8, '#ba8556');
+          rpx(ctx, bx + bw - 4, by - 1, 4, 10, OUT);
+          px(ctx, bx + bw - 3, by, 2, 8, '#ba8556');
+          px(ctx, bx, by + 8, bw, bh - 8, OUT);
+          px(ctx, bx + 1, by + 9, bw - 2, bh - 14, '#fffaf0');
+          const pCount = f.w >= 3 ? 2 : 1;
+          const pw = Math.floor((bw - 6 - (pCount - 1) * 2) / pCount);
+          for (let i = 0; i < pCount; i++) {
+            const px0 = bx + 3 + i * (pw + 2);
+            rpx(ctx, px0, by + 10, pw, 8, '#c7b8a3');
+            rpx(ctx, px0 + 1, by + 10, pw - 2, 6, '#ffffff');
+          }
+          px(ctx, bx + 1, by + 18, bw - 2, 4, '#f7f0e4');
+          px(ctx, bx + 1, by + 22, bw - 2, bh - 27, col);
+          px(ctx, bx + 1, by + 22, bw - 2, 3, colHi);
+          px(ctx, bx + 1, by + bh - 8, bw - 2, 3, colSh);
+          px(ctx, bx + 1, by + bh - 5, bw - 2, 4, '#8f5e38');
+          break;
+        }
+        case 'crib': {
+          const bx = x0 + 3, by = y0 + 2, bw = fw - 6, bh = fh - 4;
+          rpx(ctx, bx + 1, by + bh - 1, bw - 1, 3, SHADOW);
+          rpx(ctx, bx, by, bw, bh, OUT);
+          px(ctx, bx + 1, by + 1, bw - 2, 3, '#f2d6ab');
+          px(ctx, bx + 1, by + 4, bw - 2, bh - 5, '#d9b280');
+          px(ctx, bx + 3, by + 4, bw - 6, bh - 11, '#fffaf0');
+          px(ctx, bx + 3, by + 10, bw - 6, bh - 17, '#99cae8');
+          break;
+        }
         case 'wardrobe': {
           const bx = x0 + 2, by = y0 - 1, bw = fw - 4, bh = fh - 1;
-          rpx(ctx, bx + 1, by + bh - 1, bw, 4, SHADOW);
+          rpx(ctx, bx + 1, by + bh - 1, bw, 3, SHADOW);
           rpx(ctx, bx, by, bw, bh, OUT);
-          px(ctx, bx + 1, by + 1, bw - 2, 6, '#d6a472');
-          px(ctx, bx + 2, by + 2, bw - 4, 2, '#ebbf91');
-          px(ctx, bx + 1, by + 8, bw - 2, bh - 12, '#9e6b43');
-          px(ctx, bx + 2, by + 9, bw - 4, bh - 14, '#b37d52');
+          px(ctx, bx + 1, by + 1, bw - 2, 5, '#c79363');
+          px(ctx, bx + 1, by + 7, bw - 2, bh - 10, '#9c6a42');
           const mid = Math.floor(bx + bw / 2);
-          px(ctx, mid, by + 8, 1, bh - 12, OUT);
-          px(ctx, mid - 3, by + 15, 2, 4, '#f2d072');
-          px(ctx, mid + 2, by + 15, 2, 4, '#f2d072');
-          px(ctx, bx + 1, by + bh - 4, bw - 2, 3, '#6e4729');
+          px(ctx, mid, by + 7, 1, bh - 10, OUT);
+          px(ctx, mid - 3, by + 15, 2, 3, '#f2d072');
+          px(ctx, mid + 2, by + 15, 2, 3, '#f2d072');
           break;
         }
         case 'dresser': {
           const bx = x0 + 1, by = y0 + 1, bw = fw - 2, bh = fh - 2;
-          rpx(ctx, bx + 1, by + bh - 1, bw - 1, 4, SHADOW);
+          rpx(ctx, bx + 1, by + bh - 1, bw - 1, 3, SHADOW);
           rpx(ctx, bx, by, bw, bh, OUT);
-          const topH = Math.max(5, Math.floor(bh * 0.44));
-          px(ctx, bx + 1, by + 1, bw - 2, topH, '#d6a472');
-          px(ctx, bx + 2, by + 2, bw - 4, 2, '#ebbf91');
-          px(ctx, bx + 1, by + topH + 2, bw - 2, Math.max(4, bh - topH - 3), '#94623b');
-          const midY = by + topH + 2 + Math.floor((bh - topH - 3) / 2);
-          px(ctx, bx + 2, midY, bw - 4, 1, OUT);
-          px(ctx, bx + Math.floor(bw / 2) - 2, midY - 2, 4, 1, '#f2d072');
-          px(ctx, bx + Math.floor(bw / 2) - 2, midY + 2, 4, 1, '#f2d072');
-          px(ctx, bx + 4, by + 3, 5, 3, '#fffaf0');
-          px(ctx, bx + bw - 9, by + 2, 4, 4, '#6aa362');
+          const topH = Math.max(4, Math.floor(bh * 0.42));
+          px(ctx, bx + 1, by + 1, bw - 2, topH, '#cc9a6a');
+          px(ctx, bx + 1, by + topH + 2, bw - 2, Math.max(3, bh - topH - 3), '#996740');
+          px(ctx, bx + 4, by + 2, 4, 3, '#fffaf0');
           break;
         }
         case 'bookshelf': {
           const bx = x0 + 1, by = y0 - 1, bw = fw - 2, bh = fh - 1;
-          rpx(ctx, bx + 1, by + bh - 1, bw - 1, 4, SHADOW);
+          rpx(ctx, bx + 1, by + bh - 1, bw - 1, 3, SHADOW);
           rpx(ctx, bx, by, bw, bh, OUT);
-          px(ctx, bx + 1, by + 1, bw - 2, 6, '#d6a472');
-          px(ctx, bx + 2, by + 2, bw - 4, 2, '#ebbf91');
-          px(ctx, bx + 2, by + 8, bw - 4, bh - 10, '#4f311d');
+          px(ctx, bx + 1, by + 1, bw - 2, 5, '#c79363');
+          px(ctx, bx + 2, by + 7, bw - 4, bh - 9, '#573722');
           const cols = ['#d96459', '#5a94c9', '#6ab075', '#ebc25b', '#a878ba', '#e89754'];
           for (let row = 0; row < 2; row++) {
             const ry = by + 9 + row * 10;
             if (ry + 7 > by + bh - 2) break;
             for (let rx = bx + 3, ci = row * 2; rx < bx + bw - 5; rx += 4, ci++) {
               px(ctx, rx, ry + 1, 3, 6, cols[ci % cols.length]);
-              px(ctx, rx, ry + 2, 3, 1, 'rgba(255,255,255,0.3)');
             }
-            px(ctx, bx + 2, ry + 7, bw - 4, 2, '#b37d52');
+            px(ctx, bx + 2, ry + 7, bw - 4, 2, '#a87449');
           }
           break;
         }
         case 'sofa': {
           const bx = x0 + 1, by = y0 + 2, bw = fw - 2, bh = fh - 4;
-          rpx(ctx, bx + 1, by + bh - 1, bw, 4, SHADOW);
+          rpx(ctx, bx + 1, by + bh - 1, bw, 3, SHADOW);
           rpx(ctx, bx, by, bw, bh, OUT);
-          px(ctx, bx + 1, by + 1, bw - 2, 7, '#e3d5c3');
-          px(ctx, bx + 2, by + 2, bw - 4, 2, '#f5ece0');
-          px(ctx, bx + 5, by + 8, bw - 10, bh - 14, '#ede1d1');
-          px(ctx, bx + 5, by + bh - 6, bw - 10, 5, '#b8a691');
+          px(ctx, bx + 1, by + 1, bw - 2, 7, '#d9cbb8');
+          px(ctx, bx + 5, by + 8, bw - 10, bh - 13, '#e8dccb');
           rpx(ctx, bx + 6, by + 8, 6, 5, '#d97e6a');
           rpx(ctx, bx + bw - 12, by + 8, 6, 5, '#7aa37d');
-          rpx(ctx, bx + 1, by + 4, 4, bh - 6, '#d4c4b0');
-          rpx(ctx, bx + bw - 5, by + 4, 4, bh - 6, '#d4c4b0');
+          rpx(ctx, bx + 1, by + 4, 4, bh - 7, '#cfc0ac');
+          rpx(ctx, bx + bw - 5, by + 4, 4, bh - 7, '#cfc0ac');
           break;
         }
         case 'armchair': {
           const bx = x0 - 2, by = y0 + 4, bw = fw + 4, bh = fh - 8;
-          rpx(ctx, bx + 1, by + bh - 1, bw - 1, 4, SHADOW);
+          rpx(ctx, bx + 1, by + bh - 1, bw - 1, 3, SHADOW);
           rpx(ctx, bx, by, bw, bh, OUT);
-          px(ctx, bx + 1, by + 1, bw - 2, 6, '#e3d5c3');
-          px(ctx, bx + 4, by + 7, bw - 8, bh - 13, '#ede1d1');
-          px(ctx, bx + 4, by + bh - 6, bw - 8, 5, '#b8a691');
+          px(ctx, bx + 1, by + 1, bw - 2, 6, '#d9cbb8');
+          px(ctx, bx + 4, by + 7, bw - 8, bh - 12, '#e8dccb');
           rpx(ctx, bx + 5, by + 8, bw - 10, 4, '#7aa37d');
           break;
         }
         case 'tv': {
           const bx = x0 + 2, by = y0 + 2, bw = fw - 4, bh = fh - 4;
-          rpx(ctx, bx + 1, by + bh - 1, bw, 4, SHADOW);
+          rpx(ctx, bx + 1, by + bh - 1, bw, 3, SHADOW);
           rpx(ctx, bx, by + 10, bw, bh - 10, OUT);
-          px(ctx, bx + 1, by + 11, bw - 2, 6, '#d6a472');
-          px(ctx, bx + 1, by + 17, bw - 2, bh - 18, '#8f5e38');
-          px(ctx, bx + Math.floor(bw / 2), by + 17, 1, bh - 18, OUT);
+          px(ctx, bx + 1, by + 11, bw - 2, 6, '#c79363');
+          px(ctx, bx + 1, by + 17, bw - 2, bh - 18, '#96653e');
           rpx(ctx, bx + 4, by, bw - 8, 13, OUT);
-          px(ctx, bx + 5, by + 1, bw - 10, 11, '#262e36');
-          px(ctx, bx + 6, by + 2, bw - 12, 9, '#4c6580');
-          px(ctx, bx + 7, by +
+          px(ctx, bx + 5, by + 1, bw - 10, 11, '#2f3842');
+          px(ctx, bx + 6, by + 2, bw - 12, 9, '#455566');
+          break;
+        }
+        case 'fridge': {
+          const bx = x0 + 2, by = y0 - 1, bw = fw - 4, bh = fh - 1;
+          rpx(ctx, bx + 1, by + bh - 1, bw, 3, SHADOW);
+          rpx(ctx, bx, by, bw, bh, OUT);
+          px(ctx, bx + 1, by + 1, bw - 2, 5, '#f5f8fa');
+          px(ctx, bx + 1, by + 7, bw - 2, bh - 9, '#dce6ed');
+          px(ctx, bx + bw - 5, by + 9, 2, 6, '#6e808f');
+          px(ctx, bx + bw - 5, by + 20, 2, 7, '#6e808f');
+          break;
+        }
+        case 'counter':
+        case 'sink':
+        case 'stove': {
+          const bx = x0, by = y0 + 1, bw = fw, bh = fh - 2;
+          px(ctx, bx + 1, by + bh, bw - 1, 2, SHADOW);
+          px(ctx, bx, by, bw, bh, OUT);
+          px(ctx, bx + 1, by + 1, bw - 2, 2, '#d9d2c5');
+          px(ctx, bx + 1, by + 3, bw - 2, 12, '#f5f2eb');
+          px(ctx, bx + 1, by + 16, bw - 2, bh - 17, '#c7b8a3');
+          if (f.kind === 'counter') {
+            rpx(ctx, bx + 3, by + 3, 14, 9, OUT);
+            px(ctx, bx + 4, by + 4, 9, 7, '#4d5b69');
+            rpx(ctx, bx + 19, by + 5, 9, 7, '#c7905b');
+          } else if (f.kind === 'stove') {
+            px(ctx, bx + 3, by + 3, bw - 6, 11, '#3d454d');
+            rpx(ctx, bx + 5, by + 7, 7, 6, '#d97254');
+            px(ctx, bx + 6, by + 8, 5, 3, '#f09578');
+          } else if (f.kind === 'sink') {
+            px(ctx, bx + 4, by + 4, bw - 8, 10, '#7c91a3');
+            px(ctx, bx + 6, by + 5, bw - 12, 8, '#b3d6ed');
+          }
+          break;
+        }
+        case 'dining_table': {
+          const bx = x0 + 2, by = y0 + 3, bw = fw - 4, bh = fh - 6;
+          rpx(ctx, bx + 2, by + bh - 1, bw - 2, 4, SHADOW);
+          px(ctx, bx + 2, by + bh - 5, 3, 6, OUT);
+          px(ctx, bx + bw - 5, by + bh - 5, 3, 6, OUT);
+          rpx(ctx, bx, by, bw, bh - 3, OUT);
+          px(ctx, bx + 1, by + 1, bw - 2, bh - 8, '#c99663');
+          px(ctx, bx + 2, by + 2, bw - 4, 2, '#e3b686');
+          const plates = Math.max(2, Math.floor(bw / 15));
+          for (let i = 0; i < plates; i++) {
+            const pxp = bx + 5 + i * 15;
+            rpx(ctx, pxp, by + 3, 6, 5, '#d6cfc2');
+            px(ctx, pxp + 1, by + 4, 4, 3, '#ffffff');
+            rpx(ctx, pxp, by + bh - 14, 6, 5, '#d6cfc2');
+            px(ctx, pxp + 1, by + bh - 13, 4, 3, '#ffffff');
+          }
+          const midX = bx + Math.floor(bw / 2), midY = by + Math.floor((bh - 8) / 2);
+          rpx(ctx, midX - 6, midY - 3, 12, 8, '#d9d0c1');
+          rpx(ctx, midX - 5, midY - 2, 10, 6, '#ffffff');
+          px(ctx, midX - 4, midY - 1, 8, 4, '#6eb05a');
+          px(ctx, bx + 1, by + bh - 7, bw - 2, 3, '#96653e');
+          break;
+        }
+        case 'shower': {
+          const bx = x0 + 1, by = y0 + 1, bw = fw - 2, bh = fh - 2;
+          rpx(ctx, bx, by, bw, bh, OUT);
+          px(ctx, bx + 1, by + 1, bw - 2, bh - 2, '#f5fafc');
+          rpx(ctx, bx + 3, by + 4, bw - 6, bh - 8, '#8ec3e3');
+          rpx(ctx, bx + 4, by + 6, bw - 8, bh - 11, '#bde6fc');
+          break;
+        }
+        case 'toilet': {
+          const bx = x0, by = y0 + 3, bw = fw, bh = fh - 6;
+          rpx(ctx, bx + 1, by, bw - 2, 8, OUT);
+          px(ctx, bx + 2, by + 1, bw - 4, 6, '#ffffff');
+          rpx(ctx, bx + 2, by + 8, bw - 4, bh - 8, OUT);
+          rpx(ctx, bx + 3, by + 9, bw - 6, bh - 10, '#f7fbff');
+          rpx(ctx, bx + 5, by + 11, bw - 10, bh - 15, '#a8d3ed');
+          break;
+        }
+        case 'desk': {
+          const bx = x0 + 1, by = y0 + 2, bw = fw - 2, bh = fh - 4;
+          rpx(ctx, bx + 1, by + bh - 1, bw, 3, SHADOW);
+          rpx(ctx, bx, by, bw, bh, OUT);
+          px(ctx, bx + 1, by + 1, bw - 2, 13, '#c79363');
+          px(ctx, bx + 1, by + 15, bw - 2, bh - 16, '#664126');
+          rpx(ctx, bx + 6, by + 1, 13, 9, OUT);
+          px(ctx, bx + 7, by + 2, 11, 7, '#5a99cc');
+          rpx(ctx, bx + 21, by + 1, 13, 9, OUT);
+          px(ctx, bx + 22, by + 2, 11, 7, '#64b078');
+          break;
+        }
+        case 'train_track': {
+          const bx = x0 + 2, by = y0 + 2, bw = fw - 4, bh = fh - 4;
+          rpx(ctx, bx + 1, by + bh - 1, bw, 3, SHADOW);
+          rpx(ctx, bx, by, bw, bh, OUT);
+          px(ctx, bx + 1, by + 1, bw - 2, bh - 5, '#cc9a6a');
+          px(ctx, bx + 3, by + 3, bw - 6, bh - 9, '#93c771');
+          ctx.strokeStyle = '#6e492d'; ctx.lineWidth = 4;
+          ctx.strokeRect(bx + 8, by + 8, bw - 16, bh - 19);
+          ctx.strokeStyle = '#e6c899'; ctx.lineWidth = 2;
+          ctx.strokeRect(bx + 8, by + 8, bw - 16, bh - 19);
+          break;
+        }
+        case 'slide': {
+          const bx = x0 + 2, by = y0 + 1, bw = fw - 4, bh = fh - 2;
+          rpx(ctx, bx + 2, by + bh - 1, bw - 2, 3, SHADOW);
+          rpx(ctx, bx, by + 1, 11, bh - 3, OUT);
+          px(ctx, bx + 1, by + 2, 9, bh - 5, '#4c8bc2');
+          for (let ry = by + 7; ry < by + bh - 4; ry += 5) px(ctx, bx + 2, ry, 7, 2, '#f5d273');
+          rpx(ctx, bx + 10, by + 3, bw - 11, bh - 7, OUT);
+          px(ctx, bx + 11, by + 7, bw - 13, bh - 14, '#fad55f');
+          break;
+        }
+        case 'swing': {
+          const bx = x0 + 2, by = y0 + 1, bw = fw - 4, bh = fh - 2;
+          rpx(ctx, bx + 2, by + bh - 2, bw - 4, 3, SHADOW);
+          rpx(ctx, bx, by + 1, bw, 5, OUT);
+          px(ctx, bx + 1, by + 2, bw - 2, 3, '#d95c57');
+          px(ctx, bx + 1, by + 5, 4, bh - 6, OUT);
+          px(ctx, bx + 2, by + 5, 2, bh - 7, '#4c8bc2');
+          px(ctx, bx + bw - 5, by + 5, 4, bh - 6, OUT);
+          px(ctx, bx + bw - 4, by + 5, 2, bh - 7, '#4c8bc2');
+          break;
+        }
+        case 'bbq_grill': {
+          const bx = x0 + 4, by = y0 + 2, bw = fw - 8, bh = fh - 4;
+          rpx(ctx, bx + 1, by + bh - 1, bw, 3, SHADOW);
+          rpx(ctx, bx, by, bw, bh - 5, OUT);
+          px(ctx, bx + 1, by + 1, bw - 2, 12, '#4a525c');
+          px(ctx, bx + 3, by + 3, bw - 6, 8, '#24292e');
+          px(ctx, bx + 4, by + 5, 5, 4, '#ed693e');
+          px(ctx, bx + 10, by + 5, 5, 4, '#f7b245');
+          px(ctx, bx + 1, by + 13, bw - 2, bh - 19, '#343b42');
+          break;
+        }
+        case 'picnic_table': {
+          const bx = x0 + 2, by = y0 + 3, bw = fw - 4, bh = fh - 6;
+          rpx(ctx, bx + 2, by + bh - 1, bw - 2, 3, SHADOW);
+          rpx(ctx, bx + 2, by, bw - 4, 6, OUT);
+          px(ctx, bx + 3, by + 1, bw - 6, 3, '#cc9562');
+          rpx(ctx, bx + 2, by + bh - 6, bw - 4, 6, OUT);
+          px(ctx, bx + 3, by + bh - 5, bw - 6, 3, '#cc9562');
+          rpx(ctx, bx, by + 7, bw, bh - 14, OUT);
+          px(ctx, bx + 1, by + 8, bw - 2, bh - 18, '#d49f6c');
+          break;
+        }
+        case 'cat_house': {
+          const bx = x0 + 3, by = y0 + 2, bw = fw - 6, bh = fh - 4;
+          rpx(ctx, bx + 1, by + bh - 1, bw, 3, SHADOW);
+          px(ctx, bx + 2, by + 10, bw - 4, bh - 10, OUT);
+          px(ctx, bx + 3, by + 11, bw - 6, bh - 12, '#ebd0a4');
+          rpx(ctx, bx + Math.floor(bw / 2) - 4, by + 14, 8, bh - 15, '#3b2418');
+          rpx(ctx, bx, by + 2, bw, 10, OUT);
+          px(ctx, bx + 1, by + 3, bw - 2, 8, '#c96250');
+          break;
+        }
+        case 'chicken_coop': {
+          const bx = x0 + 1, by = y0 + 1, bw = fw - 2, bh = fh - 2;
+          rpx(ctx, bx + 2, by + bh - 1, bw - 2, 3, SHADOW);
+          const coopW = Math.floor(bw * 0.62);
+          px(ctx, bx + 2, by + 10, coopW - 4, bh - 13, OUT);
+          px(ctx, bx + 3, by + 11, coopW - 6, bh - 15, '#cf9963');
+          rpx(ctx, bx, by + 1, coopW, 11, OUT);
+          px(ctx, bx + 1, by + 2, coopW - 2, 9, '#bd5946');
+          const rx = bx + coopW, rw = bw - coopW;
+          px(ctx, rx, by + 10, rw, bh - 12, OUT);
+          px(ctx, rx + 1, by + 11, rw - 2, bh - 14, 'rgba(225, 200, 155, 0.45)');
+          break;
+        }
+        case 'car': {
+          const bx = x0 + 4, by = y0 + 2, bw = fw - 8, bh = fh - 4;
+          rpx(ctx, bx + 2, by + 3, bw + 1, bh - 1, SHADOW);
+          rpx(ctx, bx, by, bw, bh, OUT);
+          rpx(ctx, bx + 1, by + 1, bw - 2, bh - 2, '#b8ad99');
+          rpx(ctx, bx + 2, by + 2, bw - 4, bh - 6, '#d9cfbe');
+          rpx(ctx, bx + 3, by + bh - 6, 6, 3, '#fff9cc');
+          rpx(ctx, bx + bw - 9, by + bh - 6, 6, 3, '#fff9cc');
+          const rx = bx + 4, rw = bw - 8;
+          rpx(ctx, rx, by + 11, rw, bh - 25, OUT);
+          px(ctx, rx + 1, by + 12, rw - 2, 6, '#849fb3');
+          px(ctx, rx + 1, by + 18, rw - 2, bh - 39, '#e6dfd1');
+          break;
+        }
+        default: {
+          rpx(ctx, x0, y0, fw, fh, OUT);
+          px(ctx, x0 + 1, y0 + 1, fw - 2, fh - 2, '#c49566');
+        }
+      }
+
+      propSpriteCache.set(key, c);
+      return c;
+    }
+
+    const treeSpriteCache = new Map();
+    function getTreeSprite(kind) {
+      if (treeSpriteCache.has(kind)) return treeSpriteCache.get(kind);
+      const c = document.createElement('canvas');
+      c.width = 52; c.height = 60;
+      const ctx = c.getContext('2d');
+
+      ctx.fillStyle = 'rgba(38, 56, 26, 0.22)';
+      ctx.beginPath(); ctx.ellipse(26, 51, 16, 5, 0, 0, Math.PI * 2); ctx.fill();
+
+      px(ctx, 21, 34, 10, 18, '#4a311e');
+      px(ctx, 22, 35, 8, 16, '#875c3a');
+
+      const drawLeafCluster = (cx, cy, r, outCol, darkCol, midCol, hiCol) => {
+        ctx.fillStyle = outCol;
+        ctx.beginPath(); ctx.arc(cx, cy, r + 1.5, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = darkCol;
+        ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = midCol;
+        ctx.beginPath(); ctx.arc(cx - 1, cy - 1.5, r * 0.84, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = hiCol;
+        ctx.beginPath(); ctx.arc(cx - r * 0.25, cy - r * 0.3, r * 0.48, 0, Math.PI * 2); ctx.fill();
+      };
+
+      if (kind === 'cypress') {
+        drawLeafCluster(26, 32, 10, '#2c4a26', '#3e6e36', '#528c46', '#6da85e');
+        drawLeafCluster(26, 22, 9, '#2c4a26', '#3e6e36', '#528c46', '#6da85e');
+        drawLeafCluster(26, 13, 7, '#2c4a26', '#3e6e36', '#528c46', '#75b565');
+      } else if (kind === 'fruit') {
+        drawLeafCluster(17, 25, 11, '#5e3440', '#b8637a', '#db849b', '#f2a7bc');
+        drawLeafCluster(35, 25, 11, '#5e3440', '#b8637a', '#db849b', '#f2a7bc');
+        drawLeafCluster(26, 17, 13, '#5e3440', '#b8637a', '#e38fa6', '#f7b7c9');
+      } else {
+        drawLeafCluster(16, 26, 11, '#314d28', '#48753b', '#62964f', '#7eb865');
+        drawLeafCluster(36, 26, 11, '#314d28', '#48753b', '#62964f', '#7eb865');
+        drawLeafCluster(26, 16, 13, '#314d28', '#48753b', '#669c52', '#87c26d');
+      }
+      treeSpriteCache.set(kind, c);
+      return c;
+    }
+
+    // Chibi human & animal rendering with seated posture, steady hands, and bubble icons
+    function drawHumanSprite(ctx, ent, x, y, animTime, phase) {
+      const OUT = '#3b281c';
+      const isBaby = ent.id === 'isaac' && phase === 2;
+      const isSmall = isBaby || ent.size === 'small_child';
+      const isChild = ent.size === 'child';
+      const scaleH = isBaby ? 0.74 : isSmall ? 0.84 : isChild ? 0.92 : 1.04;
+
+      const isSeated = ent.state === 'sit' || ent.state === 'eat' || ent.state === 'work';
+      const isSwinging = Boolean(ent.slotId && ent.slotId.startsWith('swing'));
+      const bob = ent.state === 'walk' ? Math.round(Math.abs(Math.sin(animTime * 10.5)) * 1.6) :
+                  (ent.state === 'play' && !isSwinging) ? Math.round(Math.abs(Math.sin(animTime * 7)) * 1.4) : 0;
+      const legSwing = ent.state === 'walk' ? Math.round(Math.sin(animTime * 10.5) * 2) : 0;
+
+      if (ent.state !== 'swim' && !isSeated) {
+        ctx.fillStyle = 'rgba(34, 22, 14, 0.24)';
+        ctx.beginPath(); ctx.ellipse(x, y, 6.5, 2.5, 0, 0, Math.PI * 2); ctx.fill();
+      }
+
+      if (ent.state === 'sleep') {
+        rpx(ctx, x - 5, y - 13, 11, 10, OUT);
+        rpx(ctx, x - 4, y - 12, 9, 8, ent.skin);
+        px(ctx, x - 4, y - 12, 9, 3, ent.hijab ? ent.hijabCol : ent.hair);
+        px(ctx, x - 3, y - 7, 2, 1, OUT);
+        px(ctx, x + 2, y - 7, 2, 1, OUT);
+        const zOff = Math.round((animTime * 6) % 8);
+        ctx.fillStyle = '#fff9e6';
+        ctx.font = '700 7px monospace';
+        ctx.fillText('z', x + 6, y - 13 - zOff);
+        return;
+      }
+
+      const bodyH = Math.round(10 * scaleH);
+      const sitDrop = isSeated ? 3 : 0;
+      const headY = y - bodyH - (isSeated ? 11 : 14) - bob + sitDrop;
+
+      if (ent.state === 'swim') {
+        const rip = Math.round(Math.sin(animTime * 5) * 1.5);
+        px(ctx, x - 9 - rip, y - 4, 18 + rip * 2, 2, 'rgba(255,255,255,0.68)');
+        rpx(ctx, x - 6, y - 8, 12, 4, OUT);
+        px(ctx, x - 5, y - 7, 10, 3, ent.shirt);
+      } else {
+        if (isSeated) {
+          const tuckY = isSwinging ? y - 2 : y - 4 + sitDrop;
+          rpx(ctx, x - 4, tuckY, 9, 4, OUT);
+          px(ctx, x - 3, tuckY + 1, 7, 2, ent.pants);
+          if (isSwinging) {
+            const kick = Math.round(Math.sin(animTime * 3.2) * 1.5);
+            px(ctx, x - 3, tuckY + 3 + kick, 2, 2, '#543c2c');
+            px(ctx, x + 2, tuckY + 3 - kick, 2, 2, '#543c2c');
+          }
+        } else {
+          rpx(ctx, x - 4, y - 6 + legSwing, 3, 6, OUT);
+          px(ctx, x - 3, y - 5 + legSwing, 2, 3, ent.pants);
+          px(ctx, x - 3, y - 2 + legSwing, 2, 1, '#543c2c');
+          rpx(ctx, x + 1, y - 6 - legSwing, 3, 6, OUT);
+          px(ctx, x + 1, y - 5 - legSwing, 2, 3, ent.pants);
+          px(ctx, x + 1, y - 2 - legSwing, 2, 1, '#543c2c');
+        }
+        const ty = y - bodyH - (isSeated ? 2 : 5) - bob + sitDrop;
+        rpx(ctx, x - 5, ty, 11, bodyH + 1, OUT);
+        rpx(ctx, x - 4, ty + 1, 9, bodyH - 1, ent.shirt);
+        px(ctx, x - 4, ty + 1, 9, 2, 'rgba(255,255,255,0.24)');
+        px(ctx, x - 4, ty + bodyH - 2, 9, 1, 'rgba(0,0,0,0.16)');
+        const armY = (ent.state === 'cook') ? Math.round(Math.sin(animTime * 8) * 0.6) : 0;
+        rpx(ctx, x - 7, ty + 1 + armY, 3, Math.max(5, bodyH - 1), OUT);
+        px(ctx, x - 6, ty + 2 + armY, 1, Math.max(2, bodyH - 4), ent.shirt);
+        px(ctx, x - 6, ty + Math.max(4, bodyH - 2) + armY, 1, 2, ent.skin);
+        rpx(ctx, x + 5, ty + 1 - armY, 3, Math.max(5, bodyH - 1), OUT);
+        px(ctx, x + 6, ty + 2 - armY, 1, Math.max(2, bodyH - 4), ent.shirt);
+        px(ctx, x + 6, ty + Math.max(4, bodyH - 2) - armY, 1, 2, ent.skin);
+      }
+
+      const hy = ent.state === 'swim' ? y - 17 - Math.round(Math.sin(animTime * 4)) : headY;
+      rpx(ctx, x - 5, hy, 11, 11, OUT);
+      rpx(ctx, x - 4, hy + 1, 9, 9, ent.skin);
+
+      if (ent.hijab) {
+        rpx(ctx, x - 5, hy, 11, 5, OUT);
+        rpx(ctx, x - 4, hy + 1, 9, 3, ent.hijabCol);
+        px(ctx, x - 3, hy + 1, 7, 1, 'rgba(255,255,255,0.3)');
+        px(ctx, x - 5, hy + 4, 2, 7, ent.hijabCol);
+        px(ctx, x + 4, hy + 4, 2, 7, ent.hijabCol);
+        rpx(ctx, x - 4, hy + 9, 9, 3, ent.hijabCol);
+      } else {
+        rpx(ctx, x - 4, hy, 9, 4, ent.hair);
+        px(ctx, x - 3, hy + 1, 6, 1, 'rgba(255,255,255,0.22)');
+        if (ent.facing === 'N') px(ctx, x - 4, hy + 2, 9, 7, ent.hair);
+        if (ent.facing === 'W') px(ctx, x + 1, hy + 3, 4, 5, ent.hair);
+        if (ent.facing === 'E') px(ctx, x - 4, hy + 3, 4, 5, ent.hair);
+        if (ent.kopiah) {
+          rpx(ctx, x - 4, hy - 2, 9, 3, OUT);
+          px(ctx, x - 3, hy - 1, 7, 2, '#f7f5ee');
+        }
+        if (ent.pigtails) {
+          rpx(ctx, x - 7, hy + 2, 3, 5, ent.hair);
+          rpx(ctx, x + 5, hy + 2, 3, 5, ent.hair);
+        }
+      }
+
+      if (ent.facing !== 'N') {
+        const eyeOffX = ent.facing === 'W' ? -1 : ent.facing === 'E' ? 1 : 0;
+        px(ctx, x - 3 + eyeOffX, hy + 5, 1, 2, OUT);
+        px(ctx, x + 3 + eyeOffX, hy + 5, 1, 2, OUT);
+        px(ctx, x - 4 + eyeOffX, hy + 7, 2, 1, 'rgba(232, 122, 112, 0.45)');
+        px(ctx, x + 3 + eyeOffX, hy + 7, 2, 1, 'rgba(232, 122, 112, 0.45)');
+        if (ent.glasses) {
+          px(ctx, x - 4 + eyeOffX, hy + 4, 3, 3, 'rgba(210,240,255,0.45)');
+          px(ctx, x + 2 + eyeOffX, hy + 4, 3, 3, 'rgba(210,240,255,0.45)');
+          px(ctx, x - 1 + eyeOffX, hy + 5, 3, 1, OUT);
+        }
+      }
+    }
+
+    function drawAnimalSprite(ctx, ent, x, y, animTime) {
+      const OUT = '#3b281c';
+      const bob = ent.state === 'walk' ? Math.round(Math.abs(Math.sin(animTime * 10)) * 1.4) : 0;
+      if (ent.state !== 'swim') {
+        ctx.fillStyle = 'rgba(34,22,14,0.22)';
+        ctx.beginPath(); ctx.ellipse(x, y, 5.5, 2, 0, 0, Math.PI * 2); ctx.fill();
+      }
+
+      if (ent.species === 'cat') {
+        const cy = y - 8 - bob;
+        rpx(ctx, x - 5, cy, 11, 7, OUT);
+        rpx(ctx, x - 4, cy + 1, 9, 5, ent.fur);
+        px(ctx, x - 2, cy + 3, 5, 3, ent.accent);
+        px(ctx, x - 4, cy - 2, 2, 2, OUT);
+        px(ctx, x + 3, cy - 2, 2, 2, OUT);
+        px(ctx, x + 6, cy - 1 + Math.round(Math.sin(animTime * 5)), 2, 4, ent.fur);
+        px(ctx, x - 2, cy + 2, 1, 1, OUT);
+        px(ctx, x + 2, cy + 2, 1, 1, OUT);
+      } else if (ent.species === 'chicken') {
+        const cy = y - 8 - bob;
+        rpx(ctx, x - 4, cy, 9, 7, OUT);
+        rpx(ctx, x - 3, cy + 1, 7, 5, ent.fur);
+        px(ctx, x - 1, cy - 2, 3, 2, ent.accent);
+        px(ctx, x + 4, cy + 3, 2, 2, '#eb9834');
+        px(ctx, x + 2, cy + 2, 1, 1, OUT);
+      } else if (ent.species === 'duck') {
+        const cy = y - 8 - bob;
+        if (ent.state === 'swim') px(ctx, x - 8, y - 2, 16, 2, 'rgba(255,255,255,0.68)');
+        rpx(ctx, x - 5, cy + 1, 11, 6, OUT);
+        rpx(ctx, x - 4, cy + 2, 9, 4, ent.fur);
+        rpx(ctx, x - 3, cy - 2, 6, 4, OUT);
+        px(ctx, x - 2, cy - 1, 4, 3, '#fffaf0');
+        px(ctx, x + 3, cy, 3, 2, ent.accent);
+        px(ctx, x + 1, cy - 1, 1, 1, OUT);
+      }
+    }
+
+    function drawBubbleIcon(ctx, kind, ix, iy) {
+      if (kind === 'eat') {
+        px(ctx, ix + 1, iy + 5, 8, 3, '#4c88b8');
+        px(ctx, ix + 2, iy + 4, 6, 1, '#ffffff');
+        px(ctx, ix + 3, iy + 1, 1, 2, '#a8b8c8');
+        px(ctx, ix + 6, iy + 1, 1, 2, '#a8b8c8');
+      } else if (kind === 'play' || kind === 'swim') {
+        px(ctx, ix + 4, iy + 1, 2, 8, '#ebb744');
+        px(ctx, ix + 1, iy + 4, 8, 2, '#ebb744');
+        px(ctx, ix + 3, iy + 3, 4, 4, '#ffe28c');
+      } else if (kind === 'work') {
+        px(ctx, ix + 2, iy + 2, 6, 4, '#38414a');
+        px(ctx, ix + 3, iy + 3, 4, 2, '#63b3ed');
+        px(ctx, ix + 1, iy + 6, 8, 2, '#8c99a6');
+      } else if (kind === 'pet') {
+        px(ctx, ix + 3, iy + 4, 4, 4, '#8f5d32');
+        px(ctx, ix + 2, iy + 2, 2, 2, '#8f5d32');
+        px(ctx, ix + 6, iy + 2, 2, 2, '#8f5d32');
+      } else {
+        px(ctx, ix + 2, iy + 2, 2, 2, '#d9534f');
+        px(ctx, ix + 6, iy + 2, 2, 2, '#d9534f');
+        px(ctx, ix + 1, iy + 3, 8, 3, '#d9534f');
+        px(ctx, ix + 3, iy + 6, 4, 2, '#d9534f');
+        px(ctx, ix + 4, iy + 8, 2, 1, '#d9534f');
+      }
+    }
+
+    // Camera with fit-to-property zoom ceiling, drag pan, pinch zoom, and follow
+    class Camera {
+      constructor(canvas) {
+        this.canvas = canvas;
+        this.x = 0;
+        this.y = 0;
+        this.zoom = 1;
+        this.minZoom = 0.5;
+        this.maxZoom = 4.0;
+        this.worldW = 70 * TILE;
+        this.worldH = 50 * TILE;
+        this.followId = null;
+      }
+
+      setWorld(tilesW, tilesH) {
+        this.worldW = tilesW * TILE;
+        this.worldH = tilesH * TILE;
+        this.fit();
+      }
+
+      fit() {
+        const w = this.canvas.width || window.innerWidth;
+        const h = this.canvas.height || window.innerHeight;
+        const fitZoom = Math.min(w / this.worldW, h / this.worldH);
+        this.minZoom = Math.max(0.35, fitZoom);
+        this.zoom = this.minZoom;
+        this.x = this.worldW / 2;
+        this.y = this.worldH / 2;
+        this.clamp();
+      }
+
+      clamp() {
+        const w = this.canvas.width || window.innerWidth;
+        const h = this.canvas.height || window.innerHeight;
+        const halfVisW = (w * 0.5) / this.zoom;
+        const halfVisH = (h * 0.5) / this.zoom;
+        if (halfVisW * 2 >= this.worldW) {
+          this.x = this.worldW * 0.5;
+        } else {
+          this.x = Math.max(halfVisW, Math.min(this.worldW - halfVisW, this.x));
+        }
+        if (halfVisH * 2 >= this.worldH) {
+          this.y = this.worldH * 0.5;
+        } else {
+          this.y = Math.max(halfVisH, Math.min(this.worldH - halfVisH, this.y));
+        }
+      }
+
+      zoomAt(factor, screenX, screenY) {
+        const w = this.canvas.width, h = this.canvas.height;
+        const wx = (screenX - w / 2) / this.zoom + this.x;
+        const wy = (screenY - h / 2) / this.zoom + this.y;
+        this.zoom = Math.max(this.minZoom, Math.min(this.maxZoom, this.zoom * factor));
+        this.x = wx - (screenX - w / 2) / this.zoom;
+        this.y = wy - (screenY - h / 2) / this.zoom;
+        this.clamp();
+      }
+
+      update(dt, entities, keysDown) {
+        const panSpeed = 360 / this.zoom;
+        if (keysDown.has('w') || keysDown.has('arrowup')) this.y -= panSpeed * dt;
+        if (keysDown.has('s') || keysDown.has('arrowdown')) this.y += panSpeed * dt;
+        if (keysDown.has('a') || keysDown.has('arrowleft')) this.x -= panSpeed * dt;
+        if (keysDown.has('d') || keysDown.has('arrowright')) this.x += panSpeed * dt;
+
+        if (this.followId) {
+          const ent = entities.find(e => e.id === this.followId && e.active);
+          if (ent) {
+            this.x += (ent.x * TILE - this.x) * Math.min(1, dt * 8);
+            this.y += (ent.y * TILE - this.y) * Math.min(1, dt * 8);
+          }
+        }
+        this.clamp();
+      }
+    }
+
+    // Offscreen floor/wall baking and Y-sorted 2.5D renderer
+    class WorldRenderer {
+      constructor(canvas) {
+        this.canvas = canvas;
+        this.ctx = canvas.getContext('2d');
+        this.floorCanvas = document.createElement('canvas');
+        this.wallCanvas = document.createElement('canvas');
+        this.showGrid = false;
+        this.lightingMode = 'auto';
+      }
+
+      bake(map, grid) {
+        const W = map.width * TILE;
+        const H = map.height * TILE;
+        this.floorCanvas.width = W; this.floorCanvas.height = H;
+        this.wallCanvas.width = W; this.wallCanvas.height = H;
+        const fctx = this.floorCanvas.getContext('2d');
+        const wctx = this.wallCanvas.getContext('2d');
+
+        px(fctx, 0, 0, W, H, '#87b569');
+        for (let y = 0; y < map.height; y++) {
+          for (let x = 0; x < map.width; x++) {
+            const h = (x * 73 + y * 137 + x * y * 11) % 29;
+            const gx = x * TILE, gy = y * TILE;
+            if (h < 6) rpx(fctx, gx + 1, gy + 2, 12, 10, '#7eab60');
+            else if (h > 22) rpx(fctx, gx + 2, gy + 1, 10, 11, '#92bf73');
+            if (h === 4 || h === 17) {
+              px(fctx, gx + 4, gy + 7, 2, 3, '#69944d');
+              px(fctx, gx + 7, gy + 6, 2, 4, '#69944d');
+            }
+            if (h === 11 || h === 26) {
+              px(fctx, gx + 5, gy + 6, 2, 2, h === 11 ? '#fff4a3' : '#f7b2c6');
+              px(fctx, gx + 10, gy + 11, 2, 2, '#ffffff');
+            }
+          }
+        }
+
+        for (const z of map.outdoorZones) {
+          const zx = z.x * TILE, zy = z.y * TILE, zw = z.w * TILE, zh = z.h * TILE;
+          if (z.kind === 'sand') {
+            rpx(fctx, zx - 2, zy - 2, zw + 4, zh + 4, '#c7ab7c');
+            rpx(fctx, zx, zy, zw, zh, '#edd8ae');
+          } else if (z.kind === 'deck') {
+            rpx(fctx, zx - 1, zy - 1, zw + 2, zh + 2, '#5e3f28');
+            for (let sy = z.y; sy < z.y + z.h; sy++) {
+              for (let sx = z.x; sx < z.x + z.w; sx++) {
+                px(fctx, sx * TILE + 1, sy * TILE + 1, TILE - 1, TILE - 1, (sx + sy) % 2 === 0 ? '#a87449' : '#9e6b42');
+              }
+            }
+          } else if (z.kind === 'deck_stone') {
+            rpx(fctx, zx - 1, zy - 1, zw + 2, zh + 2, '#ada79a');
+            for (let sy = z.y; sy < z.y + z.h; sy++) {
+              for (let sx = z.x; sx < z.x + z.w; sx++) {
+                px(fctx, sx * TILE + 1, sy * TILE + 1, TILE - 2, TILE - 2, (sx + sy) % 2 === 0 ? '#e8e4da' : '#dfdacf');
+              }
+            }
+          } else if (z.kind === 'pool') {
+            rpx(fctx, zx - 4, zy - 4, zw + 8, zh + 8, '#969084');
+            rpx(fctx, zx - 3, zy - 3, zw + 6, zh + 6, '#f5f1e8');
+            px(fctx, zx, zy, zw, zh, '#5ab2e6');
+            px(fctx, zx, zy, zw, 7, '#398bc2');
+            px(fctx, zx - 4, zy + 2 * TILE + 2, 8, 2, '#e1ebf2');
+            px(fctx, zx - 4, zy + 2 * TILE + 10, 8, 2, '#e1ebf2');
+          }
+        }
+
+        if (map.pond) {
+          const pd = map.pond;
+          const cx = (pd.x + pd.w / 2) * TILE;
+          const cy = (pd.y + pd.h / 2) * TILE;
+          const rx = (pd.w * TILE) / 2;
+          const ry = (pd.h * TILE) / 2;
+          fctx.fillStyle = '#c9b88b';
+          fctx.beginPath(); fctx.ellipse(cx, cy + 1, rx + 5, ry + 5, 0, 0, Math.PI * 2); fctx.fill();
+          fctx.fillStyle = '#5e964d';
+          fctx.beginPath(); fctx.ellipse(cx, cy, rx + 2, ry + 2, 0, 0, Math.PI * 2); fctx.fill();
+          fctx.fillStyle = '#4893bf';
+          fctx.beginPath(); fctx.ellipse(cx, cy + 1, rx - 1, ry - 1, 0, 0, Math.PI * 2); fctx.fill();
+          fctx.fillStyle = '#68b4de';
+          fctx.beginPath(); fctx.ellipse(cx, cy + 3, rx - 4, ry - 4, 0, 0, Math.PI * 2); fctx.fill();
+          rpx(fctx, cx - rx - 2, cy - 8, 10, 8, '#8f968c');
+          rpx(fctx, cx + rx - 8, cy + 12, 11, 8, '#8f968c');
+          rpx(fctx, cx - 22, cy - 10, 10, 7, '#58a354');
+          rpx(fctx, cx + 14, cy + 8, 11, 8, '#58a354');
+          px(fctx, cx + 18, cy + 10, 4, 3, '#f7b2cc');
+        }
+
+        for (const p of map.paths) {
+          for (let y = p.y; y < p.y + p.h; y++) {
+            for (let x = p.x; x < p.x + p.w; x++) {
+              const gx = x * TILE, gy = y * TILE;
+              if (p.kind === 'driveway') {
+                px(fctx, gx, gy, TILE, TILE, '#a8a399');
+                px(fctx, gx + 1, gy + 1, 6, 6, (x + y) % 2 === 0 ? '#d6d2c9' : '#ccc7bd');
+                px(fctx, gx + 8, gy + 1, 7, 6, (x + y) % 2 === 0 ? '#ccc7bd' : '#d6d2c9');
+                px(fctx, gx + 1, gy + 8, 7, 7, (x + y) % 2 === 0 ? '#ccc7bd' : '#d6d2c9');
+                px(fctx, gx + 9, gy + 8, 6, 7, (x + y) % 2 === 0 ? '#d6d2c9' : '#ccc7bd');
+              } else {
+                px(fctx, gx, gy, TILE, TILE, '#9e9789');
+                rpx(fctx, gx + 1, gy + 1, TILE - 2, TILE - 2, (x + y) % 2 === 0 ? '#dfd9cb' : '#d4cebf');
+              }
+            }
+          }
+        }
+
+        if (map.phase === 4) {
+          const stones = [[41,30],[43,30],[45,30],[47,30],[49,30],[52,32],[53,34],[54,36],[54,38]];
+          for (const [sx, sy] of stones) {
+            rpx(fctx, sx * TILE + 2, sy * TILE + 3, 12, 10, '#9e9789');
+            rpx(fctx, sx * TILE + 3, sy * TILE + 4, 10, 8, '#e3ddd0');
+          }
+        }
+
+        for (const r of map.rooms) {
+          for (let y = r.y; y < r.y + r.h; y++) {
+            for (let x = r.x; x < r.x + r.w; x++) {
+              const rx = x * TILE, ry = y * TILE;
+              if (r.floor === 'tile_bath') {
+                px(fctx, rx, ry, TILE, TILE, '#b8cfde');
+                px(fctx, rx + 1, ry + 1, TILE - 1, TILE - 1, (x + y) % 2 === 0 ? '#e3f1fa' : '#cfe3f0');
+              } else if (r.floor === 'tile_cream') {
+                px(fctx, rx, ry, TILE, TILE, '#ded5c5');
+                px(fctx, rx + 1, ry + 1, TILE - 1, TILE - 1, (x + y) % 2 === 0 ? '#f7f2e6' : '#f0e9da');
+              } else {
+                const pal = r.floor === 'wood_oak' ? ['#cc9863', '#c48f5a', '#bd8853'] :
+                            r.floor === 'wood_warm' ? ['#d9a873', '#d19f6a', '#c99762'] :
+                            ['#e3c496', '#dbb98a', '#d4b283'];
+                for (let py = 0; py < TILE; py += 4) {
+                  const col = pal[(y + py / 4 + (x % 2)) % 3];
+                  px(fctx, rx, ry + py, TILE, 4, col);
+                  px(fctx, rx, ry + py + 3, TILE, 1, 'rgba(82, 50, 22, 0.12)');
+                }
+              }
+            }
+          }
+          px(fctx, r.x * TILE, r.y * TILE, r.w * TILE, 4, 'rgba(42, 26, 14, 0.14)');
+          if (r.rug) {
+            const g = r.rug;
+            const gx = g.x * TILE, gy = g.y * TILE, gw = g.w * TILE, gh = g.h * TILE;
+            rpx(fctx, gx, gy, gw, gh, 'rgba(42,26,14,0.14)');
+            px(fctx, gx + 1, gy + 1, gw - 2, gh - 2, g.c1);
+            px(fctx, gx + 4, gy + 4, gw - 8, gh - 8, g.c2);
+          }
+        }
+
+        if (map.phase === 4) {
+          const hx = 19 * TILE + 8, hy = 6 * TILE, hw = 32, hh = 25 * TILE;
+          px(fctx, hx, hy, hw, hh, 'rgba(42,26,14,0.14)');
+          px(fctx, hx + 1, hy + 1, hw - 2, hh - 2, '#c98879');
+          px(fctx, hx + 4, hy + 4, hw - 8, hh - 8, '#e3b5a8');
+          rpx(fctx, 6 * TILE + 2, 16 * TILE + 8, 24, 14, '#7aaad4');
+          fctx.fillStyle = '#5a87b0';
+          fctx.beginPath(); fctx.ellipse(33 * TILE, 30 * TILE + 8, 18, 14, 0, 0, Math.PI * 2); fctx.fill();
+          fctx.fillStyle = '#7baad4';
+          fctx.beginPath(); fctx.ellipse(33 * TILE, 30 * TILE + 7, 15, 11, 0, 0, Math.PI * 2); fctx.fill();
+        }
+
+        for (const d of map.doorways) {
+          for (let y = d.y; y < d.y + d.h; y++) {
+            for (let x = d.x; x < d.x + d.w; x++) {
+              px(fctx, x * TILE, y * TILE, TILE, TILE, d.type === 'front' ? '#b08256' : '#dbb98a');
+            }
+          }
+          if (d.type === 'interior') {
+            fctx.strokeStyle = 'rgba(74, 51, 34, 0.28)';
+            fctx.lineWidth = 1;
+            fctx.beginPath();
+            fctx.arc(d.x * TILE + 2, d.y * TILE + 2, 18, 0, Math.PI / 2);
+            fctx.stroke();
+          }
+        }
+
+        for (let x = 0; x < map.width; x++) {
+          for (const fy of [0, map.height - 1]) {
+            if (fy === map.height - 1 && Math.abs(x - map.gateTile.x) <= 1) continue;
+            const fx = x * TILE, yBase = fy * TILE;
+            px(wctx, fx, yBase + 6, TILE, 2, '#6e492d');
+            px(wctx, fx, yBase + 11, TILE, 2, '#6e492d');
+            for (const pxOff of [1, 9]) {
+              px(wctx, fx + pxOff, yBase + 3, 6, 12, '#4a311e');
+              px(wctx, fx + pxOff + 1, yBase + 3, 4, 11, '#ba8858');
+            }
+          }
+        }
+        for (let y = 1; y < map.height - 1; y++) {
+          for (const fx of [0, map.width - 1]) {
+            px(wctx, fx * TILE + 3, y * TILE, 10, TILE, '#4a311e');
+            px(wctx, fx * TILE + 4, y * TILE, 8, TILE, '#ba8858');
+          }
+        }
+        for (const gx of [map.gateTile.x - 2, map.gateTile.x + 2]) {
+          const gy = (map.height - 1) * TILE;
+          rpx(wctx, gx * TILE + 1, gy - 2, 14, 17, '#4a311e');
+          px(wctx, gx * TILE + 2, gy, 12, 14, '#b88c6a');
+          rpx(wctx, gx * TILE, gy - 3, 16, 4, '#e3ddd0');
+        }
+
+        for (let y = 1; y < map.height - 1; y++) {
+          for (let x = 1; x < map.width - 1; x++) {
+            if (!grid.isWall(x, y)) continue;
+            const wx = x * TILE, wy = y * TILE;
+            const wN = grid.isWall(x, y - 1);
+            const wS = grid.isWall(x, y + 1);
+            const wW = grid.isWall(x - 1, y);
+            const wE = grid.isWall(x + 1, y);
+
+            px(wctx, wx, wy, TILE, TILE, '#473326');
+            const x1 = wW ? wx : wx + 1;
+            const y1 = wN ? wy : wy + 1;
+            const x2 = wE ? wx + TILE : wx + TILE - 1;
+            const y2 = wS ? wy + TILE : wy + TILE - 1;
+            px(wctx, x1, y1, x2 - x1, y2 - y1, '#7d5e46');
+            if (!wN) px(wctx, x1, y1, x2 - x1, 2, '#99775b');
+          }
+        }
+
+        for (const r of map.rooms) {
+          const ny = r.y - 1;
+          for (let x = r.x; x < r.x + r.w; x++) {
+            if (!grid.isWall(x, ny)) continue;
+            const wx = x * TILE, wy = ny * TILE;
+            px(wctx, wx, wy, TILE, 3, '#473326');
+            px(wctx, wx, wy + 3, TILE, 11, r.wallCol || '#f5ebd8');
+            px(wctx, wx, wy + 14, TILE, 2, '#baa993');
+          }
+          if (r.w >= 6) {
+            const winX = (r.x + Math.floor(r.w / 2)) * TILE;
+            const winY = ny * TILE + 3;
+            const isBlueCurtain = r.id.includes('KIDS') || r.id.includes('BATH');
+            const curtCol = isBlueCurtain ? '#6d9ec7' : '#e0897b';
+            rpx(wctx, winX - 12, winY, 24, 10, '#473326');
+            px(wctx, winX - 11, winY + 1, 22, 8, '#bce3f7');
+            px(wctx, winX - 11, winY + 6, 22, 3, '#84b86a');
+            px(wctx, winX - 1, winY + 1, 2, 8, '#7d5e46');
+            px(wctx, winX - 11, winY + 1, 4, 8, curtCol);
+            px(wctx, winX + 7, winY + 1, 4, 8, curtCol);
+          }
+        }
+
+        if (map.phase === 4) {
+          for (const cx of [26, 30]) {
+            px(wctx, cx * TILE + 1, 3 * TILE + 3, 28, 9, '#473326');
+            px(wctx, cx * TILE + 2, 3 * TILE + 4, 26, 7, '#c79663');
+          }
+          px(wctx, 8 * TILE + 7, 14 * TILE + 3, 18, 10, '#473326');
+          px(wctx, 8 * TILE + 8, 14 * TILE + 4, 16, 8, '#d4effc');
+          for (const [fx, fy, c1] of [[11, 3, '#82b570'], [25, 15, '#e8a87c'], [33, 15, '#85b3d9']]) {
+            px(wctx, fx * TILE + 3, fy * TILE + 4, 11, 8, '#473326');
+            px(wctx, fx * TILE + 4, fy * TILE + 5, 9, 6, '#fffaf0');
+            px(wctx, fx * TILE + 5, fy * TILE + 6, 7, 4, c1);
+          }
+        }
+
+        for (const d of map.doorways) {
+          px(wctx, d.x * TILE, d.y * TILE, 2, d.h * TILE, '#6e492d');
+          px(wctx, (d.x + d.w) * TILE - 2, d.y * TILE, 2, d.h * TILE, '#6e492d');
+        }
+      }
+
+      render(entities, selectedId, cam, sim, animTime, map, grid) {
+        const ctx = this.ctx;
+        const w = this.canvas.width;
+        const h = this.canvas.height;
+        ctx.imageSmoothingEnabled = false;
+
+        ctx.fillStyle = '#2d4029';
+        ctx.fillRect(0, 0, w, h);
+
+        ctx.save();
+        ctx.translate(Math.round(w / 2), Math.round(h / 2));
+        ctx.scale(cam.zoom, cam.zoom);
+        ctx.translate(Math.round(-cam.x), Math.round(-cam.y));
+
+        ctx.drawImage(this.floorCanvas, 0, 0);
+        ctx.drawImage(this.wallCanvas, 0, 0);
+
+        for (const z of map.outdoorZones) {
+          if (z.kind === 'pool') {
+            for (let i = 0; i < 6; i++) {
+              const rx = z.x * TILE + 12 + ((i * 23 + Math.floor(animTime * 9)) % (z.w * TILE - 24));
+              const ry = z.y * TILE + 14 + (i * 19) % (z.h * TILE - 24);
+              px(ctx, rx, ry, 10, 2, 'rgba(225, 250, 255, 0.55)');
+            }
+            const fx = (z.x + 2) * TILE + Math.sin(animTime * 1.4) * 4;
+            const fy = (z.y + 3) * TILE + Math.cos(animTime * 1.1) * 3;
+            rpx(ctx, fx, fy, 10, 10, '#d95b7a');
+            rpx(ctx, fx + 1, fy + 1, 8, 8, '#ff94b0');
+            px(ctx, fx + 3, fy + 3, 4, 4, '#5ab2e6');
+          }
+        }
+        if (map.pond) {
+          const pd = map.pond;
+          const rx = (pd.x + 2) * TILE + Math.sin(animTime * 2) * 8;
+          const ry = (pd.y + 3) * TILE;
+          px(ctx, rx, ry, 12, 2, 'rgba(220, 248, 255, 0.55)');
+        }
+
+        const queue = [];
+
+        const drawStool = (sx, sy, hasBack) => {
+          rpx(ctx, sx + 2, sy + 11, 10, 3, 'rgba(42,26,14,0.18)');
+          px(ctx, sx + 3, sy + 8, 2, 4, '#473326');
+          px(ctx, sx + 9, sy + 8, 2, 4, '#473326');
+          rpx(ctx, sx + 2, sy + 4, 10, 6, '#473326');
+          px(ctx, sx + 3, sy + 5, 8, 4, '#cc9663');
+          px(ctx, sx + 3, sy + 5, 8, 1, '#e6b88a');
+          if (hasBack) {
+            rpx(ctx, sx + 2, sy + 1, 10, 4, '#473326');
+            px(ctx, sx + 3, sy + 2, 8, 2, '#a36e43');
+          }
+        };
+
+        const drawNightstand = (nx, ny, withLamp) => {
+          rpx(ctx, nx + 2, ny + 13, 12, 3, 'rgba(42,26,14,0.20)');
+          rpx(ctx, nx + 2, ny + 2, 12, 12, '#473326');
+          px(ctx, nx + 3, ny + 3, 10, 5, '#c49162');
+          px(ctx, nx + 3, ny + 9, 10, 4, '#94633a');
+          if (withLamp) {
+            px(ctx, nx + 7, ny + 1, 2, 3, '#6e492d');
+            rpx(ctx, nx + 4, ny - 5, 8, 6, '#473326');
+            rpx(ctx, nx + 5, ny - 4, 6, 4, '#fff2bd');
+          }
+        };
+
+        const drawLeafyPlant = (px0, py0) => {
+          rpx(ctx, px0 + 3, py0 + 13, 10, 3, 'rgba(42,26,14,0.20)');
+          rpx(ctx, px0 + 4, py0 + 8, 8, 7, '#473326');
+          px(ctx, px0 + 5, py0 + 9, 6, 5, '#c47152');
+          rpx(ctx, px0 + 2, py0 + 2, 12, 7, '#35592c');
+          rpx(ctx, px0 + 3, py0 + 3, 10, 5, '#599c4d');
+          px(ctx, px0 + 6, py0 + 1, 4, 4, '#83cc70');
+        };
+
+        const drawBush = (bx, by, flowerCol) => {
+          const sway = Math.round(Math.sin(animTime * 1.6 + bx * 0.1) * 0.6);
+          rpx(ctx, bx + 1 + sway, by + 3, 14, 11, '#314d28');
+          rpx(ctx, bx + 2 + sway, by + 4, 12, 9, '#538a45');
+          rpx(ctx, bx + 3 + sway, by + 4, 9, 5, '#73b05d');
+          if (flowerCol) {
+            px(ctx, bx + 4 + sway, by + 6, 2, 2, flowerCol);
+            px(ctx, bx + 10 + sway, by + 8, 2, 2, flowerCol);
+          }
+        };
+
+        for (const f of map.furniture) {
+          const sp = getPropSprite(f);
+          queue.push({
+            sortY: (f.y + f.h) * TILE - (f.kind === 'train_track' ? 12 : 2),
+            draw: () => {
+              ctx.drawImage(sp, f.x * TILE - 6, f.y * TILE - 6);
+              if (f.kind === 'swing') {
+                const bx = f.x * TILE + 2, by = f.y * TILE + 1, bw = f.w * TILE - 4;
+                const sw = Math.sin(animTime * 3.2) * 2.5;
+                for (let idx = 0; idx < 2; idx++) {
+                  const sx = idx === 0 ? bx + 13 : bx + bw - 24;
+                  const dir = idx === 0 ? sw : -sw;
+                  px(ctx, sx + 1, by + 6, 1, 14, '#9aa8b5');
+                  px(ctx, sx + 9, by + 6, 1, 14, '#9aa8b5');
+                  rpx(ctx, sx + dir, by + 19, 11, 5, '#3f2c1e');
+                  px(ctx, sx + 1 + dir, by + 20, 9, 3, '#f2be49');
+                }
+              }
+              if (f.kind === 'train_track') {
+                const t = (animTime * 0.45) % 1;
+                const xMin = f.x * TILE + 8, xMax = (f.x + f.w) * TILE - 14;
+                const yMin = f.y * TILE + 8, yMax = (f.y + f.h) * TILE - 16;
+                let tx = xMin, ty = yMin;
+                if (t < 0.25) tx = xMin + (xMax - xMin) * (t / 0.25);
+                else if (t < 0.5) { tx = xMax; ty = yMin + (yMax - yMin) * ((t - 0.25) / 0.25); }
+                else if (t < 0.75) { tx = xMax - (xMax - xMin) * ((t - 0.5) / 0.25); ty = yMax; }
+                else { ty = yMax - (yMax - yMin) * ((t - 0.75) / 0.25); }
+                rpx(ctx, tx, ty, 7, 5, '#3f2c1e');
+                px(ctx, tx + 1, ty + 1, 5, 3, '#d9534f');
+              }
+              if (f.kind === 'bbq_grill') {
+                for (let s = 0; s < 3; s++) {
+                  const ph = (animTime * 0.9 + s * 0.33) % 1;
+                  px(ctx, f.x * TILE + 12 + Math.sin(animTime * 3 + s) * 3, f.y * TILE + 2 - ph * 14, 4, 3, `rgba(250,248,242,${(0.55 * (1 - ph)).toFixed(2)})`);
+                }
+              }
+            }
+          });
+        }
+
+        if (map.phase === 4) {
+          const curHour = sim.minutes / 60;
+          const lightsOn = this.lightingMode === 'evening' || this.lightingMode === 'golden' ||
+            (this.lightingMode === 'auto' && (curHour >= 17 || curHour < 7));
+
+          queue.push({ sortY: 5 * TILE + 12, draw: () => {
+            drawNightstand(5 * TILE, 4 * TILE, true);
+            drawNightstand(9 * TILE, 4 * TILE, true);
+          }});
+          queue.push({ sortY: 5 * TILE + 14, draw: () => drawLeafyPlant(16 * TILE, 4 * TILE) });
+          queue.push({ sortY: 17 * TILE + 14, draw: () => drawLeafyPlant(12 * TILE, 15 * TILE) });
+
+          for (let i = 0; i < 4; i++) {
+            const sx = (27 + i) * TILE + 1;
+            const occN = entities.find(e => e.active && e.slotId === `eat_n${i + 1}`);
+            const occS = entities.find(e => e.active && e.slotId === `eat_s${i + 1}`);
+            const pullN = occN ? Math.round((occN.seatProgress || 0) * 3) : 0;
+            const pullS = occS ? Math.round((occS.seatProgress || 0) * 3) : 0;
+            queue.push({ sortY: 8 * TILE + 5 - pullN, draw: () => drawStool(sx, 8 * TILE + 1 - pullN, true) });
+            queue.push({ sortY: 12 * TILE + 2 + pullS, draw: () => drawStool(sx, 12 * TILE + 1 + pullS, false) });
+          }
+
+          queue.push({ sortY: 9 * TILE + 14, draw: () => {
+            const kx = 34 * TILE + 2, ky = 6 * TILE;
+            rpx(ctx, kx, ky, 14, 34, '#473326');
+            px(ctx, kx + 1, ky + 1, 12, 32, '#f5f2eb');
+            rpx(ctx, kx + 3, ky + 5, 8, 8, '#38414a');
+          }});
+          queue.push({ sortY: 13 * TILE + 12, draw: () => drawLeafyPlant(34 * TILE, 12 * TILE) });
+
+          queue.push({ sortY: 17 * TILE + 14, draw: () => {
+            drawLeafyPlant(25 * TILE + 4, 16 * TILE + 2);
+            drawLeafyPlant(31 * TILE + 6, 16 * TILE + 2);
+          }});
+          queue.push({ sortY: 22 * TILE + 10, draw: () => {
+            drawNightstand(25 * TILE + 2, 21 * TILE + 2, true);
+            drawNightstand(31 * TILE + 4, 21 * TILE + 2, true);
+          }});
+          queue.push({ sortY: 20 * TILE + 8, draw: () => {
+            const cx = 28 * TILE + 2, cy = 19 * TILE + 5;
+            rpx(ctx, cx, cy, 28, 12, '#473326');
+            px(ctx, cx + 1, cy + 1, 26, 8, '#cc9663');
+            px(ctx, cx + 5, cy + 3, 7, 5, '#fffaf0');
+            px(ctx, cx + 15, cy + 3, 7, 5, '#5fa3b8');
+          }});
+
+          queue.push({ sortY: 32 * TILE + 6, draw: () => {
+            const mx = 19 * TILE + 2, my = 32 * TILE + 6;
+            rpx(ctx, mx, my, 28, 9, '#473326');
+            px(ctx, mx + 1, my + 1, 26, 7, '#cc9562');
+            drawLeafyPlant(18 * TILE, 34 * TILE - 4);
+            drawLeafyPlant(22 * TILE, 34 * TILE - 4);
+          }});
+
+          queue.push({ sortY: 13 * TILE + 4, draw: () => {
+            const sx = 46 * TILE + 2, sy = 12 * TILE + 4;
+            const tilt = Math.sin(animTime * 2.2) * 1.5;
+            px(ctx, sx + 14, sy + 3, 4, 6, '#38414a');
+            px(ctx, sx + 1, sy + 2 + tilt, 15, 3, '#473326');
+            px(ctx, sx + 2, sy + 3 + tilt, 13, 1, '#e86a58');
+            px(ctx, sx + 16, sy + 2 - tilt, 15, 3, '#473326');
+            px(ctx, sx + 17, sy + 3 - tilt, 13, 1, '#4c88b8');
+          }});
+
+          queue.push({ sortY: 5 * TILE + 12, draw: () => {
+            for (const lx of [58 * TILE, 62 * TILE]) {
+              rpx(ctx, lx, 4 * TILE + 4, 24, 10, '#473326');
+              px(ctx, lx + 1, 4 * TILE + 5, 22, 8, '#f7f0e1');
+            }
+            rpx(ctx, 61 * TILE, 4 * TILE, 15, 11, '#d95c57');
+            px(ctx, 61 * TILE + 3, 4 * TILE + 1, 9, 9, '#fffaf0');
+          }});
+
+          queue.push({ sortY: 27 * TILE, draw: () => {
+            const lx = 41 * TILE + 4, ly = 16 * TILE + 6, span = 11 * TILE;
+            px(ctx, lx, ly, span, 1, '#473326');
+            for (let i = 0; i < 8; i++) {
+              const bx = lx + 6 + i * 22;
+              px(ctx, bx, ly + 1, 3, 3, lightsOn ? '#fff2a6' : '#e0d9cc');
+            }
+          }});
+          queue.push({ sortY: 26 * TILE + 12, draw: () => {
+            for (const gy of [18, 22]) {
+              const vx = 58 * TILE, vy = gy * TILE;
+              rpx(ctx, vx, vy, 64, 34, '#5e3f28');
+              px(ctx, vx + 3, vy + 3, 58, 28, '#7a563b');
+              for (let i = 0; i < 4; i++) {
+                drawBush(vx + 4 + i * 14, vy + 2, gy === 18 ? '#e8685a' : '#f2c955');
+                drawBush(vx + 4 + i * 14, vy + 14, gy === 18 ? '#f7b2c6' : '#ffffff');
+              }
+            }
+          }});
+
+          queue.push({ sortY: 35 * TILE + 2, draw: () => {
+            for (const fx of [5, 8, 11, 24, 27, 30, 33]) {
+              rpx(ctx, fx * TILE, 34 * TILE + 2, 28, 12, '#6e492d');
+              drawBush(fx * TILE, 33 * TILE + 12, '#f7b2c6');
+              drawBush(fx * TILE + 12, 33 * TILE + 12, '#fff29c');
+            }
+          }});
+          const bushes = [
+            [39,5,'#f7b2c6'],[39,9,'#fff29c'],[52,4,'#fff29c'],[52,13,'#f7b2c6'],
+            [65,15,'#fff29c'],[65,30,'#f7b2c6'],[55,33,'#fff29c'],[62,33,'#f7b2c6'],
+            [63,40,'#fff29c'],[42,36,'#f7b2c6'],[45,42,'#fff29c'],[50,44,'#f7b2c6']
+          ];
+          for (const [bx, by, fc] of bushes) {
+            queue.push({ sortY: (by + 1) * TILE, draw: () => drawBush(bx * TILE, by * TILE, fc) });
+          }
+        }
+
+        for (const t of map.trees) {
+          const sp = getTreeSprite(t.kind);
+          const sway = Math.round(Math.sin(animTime * 1.4 + t.x * 0.2) * 0.7);
+          queue.push({
+            sortY: (t.y + 2) * TILE + 8,
+            draw: () => ctx.drawImage(sp, t.x * TILE - 10 + sway, t.y * TILE - 20)
+          });
+        }
+
+        for (const lp of map.lamps) {
+          queue.push({
+            sortY: (lp.y + 1) * TILE,
+            draw: () => {
+              const lx = lp.x * TILE + 6, ly = lp.y * TILE - 6;
+              px(ctx, lx + 1, ly + 4, 2, 14, '#38414a');
+              rpx(ctx, lx - 1, ly, 6, 5, '#38414a');
+              px(ctx, lx, ly + 1, 4, 3, '#fff2b3');
+            }
+          });
+        }
+
+        for (const ent of entities) {
+          if (!ent.active) continue;
+          let pullOffset = 0;
+          let swingShiftX = 0;
+          if (ent.slotId && ent.slotId.startsWith('eat_n')) pullOffset = -Math.round((ent.seatProgress || 0) * 3);
+          else if (ent.slotId && ent.slotId.startsWith('eat_s')) pullOffset = Math.round((ent.seatProgress || 0) * 3);
+          else if (ent.slotId && ent.slotId.startsWith('swing')) {
+            const sw = Math.sin(animTime * 3.2) * 2.5;
+            swingShiftX = Math.round(ent.slotId === 'swing_1' ? sw : -sw);
+            pullOffset = 2;
+          }
+
+          const ex = Math.round(ent.x * TILE) + swingShiftX;
+          const ey = Math.round(ent.y * TILE) + pullOffset;
+          const isNorthSeated = ent.slotId && (ent.slotId.startsWith('eat_n') || ent.slotId === 'bbq_eat_1' || ent.slotId === 'eat_1' || ent.slotId === 'eat_2');
+          const isSouthSeated = ent.slotId && (ent.slotId.startsWith('eat_s') || ent.slotId === 'bbq_eat_2');
+          const isToiletSeated = ent.slotId === 'toilet_1';
+          const isSwingSeated = Boolean(ent.slotId && ent.slotId.startsWith('swing'));
+          const sortAdj = isNorthSeated ? -2 : (isSouthSeated || isToiletSeated || isSwingSeated) ? 6 : 0;
+
+          queue.push({
+            sortY: ey + sortAdj,
+            draw: () => {
+              if (selectedId === ent.id) {
+                ctx.strokeStyle = '#f2c96b';
+                ctx.lineWidth = 1.5;
+                ctx.beginPath();
+                ctx.ellipse(ex, ey, 8, 4, 0, 0, Math.PI * 2);
+                ctx.stroke();
+              }
+              if (ent.species === 'human') drawHumanSprite(ctx, ent, ex, ey, animTime, map.phase);
+              else drawAnimalSprite(ctx, ent, ex, ey, animTime);
+            }
+          });
+        }
+
+        queue.sort((a, b) => a.sortY - b.sortY);
+        for (const item of queue) item.draw();
+
+        if (this.showGrid) {
+          for (let y = 0; y < grid.h; y++) {
+            for (let x = 0; x < grid.w; x++) {
+              const v = grid.get(x, y);
+              if (v === 1) px(ctx, x * TILE, y * TILE, TILE, TILE, 'rgba(220,50,50,0.32)');
+              else if (v === 2) px(ctx, x * TILE, y * TILE, TILE, TILE, 'rgba(240,180,40,0.32)');
+              else if (v === 3) px(ctx, x * TILE, y * TILE, TILE, TILE, 'rgba(50,150,255,0.32)');
+            }
+          }
+        }
+
+        const hour = sim.minutes / 60;
+        let phaseLight = this.lightingMode;
+        if (phaseLight === 'auto') {
+          if (hour >= 6 && hour < 10) phaseLight = 'morning';
+          else if (hour >= 10 && hour < 17) phaseLight = 'day';
+          else if (hour >= 17 && hour < 19.5) phaseLight = 'golden';
+          else phaseLight = 'evening';
+        }
+
+        if (phaseLight === 'morning') {
+          ctx.fillStyle = 'rgba(255, 240, 200, 0.08)';
+          ctx.fillRect(0, 0, map.width * TILE, map.height * TILE);
+        } else if (phaseLight === 'golden') {
+          ctx.fillStyle = 'rgba(235, 135, 55, 0.18)';
+          ctx.fillRect(0, 0, map.width * TILE, map.height * TILE);
+        } else if (phaseLight === 'evening') {
+          ctx.fillStyle = 'rgba(18, 28, 58, 0.42)';
+          ctx.fillRect(0, 0, map.width * TILE, map.height * TILE);
+          ctx.fillStyle = 'rgba(255, 214, 130, 0.16)';
+          for (const r of map.rooms) ctx.fillRect(r.x * TILE, r.y * TILE, r.w * TILE, r.h * TILE);
+        }
+
+        ctx.restore();
+
+        ctx.save();
+        ctx.setTransform(1, 0, 0, 1, 0, 0);
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+
+        const placedLabels = [];
+        for (const ent of entities) {
+          if (!ent.active) continue;
+          const labelMode = sim.labelMode || 'auto';
+          const speaking = Boolean(ent.speech && ent.speechTimer > 0);
+          const isImportant = selectedId === ent.id || sim.hoveredEntity === ent.id || speaking;
+          if (labelMode === 'off' && !speaking) continue;
+          if (labelMode === 'auto' && cam.zoom < 1.15 && !isImportant) continue;
+
+          const sx = Math.round(w / 2 + (ent.x * TILE - cam.x) * cam.zoom);
+          let sy = Math.round(h / 2 + ((ent.y * TILE - 25) - cam.y) * cam.zoom);
+          if (sx < -60 || sx > w + 60 || sy < -30 || sy > h + 30) continue;
+
+          ctx.font = '700 9px "Silkscreen", monospace';
+          const txt = ent.name.toUpperCase();
+          const tw = Math.round(ctx.measureText(txt).width + 10);
+
+          for (const prev of placedLabels) {
+            if (Math.abs(sx - prev.x) < (tw + prev.w) * 0.5 + 4 && Math.abs(sy - prev.y) < 15) {
+              sy = prev.y - 16;
+            }
+          }
+          placedLabels.push({ x: sx, y: sy, w: tw });
+
+          if (labelMode !== 'off' && (labelMode === 'all' || cam.zoom >= 1.15 || isImportant)) {
+            const lx = Math.max(tw / 2 + 4, Math.min(w - tw / 2 - 4, sx));
+            const ly = Math.max(46, Math.min(h - 46, sy));
+            ctx.fillStyle = selectedId === ent.id ? 'rgba(65, 42, 18, 0.94)' : 'rgba(34, 24, 18, 0.86)';
+            ctx.fillRect(lx - tw / 2, ly - 7, tw, 14);
+            ctx.strokeStyle = selectedId === ent.id ? '#f2c96b' : '#5e4635';
+            ctx.lineWidth = 1;
+            ctx.strokeRect(lx - tw / 2 + 0.5, ly - 6.5, tw - 1, 13);
+            ctx.fillStyle = '#fffaf0';
+            ctx.fillText(txt, lx, ly + 0.5);
+          }
+
+          if (speaking) {
+            const stxt = ent.speech;
+            const bw = Math.round(ctx.measureText(stxt).width + 24);
+            const bx = Math.max(bw / 2 + 6, Math.min(w - bw / 2 - 6, sx));
+            const by = Math.max(52, Math.min(h - 52, sy - 21));
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect(bx - bw / 2, by - 9, bw, 18);
+            ctx.strokeStyle = '#3f2c1e';
+            ctx.lineWidth = 1.5;
+            ctx.strokeRect(bx - bw / 2 + 0.5, by - 8.5, bw - 1, 17);
+            drawBubbleIcon(ctx, ent.speechCat || 'social', bx - bw / 2 + 4, by - 5);
+            ctx.fillStyle = '#3f2c1e';
+            ctx.fillText(stxt, bx + 5, by + 0.5);
+          }
+        }
+        ctx.restore();
+      }
+    }
+
+    // Simulation engine, Utility AI, schedules, economy, and save/load state
+    const canvas = document.getElementById('game-canvas');
+    const camera = new Camera(canvas);
+    const renderer = new WorldRenderer(canvas);
+
+    let audioCtx = null;
+    let lastStepCueTime = 0;
+
+    function playSoundCue(kind) {
+      if (!sim.audioEnabled) return;
+      try {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContextClass) return;
+        if (!audioCtx) audioCtx = new AudioContextClass();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+
+        const now = audioCtx.currentTime;
+        if (kind === 'step') {
+          if (now - lastStepCueTime < 0.24) return;
+          lastStepCueTime = now;
+        }
+
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        if (kind === 'step') {
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(165, now);
+          osc.frequency.exponentialRampToValueAtTime(95, now + 0.045);
+          gain.gain.setValueAtTime(0.025, now);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.05);
+          osc.connect(gain); gain.connect(audioCtx.destination);
+          osc.start(now); osc.stop(now + 0.055);
+        } else if (kind === 'seat') {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(240, now);
+          osc.frequency.exponentialRampToValueAtTime(180, now + 0.09);
+          gain.gain.setValueAtTime(0.04, now);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.1);
+          osc.connect(gain); gain.connect(audioCtx.destination);
+          osc.start(now); osc.stop(now + 0.11);
+        } else {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(520, now);
+          osc.frequency.exponentialRampToValueAtTime(660, now + 0.08);
+          gain.gain.setValueAtTime(0.03, now);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.09);
+          osc.connect(gain); gain.connect(audioCtx.destination);
+          osc.start(now); osc.stop(now + 0.095);
+        }
+      } catch (_err) {
+        // Ignore restricted audio environments gracefully
+      }
+    }
+
+    let currentMap = null;
+    let currentGrid = null;
+    let entities = [];
+    let slotLocks = new Map();
+    let activeTab = null;
+
+    const sim = {
+      phase: 4,
+      dayCount: 1,
+      dayOfWeek: 5,
+      minutes: 10 * 60 + 30,
+      speed: 1,
+      savings: 30000,
+      lastBillDay: 0,
+      selectedId: 'papa',
+      hoveredEntity: null,
+      hoveredProp: null,
+      labelMode: 'auto',
+      audioEnabled: false,
+      devMode: false,
+      memories: ['Welcome to Rumah Kita! Your virtual family life begins.']
+    };
+
+    function addMemory(text) {
+      const stamp = `${DAYS[sim.dayOfWeek]} D${sim.dayCount}`;
+      sim.memories.unshift(`[${stamp}] ${text}`);
+      if (sim.memories.length > 25) sim.memories.pop();
+    }
+
+    function say(ent, category) {
+      const activeSpeakers = entities.filter(e => e.active && e.id !== ent.id && e.speech && e.speechTimer > 0);
+      if (activeSpeakers.length >= 2) {
+        activeSpeakers.sort((a, b) => a.speechTimer - b.speechTimer);
+        const oldest = activeSpeakers.find(e => e.id !== sim.selectedId) || activeSpeakers[0];
+        if (oldest) { oldest.speech = null; oldest.speechTimer = 0; }
+      }
+      const pool = BILINGUAL_LINES[category] || BILINGUAL_LINES.social;
+      ent.speech = pool[Math.floor(Math.random() * pool.length)];
+      ent.speechCat = category;
+      ent.speechTimer = 3.8;
+      if (ent.id === sim.selectedId) playSoundCue('bubble');
+    }
+
+    function releaseEntitySlot(ent) {
+      if (ent.slotId) {
+        const lock = slotLocks.get(ent.slotId);
+        if (lock && lock.holderId === ent.id) slotLocks.delete(ent.slotId);
+        const s = currentMap.activitySlots.find(x => x.id === ent.slotId);
+        if (s && ['sleep', 'swim', 'sit', 'work', 'eat'].includes(ent.state)) {
+          ent.x = s.approach[0] + 0.5;
+          ent.y = s.approach[1] + 0.5;
+        }
+        ent.slotId = null;
+      }
+      ent.seatProgress = 0;
+    }
+
+    function claimSlot(ent, slot) {
+      releaseEntitySlot(ent);
+      slotLocks.set(slot.id, { holderId: ent.id, time: performance.now() });
+      ent.slotId = slot.id;
+      ent.path = findPathAStar(currentGrid, ent.x, ent.y, slot.approach[0], slot.approach[1]);
+      ent.state = 'walk';
+      ent.activityLabel = `HEADING TO ${slot.objId.replace(/^F_|^Z\d+_/, '').replace(/_/g, ' ')}`;
+      ent.timer = 14 + Math.random() * 10;
+    }
+
+    function callFamilyGathering(mode) {
+      const activeHumans = entities.filter(e => e.active && e.species === 'human');
+      let routed = 0;
+      for (const ent of activeHumans) {
+        const preferredSlots = currentMap.activitySlots.filter(s =>
+          !slotLocks.has(s.id) &&
+          (s.roles.includes(ent.id) || s.roles.includes('human')) &&
+          (mode === 'meal'
+            ? (s.id.startsWith('eat_') || s.id.startsWith('bbq_eat_'))
+            : (s.id.startsWith('sofa_') || s.id.startsWith('chair_') || s.id.startsWith('bbq_')))
+        );
+        if (preferredSlots.length > 0) {
+          claimSlot(ent, preferredSlots[0]);
+          ent.bond = Math.min(100, (ent.bond || 80) + 2);
+          routed++;
+        }
+      }
+      const caller = entities.find(e => e.id === sim.selectedId && e.active) || activeHumans[0];
+      if (caller) say(caller, mode === 'meal' ? 'eat' : 'social');
+      addMemory(mode === 'meal' ? 'Called the family together for a warm meal!' : 'Gathered the family together to chat and bond!');
+      showToast(routed > 0 ? `${mode === 'meal' ? 'Jom makan!' : 'Family gathering!'} (${routed} joining)` : 'Everyone is already gathered!');
+      if (activeTab === 'family') renderDrawer('family');
+    }
+
+    function isWeekend() {
+      return sim.dayOfWeek === 5 || sim.dayOfWeek === 6;
+    }
+
+    function loadPhase(phase, resetFunds = false) {
+      sim.phase = phase;
+      if (resetFunds) sim.savings = phase === 1 ? 1500 : PHASE_ECONOMY[phase].upgradeCost;
+      currentMap = buildPhaseMap(phase);
+      currentGrid = new CollisionGrid(currentMap);
+      slotLocks.clear();
+
+      renderer.bake(currentMap, currentGrid);
+      camera.setWorld(currentMap.width, currentMap.height);
+
+      entities = CAST_DEFS.map(def => {
+        const home = def.home[phase] || def.home[4] || [currentMap.gateTile.x, currentMap.gateTile.y - 2];
+        const safe = findNearestWalkable(currentGrid, home[0], home[1]);
+        const active = phase >= def.minPhase && (def.role !== 'visitor' || (phase === 4 && isWeekend() && sim.minutes >= 9 * 60 && sim.minutes < 20 * 60));
+        return {
+          ...def,
+          x: safe.x, y: safe.y,
+          facing: 'S',
+          state: 'idle',
+          seatProgress: 0,
+          active,
+          offScreenWork: false,
+          path: [],
+          slotId: null,
+          timer: 1 + Math.random() * 4,
+          speech: null,
+          speechCat: 'social',
+          speechTimer: 0,
+          activityLabel: 'AT HOME',
+          bond: def.role === 'parent' ? 88 : def.role === 'child' ? 85 : 78,
+          needs: { energy: 82, hunger: 78, fun: 80, social: 84 }
+        };
+      });
+
+      if (!entities.some(e => e.id === sim.selectedId && e.active)) sim.selectedId = 'papa';
+      document.getElementById('phase-badge').textContent = `P${phase} (${currentMap.width}×${currentMap.height})`;
+      document.querySelectorAll('#phase-controls button').forEach(b => b.classList.toggle('active', Number(b.dataset.phase) === phase));
+      updateHUD();
+      if (activeTab) renderDrawer(activeTab);
+    }
+
+    function pickNextActivity(ent) {
+      const hour = sim.minutes / 60;
+      const weekday = !isWeekend();
+
+      const shouldCommute = weekday && hour >= 8 && hour < 18 &&
+        ((ent.id === 'mama') || (ent.id === 'papa' && sim.phase < 4));
+      if (shouldCommute && !ent.offScreenWork) {
+        releaseEntitySlot(ent);
+        ent.path = findPathAStar(currentGrid, ent.x, ent.y, currentMap.gateTile.x, currentMap.gateTile.y);
+        ent.state = 'walk';
+        ent.commutingOut = true;
+        ent.activityLabel = 'COMMUTING TO WORK';
+        say(ent, 'work');
+        return;
+      }
+
+      if (weekday && hour >= 8 && hour < 18 && ent.id === 'papa' && sim.phase === 4) {
+        const desk = currentMap.activitySlots.find(s => s.id === 'wfh_papa' && !slotLocks.has(s.id));
+        if (desk) { claimSlot(ent, desk); return; }
+      }
+
+      const isKid = ent.id === 'isaac' || ent.id === 'hayyan';
+      const isParent = ent.id === 'papa' || ent.id === 'mama';
+      const wantSleep = (isKid && (hour >= 21 || hour < 6)) || (isParent && (hour >= 22.5 || hour < 6)) || ent.needs.energy < 28;
+
+      const eligible = currentMap.activitySlots.filter(s => {
+        if (slotLocks.has(s.id)) return false;
+        if (s.roles.includes(ent.id)) return true;
+        if (s.roles.includes('human') && ent.species === 'human') return true;
+        return false;
+      });
+
+      if (wantSleep) {
+        const bed = eligible.find(s => s.state === 'sleep');
+        if (bed) { claimSlot(ent, bed); return; }
+      }
+
+      let targetNeed = null;
+      if (ent.needs.hunger < 45 && ent.species === 'human') targetNeed = 'hunger';
+      else if (ent.needs.fun < 50) targetNeed = 'fun';
+      else if (ent.needs.social < 50 && ent.species === 'human') targetNeed = 'social';
+
+      const matching = targetNeed ? eligible.filter(s => s.need === targetNeed) : eligible;
+      if (matching.length > 0 && Math.random() < 0.8) {
+        const pick = matching[Math.floor(Math.random() * matching.length)];
+        claimSlot(ent, pick);
+        return;
+      }
+
+      releaseEntitySlot(ent);
+      const wander = findNearestWalkable(currentGrid, ent.x + (Math.random() * 8 - 4), ent.y + (Math.random() * 8 - 4));
+      ent.path = findPathAStar(currentGrid, ent.x, ent.y, wander.x, wander.y);
+      ent.state = 'walk';
+      ent.activityLabel = 'STROLLING';
+      ent.timer = 4 + Math.random() * 5;
+    }
+
+    function updateSimulation(dt) {
+      if (sim.speed === 0) return;
+      const simDt = dt * sim.speed;
+
+      const prevMin = sim.minutes;
+      sim.minutes += simDt * 5;
+      const prevHour = Math.floor(prevMin / 60);
+      const curHour = Math.floor(sim.minutes / 60);
+
+      if (!isWeekend() && prevHour < 18 && curHour >= 18) {
+        const econ = PHASE_ECONOMY[sim.phase];
+        const daily = Math.round((econ.papaSal + econ.mamaSal) / 22);
+        sim.savings += daily;
+        showToast(`Weekday Salary Credited: +RM ${daily.toLocaleString()}`);
+        for (const e of entities) {
+          if (e.offScreenWork) {
+            e.offScreenWork = false;
+            e.active = true;
+            e.x = currentMap.gateTile.x + 0.5;
+            e.y = currentMap.gateTile.y - 0.5;
+            e.activityLabel = 'RETURNED FROM WORK';
+            say(e, 'social');
+          }
+        }
+      }
+
+      if (sim.phase === 4 && isWeekend()) {
+        if (prevHour < 9 && curHour >= 9) {
+          let offset = 0;
+          for (const e of entities) {
+            if (e.role === 'visitor') {
+              e.active = true;
+              e.x = currentMap.gateTile.x + (offset % 3) - 0.5;
+              e.y = currentMap.gateTile.y - 1 - Math.floor(offset / 3);
+              e.timer = 0.5 + offset * 0.4;
+              if (offset === 0) say(e, 'visitor');
+              offset++;
+            }
+          }
+          addMemory('Extended family arrived for the weekend gathering!');
+          showToast('Extended family arrived! Assalamualaikum!');
+        }
+        if (prevHour < 20 && curHour >= 20) {
+          for (const e of entities) {
+            if (e.role === 'visitor') {
+              releaseEntitySlot(e);
+              e.active = false;
+            }
+          }
+          showToast('Extended family headed home. See you next weekend!');
+        }
+      }
+
+      if (sim.minutes >= 24 * 60) {
+        sim.minutes -= 24 * 60;
+        sim.dayCount++;
+        sim.dayOfWeek = (sim.dayOfWeek + 1) % 7;
+        if (sim.dayCount - sim.lastBillDay >= 30) {
+          const bill = PHASE_ECONOMY[sim.phase].bills;
+          sim.savings = Math.max(0, sim.savings - bill);
+          sim.lastBillDay = sim.dayCount;
+          addMemory(`Monthly household bills paid: -RM ${bill.toLocaleString()}`);
+          showToast(`Monthly Bills Paid: -RM ${bill.toLocaleString()}`);
+        }
+        saveGame(true);
+      }
+
+      const now = performance.now();
+      for (const [sid, lock] of slotLocks.entries()) {
+        const holder = entities.find(e => e.id === lock.holderId);
+        if (!holder || !holder.active || (holder.state === 'walk' && now - lock.time > 18000)) {
+          slotLocks.delete(sid);
+          if (holder) holder.slotId = null;
+        }
+      }
+
+      for (const ent of entities) {
+        if (!ent.active) continue;
+        if (ent.speechTimer > 0) ent.speechTimer = Math.max(0, ent.speechTimer - dt);
+
+        const isSeated = ent.state === 'sit' || ent.state === 'eat' || ent.state === 'work';
+        ent.seatProgress = Math.max(0, Math.min(1, (ent.seatProgress || 0) + (isSeated ? 3.5 : -4.0) * dt));
+
+        ent.needs.energy = Math.max(5, Math.min(100, ent.needs.energy + (ent.state === 'sleep' ? 8 : -0.35) * simDt));
+        ent.needs.hunger = Math.max(5, Math.min(100, ent.needs.hunger + (ent.state === 'eat' ? 12 : -0.45) * simDt));
+        ent.needs.fun = Math.max(5, Math.min(100, ent.needs.fun + ((ent.state === 'play' || ent.state === 'swim' || ent.state === 'sit') ? 9 : -0.35) * simDt));
+        ent.needs.social = Math.max(5, Math.min(100, ent.needs.social + ((ent.state === 'sit' || ent.state === 'eat') ? 6 : -0.25) * simDt));
+
+        if (ent.state === 'sit' || ent.state === 'eat' || ent.state === 'play') {
+          const nearby = entities.some(o => o.active && o.id !== ent.id && Math.hypot(o.x - ent.x, o.y - ent.y) < 3.5);
+          if (nearby) ent.bond = Math.min(100, (ent.bond || 80) + 0.18 * simDt);
+        }
+
+        if (ent.state === 'walk' && ent.path.length > 0) {
+          const next = ent.path[0];
+          const dx = next.x - ent.x, dy = next.y - ent.y;
+          const dist = Math.hypot(dx, dy);
+          const speed = ent.species === 'human' ? 3.4 : 2.6;
+          if (dist < 0.12) {
+            ent.x = next.x; ent.y = next.y;
+            ent.path.shift();
+          } else {
+            ent.x += (dx / dist) * Math.min(dist, speed * simDt);
+            ent.y += (dy / dist) * Math.min(dist, speed * simDt);
+            ent.facing = Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? 'E' : 'W') : (dy > 0 ? 'S' : 'N');
+            if (ent.id === sim.selectedId) playSoundCue('step');
+          }
+
+          if (ent.path.length === 0) {
+            if (ent.commutingOut) {
+              ent.commutingOut = false;
+              ent.offScreenWork = true;
+              ent.active = false;
+              continue;
+            }
+            if (ent.slotId) {
+              const s = currentMap.activitySlots.find(x => x.id === ent.slotId);
+              if (s) {
+                ent.x = s.target[0];
+                ent.y = s.target[1];
+                ent.facing = s.facing || 'S';
+                ent.state = s.state;
+                ent.activityLabel = `${s.state.toUpperCase()} AT ${s.objId.replace(/^F_|^Z\d+_/, '').replace(/_/g, ' ')}`;
+                if (ent.id === sim.selectedId && (s.state === 'sit' || s.state === 'eat' || s.state === 'work')) {
+                  playSoundCue('seat');
+                }
+                if (Math.random() < 0.45) {
+                  say(ent, ent.species === 'human' ? (s.state === 'eat' ? 'eat' : s.state === 'swim' ? 'swim' : s.state === 'play' ? 'play' : s.state === 'work' ? 'work' : 'social') : 'pet');
+                }
+              }
+            } else {
+              ent.state = 'idle';
+              ent.activityLabel = 'RELAXING';
+            }
+          }
+        } else {
+          ent.timer -= simDt;
+          if (ent.timer <= 0) pickNextActivity(ent);
+        }
+      }
+    }
+
+    // Local-first save/load and JSON export/import helpers
+    function buildSavePayload() {
+      return {
+        schemaVersion: 1,
+        savedAtISO: new Date().toISOString(),
+        phase: sim.phase,
+        dayCount: sim.dayCount,
+        dayOfWeek: sim.dayOfWeek,
+        minutes: sim.minutes,
+        savings: sim.savings,
+        lastBillDay: sim.lastBillDay,
+        memories: sim.memories,
+        entities: entities.map(e => ({ id: e.id, x: e.x, y: e.y, needs: e.needs, bond: e.bond, active: e.active, offScreenWork: e.offScreenWork }))
+      };
+    }
+
+    function saveGame(silent = false) {
+      try {
+        localStorage.setItem(SAVE_KEY, JSON.stringify(buildSavePayload()));
+        if (!silent) showToast('Game saved locally!');
+      } catch (err) {
+        if (!silent) showToast('Could not save to localStorage.');
+      }
+    }
+
+    function applySavePayload(data) {
+      if (!data || !data.phase) return false;
+      sim.dayCount = data.dayCount || 1;
+      sim.dayOfWeek = data.dayOfWeek ?? 5;
+      sim.minutes = data.minutes ?? 630;
+      sim.savings = data.savings ?? 30000;
+      sim.lastBillDay = data.lastBillDay ?? 0;
+      sim.memories = Array.isArray(data.memories) ? data.memories : sim.memories;
+      loadPhase(Math.max(1, Math.min(4, data.phase)), false);
+      if (Array.isArray(data.entities)) {
+        for (const saved of data.entities) {
+          const ent = entities.find(e => e.id === saved.id);
+          if (!ent) continue;
+          const safe = findNearestWalkable(currentGrid, saved.x, saved.y);
+          ent.x = safe.x; ent.y = safe.y;
+          if (saved.needs) ent.needs = { ...ent.needs, ...saved.needs };
+          if (typeof saved.bond === 'number') ent.bond = saved.bond;
+          if (typeof saved.offScreenWork === 'boolean') ent.offScreenWork = saved.offScreenWork;
+        }
+      }
+      return true;
+    }
+
+    function loadSavedGame() {
+      try {
+        const raw = localStorage.getItem(SAVE_KEY);
+        if (!raw) return false;
+        return applySavePayload(JSON.parse(raw));
+      } catch (e) {
+        return false;
+      }
+    }
+
+    // HUD telemetry pills, side drawers, and pointer/keyboard interactions
+    function getZoneName(x, y) {
+      if (!currentMap) return 'GARDEN YARD';
+      for (const r of currentMap.rooms) {
+        if (x >= r.x && x < r.x + r.w && y >= r.y && y < r.y + r.h) return r.name.toUpperCase();
+      }
+      for (const z of currentMap.outdoorZones) {
+        if (x >= z.x && x < z.x + z.w && y >= z.y && y < z.y + z.h && z.name) return z.name.toUpperCase();
+      }
+      return 'GARDEN YARD';
+    }
+
+    function updateHUD() {
+      const hh = String(Math.floor(sim.minutes / 60)).padStart(2, '0');
+      const mm = String(Math.floor(sim.minutes % 60)).padStart(2, '0');
+      document.getElementById('phase-pill').textContent = `PHASE ${sim.phase} ★`;
+      document.getElementById('clock-pill').textContent = `${DAYS[sim.dayOfWeek]} D${sim.dayCount} • ${hh}:${mm}`;
+      document.getElementById('funds-pill').textContent = `RM ${Math.round(sim.savings).toLocaleString()}`;
+      document.getElementById('zoom-label').textContent = `${camera.zoom.toFixed(1)}×`;
+
+      const sel = entities.find(e => e.id === sim.selectedId) || entities[0];
+      if (sel) {
+        document.getElementById('sel-name').textContent = sel.name.toUpperCase();
+        document.getElementById('sel-act').textContent = sel.offScreenWork ? 'WORKING OFF-SCREEN' : sel.activityLabel;
+        document.getElementById('zone-badge').textContent = getZoneName(sel.x, sel.y);
+        const av = document.getElementById('selected-avatar');
+        const actx = av.getContext('2d');
+        actx.clearRect(0, 0, 24, 24);
+        if (sel.species === 'human') drawHumanSprite(actx, { ...sel, state: 'idle', facing: 'S' }, 12, 22, 0, sim.phase);
+        else drawAnimalSprite(actx, { ...sel, state: 'idle' }, 12, 18, 0);
+      }
+    }
+
+    function renderDrawer(tab) {
+      activeTab = tab;
+      const drawer = document.getElementById('side-drawer');
+      const title = document.getElementById('drawer-title');
+      const body = document.getElementById('drawer-body');
+      drawer.classList.remove('hidden');
+      title.textContent = tab.toUpperCase();
+      document.querySelectorAll('.dock-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+
+      if (tab === 'family') {
+        body.innerHTML = entities.filter(e => sim.phase >= e.minPhase).map(e => `
+          <div class="entity-row ${e.id === sim.selectedId ? 'selected' : ''}" data-pick="${e.id}">
+            <div>
+              <strong>${e.name}</strong> <span style="font-size:8px;color:#7a5b3e">(${e.role})</span>
+              <div class="sub">${e.desc}</div>
+              <div class="sub">${e.offScreenWork ? 'Working Off-Screen' : e.active ? e.activityLabel : 'Away (Visits Sat-Sun)'}</div>
+              <span class="bond-pill">♥ BOND ${Math.round(e.bond || 80)}%</span>
+            </div>
+            <span class="ui-btn">${e.id === sim.selectedId ? '★' : 'GO'}</span>
+          </div>
+        `).join('');
+        body.querySelectorAll('[data-pick]').forEach(el => {
+          el.addEventListener('click', () => {
+            sim.selectedId = el.dataset.pick;
+            const ent = entities.find(x => x.id === sim.selectedId);
+            if (ent && ent.active) { camera.x = ent.x * TILE; camera.y = ent.y * TILE; camera.clamp(); }
+            renderDrawer('family');
+            updateHUD();
+          });
+        });
+      } else if (tab === 'needs') {
+        const sel = entities.find(e => e.id === sim.selectedId) || entities[0];
+        const bar = (label, val, col) => `
+          <div class="need-row">
+            <span class="need-label">${label}</span>
+            <div class="need-bar"><div class="need-fill" style="width:${Math.round(val)}%;background:${col}"></div></div>
+            <span>${Math.round(val)}%</span>
+          </div>`;
+        body.innerHTML = `
+          <div class="need-box">
+            <strong>${sel.name.toUpperCase()} — ${sel.desc}</strong>
+            ${bar('ENERGY', sel.needs.energy, '#4c88b8')}
+            ${bar('HUNGER', sel.needs.hunger, '#e69c3a')}
+            ${bar('FUN', sel.needs.fun, '#58a665')}
+            ${bar('SOCIAL', sel.needs.social, '#d47488')}
+            ${bar('BOND', sel.bond || 80, '#c94a6a')}
+          </div>
+          <div class="need-box">
+            <strong>QUICK ACTIONS</strong>
+            <div style="display:flex;flex-wrap:wrap;gap:5px;margin-top:6px">
+              <button class="ui-btn" data-q="eat">Eat Meal</button>
+              <button class="ui-btn" data-q="sleep">Rest / Sleep</button>
+              <button class="ui-btn" data-q="fun">Play / Relax</button>
+              <button class="ui-btn" data-q="say">Greet Family</button>
+            </div>
+          </div>`;
+        body.querySelectorAll('[data-q]').forEach(b => b.addEventListener('click', () => {
+          if (!sel.active) { showToast(`${sel.name} is currently away.`); return; }
+          if (b.dataset.q === 'say') {
+            sel.bond = Math.min(100, (sel.bond || 80) + 2);
+            say(sel, 'social');
+            renderDrawer('needs');
+            return;
+          }
+          const slot = currentMap.activitySlots.find(s => !slotLocks.has(s.id) &&
+            (s.roles.includes(sel.id) || (s.roles.includes('human') && sel.species === 'human')) &&
+            ((b.dataset.q === 'eat' && s.need === 'hunger') || (b.dataset.q === 'sleep' && s.state === 'sleep') || (b.dataset.q === 'fun' && s.need === 'fun')));
+          if (slot) { claimSlot(sel, slot); showToast(`${sel.name} is on the way!`); }
+          else showToast('No free slot available right now.');
+        }));
+      } else if (tab === 'activities') {
+        body.innerHTML = `
+          <div class="need-box">
+            <strong>FAMILY GATHERINGS</strong>
+            <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:6px">
+              <button id="btn-call-meal" class="ui-btn primary">JOM MAKAN (MEAL)</button>
+              <button id="btn-call-hangout" class="ui-btn">GATHER &amp; CHAT</button>
+            </div>
+          </div>
+          <div class="need-box">
+            <strong>SAVE &amp; BACKUP (LOCAL-FIRST)</strong>
+            <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:6px">
+              <button id="btn-save-now" class="ui-btn primary">SAVE NOW</button>
+              <button id="btn-export-json" class="ui-btn">EXPORT JSON</button>
+              <button id="btn-import-json" class="ui-btn">IMPORT JSON</button>
+            </div>
+          </div>
+          <strong style="margin-top:4px">FAMILY MEMORY ALBUM</strong>
+          ${sim.memories.map(m => `<div class="mem-item">${m}</div>`).join('')}
+        `;
+        document.getElementById('btn-call-meal').addEventListener('click', () => callFamilyGathering('meal'));
+        document.getElementById('btn-call-hangout').addEventListener('click', () => callFamilyGathering('hangout'));
+        document.getElementById('btn-save-now').addEventListener('click', () => saveGame(false));
+        document.getElementById('btn-export-json').addEventListener('click', () => {
+          const blob = new Blob([JSON.stringify(buildSavePayload(), null, 2)], { type: 'application/json' });
+          const a = document.createElement('a');
+          a.href = URL.createObjectURL(blob);
+          a.download = `rumah-kita-day-${sim.dayCount}.json`;
+          a.click();
+        });
+        document.getElementById('btn-import-json').addEventListener('click', () => document.getElementById('import-file-input').click());
+      } else if (tab === 'inventory') {
+        const econ = PHASE_ECONOMY[sim.phase];
+        const nextPhase = sim.phase < 4 ? sim.phase + 1 : null;
+        const canUpgrade = nextPhase && sim.savings >= econ.nextCost;
+        body.innerHTML = `
+          <div class="need-box">
+            <strong>PHASE ${sim.phase}: ${econ.name.toUpperCase()}</strong>
+            <div style="margin-top:6px;line-height:1.6">
+              Savings: <strong>RM ${Math.round(sim.savings).toLocaleString()}</strong><br/>
+              Papa Salary: RM ${econ.papaSal.toLocaleString()}/mo<br/>
+              Mama Salary: RM ${econ.mamaSal.toLocaleString()}/mo<br/>
+              Daily Weekday (÷22): RM ${Math.round((econ.papaSal + econ.mamaSal) / 22).toLocaleString()}<br/>
+              Monthly Bills (30d): RM ${econ.bills.toLocaleString()}
+            </div>
+          </div>
+          ${nextPhase ? `
+            <div class="need-box">
+              <strong>NEXT EXPANSION: PHASE ${nextPhase}</strong>
+              <div style="margin:6px 0">Upgrade Cost: <strong>RM ${econ.nextCost.toLocaleString()}</strong></div>
+              <button id="btn-upgrade-house" class="ui-btn ${canUpgrade ? 'primary' : ''}" ${canUpgrade ? '' : 'disabled'}>
+                ${canUpgrade ? `UPGRADE TO PHASE ${nextPhase}` : `NEED RM ${(econ.nextCost - Math.round(sim.savings)).toLocaleString()} MORE`}
+              </button>
+            </div>
+          ` : `<div class="need-box"><strong>★ DREAM HOME COMPLETE ★</strong><div style="margin-top:4px">All 11 family members, 3 pets &amp; outdoor facilities unlocked!</div></div>`}
+        `;
+        const bUp = document.getElementById('btn-upgrade-house');
+        if (bUp && canUpgrade) {
+          bUp.addEventListener('click', () => {
+            sim.savings -= econ.nextCost;
+            addMemory(`Upgraded family home to Phase ${nextPhase}: ${PHASE_ECONOMY[nextPhase].name}!`);
+            loadPhase(nextPhase, false);
+            saveGame(true);
+            showToast(`Welcome to Phase ${nextPhase}: ${PHASE_ECONOMY[nextPhase].name}!`);
+          });
+        }
+      } else if (tab === 'settings') {
+        body.innerHTML = `
+          <div class="setting-row">
+            <span>Sound &amp; Cues</span>
+            <button id="toggle-audio" class="ui-btn ${sim.audioEnabled ? 'active' : ''}">${sim.audioEnabled ? 'ON' : 'OFF'}</button>
+          </div>
+          <div class="setting-row">
+            <span>Lighting Mode</span>
+            <button id="cycle-lighting" class="ui-btn">${renderer.lightingMode.toUpperCase()}</button>
+          </div>
+          <div class="setting-row">
+            <span>Nameplates</span>
+            <button id="cycle-labels" class="ui-btn">${(sim.labelMode || 'auto').toUpperCase()}</button>
+          </div>
+          <div class="setting-row">
+            <span>Developer Debug Mode</span>
+            <button id="toggle-dev" class="ui-btn ${sim.devMode ? 'active' : ''}">${sim.devMode ? 'ON' : 'OFF'}</button>
+          </div>
+          <div class="setting-row">
+            <span>Reset to Phase 1</span>
+            <button id="btn-reset-p1" class="ui-btn danger">NEW GAME</button>
+          </div>
+        `;
+        document.getElementById('toggle-audio').addEventListener('click', () => {
+          sim.audioEnabled = !sim.audioEnabled;
+          if (sim.audioEnabled) playSoundCue('bubble');
+          renderDrawer('settings');
+        });
+        document.getElementById('cycle-lighting').addEventListener('click', () => {
+          const modes = ['auto', 'morning', 'day', 'golden', 'evening'];
+          renderer.lightingMode = modes[(modes.indexOf(renderer.lightingMode) + 1) % modes.length];
+          renderDrawer('settings');
+        });
+        document.getElementById('cycle-labels').addEventListener('click', () => {
+          const modes = ['auto', 'all', 'off'];
+          sim.labelMode = modes[(modes.indexOf(sim.labelMode || 'auto') + 1) % modes.length];
+          renderDrawer('settings');
+        });
+        document.getElementById('toggle-dev').addEventListener('click', () => {
+          sim.devMode = !sim.devMode;
+          document.getElementById('dev-bar').classList.toggle('hidden', !sim.devMode);
+          renderDrawer('settings');
+        });
+        document.getElementById('btn-reset-p1').addEventListener('click', () => {
+          localStorage.removeItem(SAVE_KEY);
+          sim.dayCount = 1; sim.dayOfWeek = 0; sim.minutes = 7 * 60;
+          loadPhase(1, true);
+          showToast('Started fresh in Phase 1 Starter Studio!');
+        });
+      }
+    }
+
+    function screenToWorld(clientX, clientY) {
+      const rect = canvas.getBoundingClientRect();
+      const sx = clientX - rect.left;
+      const sy = clientY - rect.top;
+      return {
+        wx: (sx - canvas.width / 2) / camera.zoom + camera.x,
+        wy: (sy - canvas.height / 2) / camera.zoom + camera.y
+      };
+    }
+
+    const PROP_HINTS = {
+      sofa: 'Sit on Sofa', armchair: 'Relax in Armchair', tv: 'Watch TV',
+      bed: 'Sleep in Bed', crib: 'Check Baby Crib', dining_table: 'Eat at Dining Table',
+      stove: 'Cook Meal', sink: 'Wash Dishes', fridge: 'Grab a Snack',
+      desk: 'Work at Desk', shower: 'Take a Shower', toilet: 'Use Bathroom',
+      train_track: 'Play Toy Train', slide: 'Play on Slide', swing: 'Play on Swing',
+      bbq_grill: 'Grill BBQ', picnic_table: 'Eat at BBQ Patio',
+      cat_house: 'Visit Tamtam', chicken_coop: 'Visit Ciken'
+    };
+
+    const activePointers = new Map();
+    let dragStart = null;
+    let lastPinchDist = null;
+
+    canvas.addEventListener('pointerdown', (e) => {
+      canvas.setPointerCapture(e.pointerId);
+      activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      if (activePointers.size === 1) {
+        dragStart = { x: e.clientX, y: e.clientY, cx: camera.x, cy: camera.y, moved: false };
+      } else if (activePointers.size === 2) {
+        const pts = [...activePointers.values()];
+        lastPinchDist = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
+      }
+    });
+
+    canvas.addEventListener('pointermove', (e) => {
+      if (activePointers.has(e.pointerId)) {
+        activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      }
+      if (activePointers.size === 2) {
+        const pts = [...activePointers.values()];
+        const dist = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
+        if (lastPinchDist && dist > 10) {
+          const midX = (pts[0].x + pts[1].x) / 2;
+          const midY = (pts[0].y + pts[1].y) / 2;
+          camera.zoomAt(dist / lastPinchDist, midX, midY);
+        }
+        lastPinchDist = dist;
+        return;
+      }
+      if (dragStart && activePointers.size === 1) {
+        const dx = e.clientX - dragStart.x, dy = e.clientY - dragStart.y;
+        if (Math.hypot(dx, dy) > 5) {
+          dragStart.moved = true;
+          camera.followId = null;
+          document.getElementById('btn-follow').classList.remove('active');
+          camera.x = dragStart.cx - dx / camera.zoom;
+          camera.y = dragStart.cy - dy / camera.zoom;
+          camera.clamp();
+        }
+        return;
+      }
+
+      if (!currentMap) return;
+      const { wx, wy } = screenToWorld(e.clientX, e.clientY);
+      const tx = wx / TILE, ty = wy / TILE;
+
+      let hovEnt = null;
+      for (const ent of entities) {
+        if (ent.active && Math.hypot(ent.x - tx, ent.y - 0.5 - ty) < 0.9) { hovEnt = ent.id; break; }
+      }
+      sim.hoveredEntity = hovEnt;
+
+      let hovProp = null;
+      if (!hovEnt) {
+        for (const f of currentMap.furniture) {
+          if (tx >= f.x && tx <= f.x + f.w && ty >= f.y && ty <= f.y + f.h && PROP_HINTS[f.kind]) {
+            hovProp = { id: f.id, x: f.x, y: f.y, w: f.w, h: f.h, label: PROP_HINTS[f.kind] };
+            break;
+          }
+        }
+        if (!hovProp) {
+          for (const z of currentMap.outdoorZones) {
+            if (z.kind === 'pool' && tx >= z.x && tx <= z.x + z.w && ty >= z.y && ty <= z.y + z.h) {
+              hovProp = { id: z.id, x: z.x, y: z.y, w: z.w, h: z.h, label: 'Swim in Pool' };
+              break;
+            }
+          }
+        }
+        if (!hovProp && currentMap.pond) {
+          const pd = currentMap.pond;
+          if (tx >= pd.x && tx <= pd.x + pd.w && ty >= pd.y && ty <= pd.y + pd.h) {
+            hovProp = { id: pd.id, x: pd.x, y: pd.y, w: pd.w, h: pd.h, label: 'Visit Kwek Kwek' };
+          }
+        }
+      }
+      sim.hoveredProp = hovProp;
+    });
+
+    canvas.addEventListener('pointerup', (e) => {
+      activePointers.delete(e.pointerId);
+      lastPinchDist = null;
+      const wasClick = dragStart && !dragStart.moved;
+      dragStart = null;
+      if (!wasClick || !currentMap) return;
+
+      const { wx, wy } = screenToWorld(e.clientX, e.clientY);
+      const tx = wx / TILE, ty = wy / TILE;
+
+      for (const ent of entities) {
+        if (ent.active && Math.hypot(ent.x - tx, ent.y - 0.5 - ty) < 1.0) {
+          sim.selectedId = ent.id;
+          if (camera.followId) camera.followId = ent.id;
+          updateHUD();
+          if (activeTab === 'family' || activeTab === 'needs') renderDrawer(activeTab);
+          return;
+        }
+      }
+
+      const sel = entities.find(x => x.id === sim.selectedId && x.active);
+      if (!sel) return;
+
+      if (sim.hoveredProp) {
+        const slot = currentMap.activitySlots.find(s => s.objId === sim.hoveredProp.id && !slotLocks.has(s.id) &&
+          (s.roles.includes(sel.id) || (s.roles.includes('human') && sel.species === 'human')));
+        if (slot) {
+          claimSlot(sel, slot);
+          showToast(`${sel.name}: ${sim.hoveredProp.label}`);
+          return;
+        }
+      }
+
+      if (currentGrid.isWalkable(Math.floor(tx), Math.floor(ty))) {
+        releaseEntitySlot(sel);
+        sel.path = findPathAStar(currentGrid, sel.x, sel.y, Math.floor(tx), Math.floor(ty));
+        sel.state = 'walk';
+        sel.activityLabel = 'WALKING';
+        sel.timer = 8;
+      }
+    });
+
+    canvas.addEventListener('pointerleave', () => { sim.hoveredProp = null; sim.hoveredEntity = null; });
+    canvas.addEventListener('wheel', (e) => {
+      e.preventDefault();
+      const rect = canvas.getBoundingClientRect();
+      camera.zoomAt(e.deltaY < 0 ? 1.14 : 0.88, e.clientX - rect.left, e.clientY - rect.top);
+    }, { passive: false });
+
+    const keysDown = new Set();
+    window.addEventListener('keydown', (e) => {
+      if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA')) return;
+      const k = e.key.toLowerCase();
+      if (['w', 'a', 's', 'd', 'arrowup', 'arrowdown', 'arrowleft', 'arrowright'].includes(k)) {
+        keysDown.add(k);
+        camera.followId = null;
+        document.getElementById('btn-follow').classList.remove('active');
+      } else if (e.code === 'Space') {
+        e.preventDefault();
+        sim.speed = sim.speed === 0 ? 1 : 0;
+        document.querySelectorAll('.speed-section button').forEach(b => b.classList.toggle('active', Number(b.dataset.speed) === sim.speed));
+      }
+    });
+    window.addEventListener('keyup', (e) => keysDown.delete(e.key.toLowerCase()));
+
+    function drawHoverPropOverlay(ctx, prop, cam) {
+      if (!prop) return;
+      const w = canvas.width, h = canvas.height;
+      ctx.save();
+      ctx.translate(Math.round(w / 2), Math.round(h / 2));
+      ctx.scale(cam.zoom, cam.zoom);
+      ctx.translate(Math.round(-cam.x), Math.round(-cam.y));
+      ctx.strokeStyle = 'rgba(255, 224, 125, 0.88)';
+      ctx.lineWidth = 1.5;
+      ctx.strokeRect(prop.x * TILE + 1, prop.y * TILE + 1, prop.w * TILE - 2, prop.h * TILE - 2);
+      ctx.fillStyle = 'rgba(255, 232, 145, 0.13)';
+      ctx.fillRect(prop.x * TILE + 1, prop.y * TILE + 1, prop.w * TILE - 2, prop.h * TILE - 2);
+      ctx.restore();
+
+      const cx = Math.round(w / 2 + ((prop.x + prop.w / 2) * TILE - cam.x) * cam.zoom);
+      const topY = Math.round(h / 2 + (prop.y * TILE - cam.y) * cam.zoom) - 12;
+      ctx.save();
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
+      ctx.font = '700 9px "Silkscreen", monospace';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      const text = `CLICK: ${prop.label.toUpperCase()}`;
+      const tw = Math.round(ctx.measureText(text).width + 12);
+      const bx = Math.max(tw / 2 + 6, Math.min(w - tw / 2 - 6, cx));
+      const by = Math.max(54, Math.min(h - 54, topY));
+      ctx.fillStyle = 'rgba(34, 24, 16, 0.92)';
+      ctx.fillRect(bx - tw / 2, by - 8, tw, 16);
+      ctx.strokeStyle = '#f2c96b';
+      ctx.lineWidth = 1;
+      ctx.strokeRect(bx - tw / 2 + 0.5, by - 7.5, tw - 1, 15);
+      ctx.fillStyle = '#fff9ec';
+      ctx.fillText(text, bx, by + 0.5);
+      ctx.restore();
+    }
+
+    document.querySelectorAll('.speed-section button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        sim.speed = Number(btn.dataset.speed);
+        document.querySelectorAll('.speed-section button').forEach(b => b.classList.toggle('active', b === btn));
+      });
+    });
+    document.getElementById('btn-fit').addEventListener('click', () => { camera.followId = null; document.getElementById('btn-follow').classList.remove('active'); camera.fit(); });
+    document.getElementById('btn-zoom-in').addEventListener('click', () => camera.zoomAt(1.25, canvas.width / 2, canvas.height / 2));
+    document.getElementById('btn-zoom-out').addEventListener('click', () => camera.zoomAt(0.8, canvas.width / 2, canvas.height / 2));
+    document.getElementById('btn-follow').addEventListener('click', (e) => {
+      camera.followId = camera.followId ? null : sim.selectedId;
+      e.target.classList.toggle('active', Boolean(camera.followId));
+    });
+    document.getElementById('btn-collapse').addEventListener('click', () => {
+      document.getElementById('hud-top').classList.add('hidden');
+      document.getElementById('btn-expand').classList.remove('hidden');
+    });
+    document.getElementById('btn-expand').addEventListener('click', () => {
+      document.getElementById('hud-top').classList.remove('hidden');
+      document.getElementById('btn-expand').classList.add('hidden');
+    });
+    document.getElementById('selected-card').addEventListener('click', () => {
+      const sel = entities.find(e => e.id === sim.selectedId && e.active);
+      if (sel) { camera.x = sel.x * TILE; camera.y = sel.y * TILE; camera.clamp(); }
+    });
+    document.querySelectorAll('.dock-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const tab = btn.dataset.tab;
+        if (activeTab === tab) {
+          activeTab = null;
+          document.getElementById('side-drawer').classList.add('hidden');
+          btn.classList.remove('active');
+        } else renderDrawer(tab);
+      });
+    });
+    document.getElementById('btn-close-drawer').addEventListener('click', () => {
+      activeTab = null;
+      document.getElementById('side-drawer').classList.add('hidden');
+      document.querySelectorAll('.dock-btn').forEach(b => b.classList.remove('active'));
+    });
+
+    document.querySelectorAll('#phase-controls button').forEach(btn => {
+      btn.addEventListener('click', () => loadPhase(Number(btn.dataset.phase), false));
+    });
+    document.getElementById('btn-debug').addEventListener('click', (e) => {
+      renderer.showGrid = !renderer.showGrid;
+      e.target.classList.toggle('active', renderer.showGrid);
+    });
+    document.getElementById('btn-validator').addEventListener('click', () => {
+      const vd = document.getElementById('validator-drawer');
+      vd.classList.toggle('hidden');
+      if (!vd.classList.contains('hidden')) {
+        const report = runMapAudit(currentMap, currentGrid);
+        document.getElementById('validator-summary').innerHTML = `Phase ${report.phase}: <span class="${report.passed ? 'tag-pass' : 'tag-fail'}">${report.passed ? 'ALL CHECKS PASS' : 'ISSUES FOUND'}</span>`;
+        document.getElementById('validator-list').innerHTML = report.results.map(r => `
+          <li><span class="tag-${r.status.toLowerCase()}">[${r.status}]</span> <strong>${r.check}</strong><br/>${r.detail}</li>
+        `).join('');
+      }
+    });
+    document.getElementById('btn-close-validator').addEventListener('click', () => document.getElementById('validator-drawer').classList.add('hidden'));
+
+    document.getElementById('import-file-input').addEventListener('change', (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          if (applySavePayload(JSON.parse(reader.result))) showToast('Save file imported successfully!');
+          else showToast('Invalid save file format.');
+        } catch (err) { showToast('Error reading JSON save file.'); }
+      };
+      reader.readAsText(file);
+      e.target.value = '';
+    });
+
+    // Main render and simulation loop bootstrap
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      if (currentMap) camera.fit();
+    }
+
+    let lastTime = performance.now();
+    let animTime = 0;
+    let hudSyncAccum = 0;
+
+    function loop(now) {
+      const dt = Math.min(0.05, (now - lastTime) / 1000);
+      lastTime = now;
+      animTime += dt;
+
+      updateSimulation(dt);
+      camera.update(dt, entities, keysDown);
+      renderer.render(entities, sim.selectedId, camera, sim, animTime, currentMap, currentGrid);
+      if (sim.hoveredProp) drawHoverPropOverlay(renderer.ctx, sim.hoveredProp, camera);
+
+      hudSyncAccum += dt;
+      if (hudSyncAccum >= 0.15) {
+        hudSyncAccum = 0;
+        updateHUD();
+      }
+      requestAnimationFrame(loop);
+    }
+
+    window.addEventListener('resize', resizeCanvas);
+    window.onload = function () {
+      resizeCanvas();
+      if (!loadSavedGame()) {
+        loadPhase(4, false);
+      }
+      requestAnimationFrame(loop);
+    };
+  })();
+  </script>
+</body>
+</html>
