@@ -141,6 +141,11 @@
     }
     .entity-row.selected { border-color: var(--ink); background: #fceec7; }
     .entity-row .sub { font-size: 8px; color: #6e523a; margin-top: 2px; }
+    .bond-pill {
+      display: inline-block; margin-top: 3px; padding: 1px 5px;
+      background: #fce4ec; border: 1px solid #c94a6a; border-radius: 3px;
+      font-size: 8px; font-weight: 700; color: #8c2640;
+    }
     .need-box { background: #fffaf0; border: 2px solid var(--wood-mid); border-radius: 5px; padding: 8px; }
     .need-row { display: flex; align-items: center; gap: 6px; margin-top: 5px; font-size: 9px; }
     .need-label { width: 68px; }
@@ -298,10 +303,10 @@
     const DAYS = ['MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT', 'SUN'];
 
     const PHASE_ECONOMY = {
-      1: { name: 'Starter Studio',      papaSal: 3200, mamaSal: 2600, bills: 1650, upgradeCost: 0,     nextCost: 5500 },
-      2: { name: 'Family Expansion',    papaSal: 4500, mamaSal: 3600, bills: 2500, upgradeCost: 5500,  nextCost: 14000 },
-      3: { name: 'Growing Family',      papaSal: 6200, mamaSal: 4800, bills: 3450, upgradeCost: 14000, nextCost: 30000 },
-      4: { name: 'Complete Dream Home', papaSal: 8500, mamaSal: 6500, bills: 4700, upgradeCost: 30000, nextCost: 0 }
+      1: { name: 'Starter Studio',      papaSal: 2400, mamaSal: 2000, bills: 1650, upgradeCost: 0,     nextCost: 5500 },
+      2: { name: 'Family Expansion',    papaSal: 3300, mamaSal: 2700, bills: 2500, upgradeCost: 5500,  nextCost: 14000 },
+      3: { name: 'Growing Family',      papaSal: 4400, mamaSal: 3500, bills: 3450, upgradeCost: 14000, nextCost: 30000 },
+      4: { name: 'Complete Dream Home', papaSal: 6000, mamaSal: 4600, bills: 4700, upgradeCost: 30000, nextCost: 0 }
     };
 
     const BILINGUAL_LINES = {
@@ -2117,6 +2122,55 @@
     const camera = new Camera(canvas);
     const renderer = new WorldRenderer(canvas);
 
+    let audioCtx = null;
+    let lastStepCueTime = 0;
+
+    function playSoundCue(kind) {
+      if (!sim.audioEnabled) return;
+      try {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContextClass) return;
+        if (!audioCtx) audioCtx = new AudioContextClass();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+
+        const now = audioCtx.currentTime;
+        if (kind === 'step') {
+          if (now - lastStepCueTime < 0.24) return;
+          lastStepCueTime = now;
+        }
+
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        if (kind === 'step') {
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(165, now);
+          osc.frequency.exponentialRampToValueAtTime(95, now + 0.045);
+          gain.gain.setValueAtTime(0.025, now);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.05);
+          osc.connect(gain); gain.connect(audioCtx.destination);
+          osc.start(now); osc.stop(now + 0.055);
+        } else if (kind === 'seat') {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(240, now);
+          osc.frequency.exponentialRampToValueAtTime(180, now + 0.09);
+          gain.gain.setValueAtTime(0.04, now);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.1);
+          osc.connect(gain); gain.connect(audioCtx.destination);
+          osc.start(now); osc.stop(now + 0.11);
+        } else {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(520, now);
+          osc.frequency.exponentialRampToValueAtTime(660, now + 0.08);
+          gain.gain.setValueAtTime(0.03, now);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.09);
+          osc.connect(gain); gain.connect(audioCtx.destination);
+          osc.start(now); osc.stop(now + 0.095);
+        }
+      } catch (_err) {
+        // Ignore restricted audio environments gracefully
+      }
+    }
+
     let currentMap = null;
     let currentGrid = null;
     let entities = [];
@@ -2135,6 +2189,7 @@
       hoveredEntity: null,
       hoveredProp: null,
       labelMode: 'auto',
+      audioEnabled: false,
       devMode: false,
       memories: ['Welcome to Rumah Kita! Your virtual family life begins.']
     };
@@ -2156,6 +2211,7 @@
       ent.speech = pool[Math.floor(Math.random() * pool.length)];
       ent.speechCat = category;
       ent.speechTimer = 3.8;
+      if (ent.id === sim.selectedId) playSoundCue('bubble');
     }
 
     function releaseEntitySlot(ent) {
@@ -2180,6 +2236,30 @@
       ent.state = 'walk';
       ent.activityLabel = `HEADING TO ${slot.objId.replace(/^F_|^Z\d+_/, '').replace(/_/g, ' ')}`;
       ent.timer = 14 + Math.random() * 10;
+    }
+
+    function callFamilyGathering(mode) {
+      const activeHumans = entities.filter(e => e.active && e.species === 'human');
+      let routed = 0;
+      for (const ent of activeHumans) {
+        const preferredSlots = currentMap.activitySlots.filter(s =>
+          !slotLocks.has(s.id) &&
+          (s.roles.includes(ent.id) || s.roles.includes('human')) &&
+          (mode === 'meal'
+            ? (s.id.startsWith('eat_') || s.id.startsWith('bbq_eat_'))
+            : (s.id.startsWith('sofa_') || s.id.startsWith('chair_') || s.id.startsWith('bbq_')))
+        );
+        if (preferredSlots.length > 0) {
+          claimSlot(ent, preferredSlots[0]);
+          ent.bond = Math.min(100, (ent.bond || 80) + 2);
+          routed++;
+        }
+      }
+      const caller = entities.find(e => e.id === sim.selectedId && e.active) || activeHumans[0];
+      if (caller) say(caller, mode === 'meal' ? 'eat' : 'social');
+      addMemory(mode === 'meal' ? 'Called the family together for a warm meal!' : 'Gathered the family together to chat and bond!');
+      showToast(routed > 0 ? `${mode === 'meal' ? 'Jom makan!' : 'Family gathering!'} (${routed} joining)` : 'Everyone is already gathered!');
+      if (activeTab === 'family') renderDrawer('family');
     }
 
     function isWeekend() {
@@ -2215,6 +2295,7 @@
           speechCat: 'social',
           speechTimer: 0,
           activityLabel: 'AT HOME',
+          bond: def.role === 'parent' ? 88 : def.role === 'child' ? 85 : 78,
           needs: { energy: 82, hunger: 78, fun: 80, social: 84 }
         };
       });
@@ -2371,6 +2452,11 @@
         ent.needs.fun = Math.max(5, Math.min(100, ent.needs.fun + ((ent.state === 'play' || ent.state === 'swim' || ent.state === 'sit') ? 9 : -0.35) * simDt));
         ent.needs.social = Math.max(5, Math.min(100, ent.needs.social + ((ent.state === 'sit' || ent.state === 'eat') ? 6 : -0.25) * simDt));
 
+        if (ent.state === 'sit' || ent.state === 'eat' || ent.state === 'play') {
+          const nearby = entities.some(o => o.active && o.id !== ent.id && Math.hypot(o.x - ent.x, o.y - ent.y) < 3.5);
+          if (nearby) ent.bond = Math.min(100, (ent.bond || 80) + 0.18 * simDt);
+        }
+
         if (ent.state === 'walk' && ent.path.length > 0) {
           const next = ent.path[0];
           const dx = next.x - ent.x, dy = next.y - ent.y;
@@ -2383,6 +2469,7 @@
             ent.x += (dx / dist) * Math.min(dist, speed * simDt);
             ent.y += (dy / dist) * Math.min(dist, speed * simDt);
             ent.facing = Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? 'E' : 'W') : (dy > 0 ? 'S' : 'N');
+            if (ent.id === sim.selectedId) playSoundCue('step');
           }
 
           if (ent.path.length === 0) {
@@ -2400,6 +2487,9 @@
                 ent.facing = s.facing || 'S';
                 ent.state = s.state;
                 ent.activityLabel = `${s.state.toUpperCase()} AT ${s.objId.replace(/^F_|^Z\d+_/, '').replace(/_/g, ' ')}`;
+                if (ent.id === sim.selectedId && (s.state === 'sit' || s.state === 'eat' || s.state === 'work')) {
+                  playSoundCue('seat');
+                }
                 if (Math.random() < 0.45) {
                   say(ent, ent.species === 'human' ? (s.state === 'eat' ? 'eat' : s.state === 'swim' ? 'swim' : s.state === 'play' ? 'play' : s.state === 'work' ? 'work' : 'social') : 'pet');
                 }
@@ -2428,7 +2518,7 @@
         savings: sim.savings,
         lastBillDay: sim.lastBillDay,
         memories: sim.memories,
-        entities: entities.map(e => ({ id: e.id, x: e.x, y: e.y, needs: e.needs, active: e.active, offScreenWork: e.offScreenWork }))
+        entities: entities.map(e => ({ id: e.id, x: e.x, y: e.y, needs: e.needs, bond: e.bond, active: e.active, offScreenWork: e.offScreenWork }))
       };
     }
 
@@ -2457,6 +2547,7 @@
           const safe = findNearestWalkable(currentGrid, saved.x, saved.y);
           ent.x = safe.x; ent.y = safe.y;
           if (saved.needs) ent.needs = { ...ent.needs, ...saved.needs };
+          if (typeof saved.bond === 'number') ent.bond = saved.bond;
           if (typeof saved.offScreenWork === 'boolean') ent.offScreenWork = saved.offScreenWork;
         }
       }
@@ -2522,6 +2613,7 @@
               <strong>${e.name}</strong> <span style="font-size:8px;color:#7a5b3e">(${e.role})</span>
               <div class="sub">${e.desc}</div>
               <div class="sub">${e.offScreenWork ? 'Working Off-Screen' : e.active ? e.activityLabel : 'Away (Visits Sat-Sun)'}</div>
+              <span class="bond-pill">♥ BOND ${Math.round(e.bond || 80)}%</span>
             </div>
             <span class="ui-btn">${e.id === sim.selectedId ? '★' : 'GO'}</span>
           </div>
@@ -2550,6 +2642,7 @@
             ${bar('HUNGER', sel.needs.hunger, '#e69c3a')}
             ${bar('FUN', sel.needs.fun, '#58a665')}
             ${bar('SOCIAL', sel.needs.social, '#d47488')}
+            ${bar('BOND', sel.bond || 80, '#c94a6a')}
           </div>
           <div class="need-box">
             <strong>QUICK ACTIONS</strong>
@@ -2562,7 +2655,12 @@
           </div>`;
         body.querySelectorAll('[data-q]').forEach(b => b.addEventListener('click', () => {
           if (!sel.active) { showToast(`${sel.name} is currently away.`); return; }
-          if (b.dataset.q === 'say') { say(sel, 'social'); return; }
+          if (b.dataset.q === 'say') {
+            sel.bond = Math.min(100, (sel.bond || 80) + 2);
+            say(sel, 'social');
+            renderDrawer('needs');
+            return;
+          }
           const slot = currentMap.activitySlots.find(s => !slotLocks.has(s.id) &&
             (s.roles.includes(sel.id) || (s.roles.includes('human') && sel.species === 'human')) &&
             ((b.dataset.q === 'eat' && s.need === 'hunger') || (b.dataset.q === 'sleep' && s.state === 'sleep') || (b.dataset.q === 'fun' && s.need === 'fun')));
@@ -2572,7 +2670,14 @@
       } else if (tab === 'activities') {
         body.innerHTML = `
           <div class="need-box">
-            <strong>SAVE & BACKUP (LOCAL-FIRST)</strong>
+            <strong>FAMILY GATHERINGS</strong>
+            <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:6px">
+              <button id="btn-call-meal" class="ui-btn primary">JOM MAKAN (MEAL)</button>
+              <button id="btn-call-hangout" class="ui-btn">GATHER &amp; CHAT</button>
+            </div>
+          </div>
+          <div class="need-box">
+            <strong>SAVE &amp; BACKUP (LOCAL-FIRST)</strong>
             <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:6px">
               <button id="btn-save-now" class="ui-btn primary">SAVE NOW</button>
               <button id="btn-export-json" class="ui-btn">EXPORT JSON</button>
@@ -2582,6 +2687,8 @@
           <strong style="margin-top:4px">FAMILY MEMORY ALBUM</strong>
           ${sim.memories.map(m => `<div class="mem-item">${m}</div>`).join('')}
         `;
+        document.getElementById('btn-call-meal').addEventListener('click', () => callFamilyGathering('meal'));
+        document.getElementById('btn-call-hangout').addEventListener('click', () => callFamilyGathering('hangout'));
         document.getElementById('btn-save-now').addEventListener('click', () => saveGame(false));
         document.getElementById('btn-export-json').addEventListener('click', () => {
           const blob = new Blob([JSON.stringify(buildSavePayload(), null, 2)], { type: 'application/json' });
@@ -2614,7 +2721,7 @@
                 ${canUpgrade ? `UPGRADE TO PHASE ${nextPhase}` : `NEED RM ${(econ.nextCost - Math.round(sim.savings)).toLocaleString()} MORE`}
               </button>
             </div>
-          ` : `<div class="need-box"><strong>★ DREAM HOME COMPLETE ★</strong><div style="margin-top:4px">All 11 family members, 3 pets & outdoor facilities unlocked!</div></div>`}
+          ` : `<div class="need-box"><strong>★ DREAM HOME COMPLETE ★</strong><div style="margin-top:4px">All 11 family members, 3 pets &amp; outdoor facilities unlocked!</div></div>`}
         `;
         const bUp = document.getElementById('btn-upgrade-house');
         if (bUp && canUpgrade) {
@@ -2628,6 +2735,10 @@
         }
       } else if (tab === 'settings') {
         body.innerHTML = `
+          <div class="setting-row">
+            <span>Sound &amp; Cues</span>
+            <button id="toggle-audio" class="ui-btn ${sim.audioEnabled ? 'active' : ''}">${sim.audioEnabled ? 'ON' : 'OFF'}</button>
+          </div>
           <div class="setting-row">
             <span>Lighting Mode</span>
             <button id="cycle-lighting" class="ui-btn">${renderer.lightingMode.toUpperCase()}</button>
@@ -2645,6 +2756,11 @@
             <button id="btn-reset-p1" class="ui-btn danger">NEW GAME</button>
           </div>
         `;
+        document.getElementById('toggle-audio').addEventListener('click', () => {
+          sim.audioEnabled = !sim.audioEnabled;
+          if (sim.audioEnabled) playSoundCue('bubble');
+          renderDrawer('settings');
+        });
         document.getElementById('cycle-lighting').addEventListener('click', () => {
           const modes = ['auto', 'morning', 'day', 'golden', 'evening'];
           renderer.lightingMode = modes[(modes.indexOf(renderer.lightingMode) + 1) % modes.length];
