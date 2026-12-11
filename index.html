@@ -315,6 +315,9 @@
       play:    ['JOM MAIN!', 'WHEEE! MY TURN!', 'FUN PLAYTIME!', 'BEST PLAYROOM!'],
       work:    ['FOCUS ON WORK.', 'FINISHING REPORT!', 'OFF TO WORK!', 'PRODUCTIVE DAY!'],
       swim:    ['REFRESHING POOL!', 'SPLASH! SWIM!', 'SEJUKNYA AIR!'],
+      bathe:   ['MANDI DULU!', 'SEGARNYA MANDI!', 'WARM BATH TIME!', 'SPLASH! CLEAN!'],
+      brush:   ['GOSOK GIGI!', 'MINTY FRESH!', 'CLEAN TEETH!', 'SHINY SMILE!'],
+      toilet:  ['EXCUSE ME...', 'TOILET BREAK!', 'LEGANYA...'],
       visitor: ['ASSALAMUALAIKUM!', 'RINDUNYA CUCU!', 'JOM BBQ BERSAMA!', 'SERONOK DATANG!'],
       pet:     ['MEOW~ PURR!', 'BAWK BAWK!', 'KWEK KWEK!', '*HAPPY WADDLE*']
     };
@@ -417,6 +420,7 @@
             { id: 'F_DINING_P1', kind: 'dining_table', x: 11, y: 8, w: 3, h: 2 },
             { id: 'F_SOFA_P1', kind: 'sofa', x: 12, y: 12, w: 3, h: 2 },
             { id: 'F_SHOWER_P1', kind: 'shower', x: 19, y: 4, w: 2, h: 3 },
+            { id: 'F_BASIN_P1', kind: 'vanity', x: 21, y: 4, w: 2, h: 2 },
             { id: 'F_TOILET_P1', kind: 'toilet', x: 21, y: 9, w: 1, h: 2 }
           ],
           trees: [{ x: 2, y: 16, kind: 'oak' }, { x: 22, y: 15, kind: 'fruit' }],
@@ -429,7 +433,9 @@
             { id: 'cook_1', objId: 'F_STOVE_P1', roles: ['human'], approach: [12, 6], target: [12.5, 6.2], facing: 'N', state: 'cook', need: 'hunger' },
             { id: 'sofa_1', objId: 'F_SOFA_P1', roles: ['human'], approach: [12, 11], target: [12.8, 12.6], facing: 'N', state: 'sit', need: 'fun' },
             { id: 'sofa_2', objId: 'F_SOFA_P1', roles: ['human'], approach: [14, 11], target: [14.2, 12.6], facing: 'N', state: 'sit', need: 'social' },
-            { id: 'bath_1', objId: 'F_SHOWER_P1', roles: ['human'], approach: [21, 5], target: [20, 5.5], facing: 'W', state: 'idle', need: 'energy' }
+            { id: 'bath_1', objId: 'F_SHOWER_P1', roles: ['human'], approach: [21, 6], target: [20.0, 5.6], facing: 'E', state: 'bathe', need: 'energy' },
+            { id: 'brush_1', objId: 'F_BASIN_P1', roles: ['human'], approach: [21, 6], target: [21.6, 6.2], facing: 'N', state: 'brush', need: 'energy' },
+            { id: 'toilet_1', objId: 'F_TOILET_P1', roles: ['human'], approach: [20, 9], target: [21.45, 9.75], facing: 'W', state: 'sit', need: 'energy' }
           ]
         };
       }
@@ -463,6 +469,7 @@
             { id: 'F_CRIB_P2', kind: 'crib', x: 11, y: 4, w: 2, h: 2 },
             { id: 'F_WARDROBE_P2', kind: 'wardrobe', x: 13, y: 4, w: 2, h: 2 },
             { id: 'F_SHOWER_P2', kind: 'shower', x: 4, y: 14, w: 2, h: 3 },
+            { id: 'F_BASIN_P2', kind: 'vanity', x: 8, y: 14, w: 2, h: 2 },
             { id: 'F_TOILET_P2', kind: 'toilet', x: 4, y: 18, w: 1, h: 2 },
             { id: 'F_FRIDGE_P2', kind: 'fridge', x: 18, y: 4, w: 2, h: 2 },
             { id: 'F_STOVE_P2', kind: 'stove', x: 21, y: 4, w: 2, h: 2 },
@@ -478,6 +485,9 @@
             { id: 'sleep_papa', objId: 'F_BED_P2', roles: ['papa'], approach: [5, 6], target: [6.5, 5.5], facing: 'S', state: 'sleep', need: 'energy' },
             { id: 'sleep_mama', objId: 'F_BED_P2', roles: ['mama'], approach: [9, 6], target: [8.2, 5.5], facing: 'S', state: 'sleep', need: 'energy' },
             { id: 'sleep_isaac', objId: 'F_CRIB_P2', roles: ['isaac'], approach: [11, 6], target: [12, 5.2], facing: 'S', state: 'sleep', need: 'energy' },
+            { id: 'bath_1', objId: 'F_SHOWER_P2', roles: ['human'], approach: [6, 15], target: [5.0, 15.6], facing: 'E', state: 'bathe', need: 'energy' },
+            { id: 'brush_1', objId: 'F_BASIN_P2', roles: ['human'], approach: [8, 16], target: [9.0, 16.2], facing: 'N', state: 'brush', need: 'energy' },
+            { id: 'toilet_1', objId: 'F_TOILET_P2', roles: ['human'], approach: [5, 18], target: [4.55, 18.75], facing: 'E', state: 'sit', need: 'energy' },
             { id: 'eat_1', objId: 'F_DINING_P2', roles: ['human'], approach: [22, 7], target: [22.8, 7.65], facing: 'S', state: 'eat', need: 'hunger' },
             { id: 'eat_2', objId: 'F_DINING_P2', roles: ['human'], approach: [24, 7], target: [24.8, 7.65], facing: 'S', state: 'eat', need: 'hunger' },
             { id: 'cook_1', objId: 'F_STOVE_P2', roles: ['human'], approach: [21, 6], target: [21.8, 6.2], facing: 'N', state: 'cook', need: 'hunger' },
@@ -521,6 +531,7 @@
             { id: 'F_BED_P3', kind: 'bed', x: 6, y: 4, w: 3, h: 3, color: '#4d7cb0' },
             { id: 'F_WARDROBE_P3', kind: 'wardrobe', x: 12, y: 4, w: 3, h: 2 },
             { id: 'F_SHOWER_P3', kind: 'shower', x: 4, y: 14, w: 2, h: 3 },
+            { id: 'F_BASIN_P3', kind: 'vanity', x: 8, y: 14, w: 2, h: 2 },
             { id: 'F_TOILET_P3', kind: 'toilet', x: 4, y: 18, w: 1, h: 2 },
             { id: 'F_KBED1_P3', kind: 'bed', x: 5, y: 22, w: 2, h: 3, color: '#6ba873' },
             { id: 'F_KBED2_P3', kind: 'bed', x: 10, y: 22, w: 2, h: 3, color: '#e8a854' },
@@ -542,6 +553,9 @@
             { id: 'sleep_mama', objId: 'F_BED_P3', roles: ['mama'], approach: [9, 6], target: [8.2, 5.5], facing: 'S', state: 'sleep', need: 'energy' },
             { id: 'sleep_isaac', objId: 'F_KBED1_P3', roles: ['isaac'], approach: [7, 24], target: [6, 23.5], facing: 'S', state: 'sleep', need: 'energy' },
             { id: 'sleep_hayyan', objId: 'F_KBED2_P3', roles: ['hayyan'], approach: [9, 24], target: [11, 23.5], facing: 'S', state: 'sleep', need: 'energy' },
+            { id: 'bath_1', objId: 'F_SHOWER_P3', roles: ['human'], approach: [6, 15], target: [5.0, 15.6], facing: 'E', state: 'bathe', need: 'energy' },
+            { id: 'brush_1', objId: 'F_BASIN_P3', roles: ['human'], approach: [8, 16], target: [9.0, 16.2], facing: 'N', state: 'brush', need: 'energy' },
+            { id: 'toilet_1', objId: 'F_TOILET_P3', roles: ['human'], approach: [5, 18], target: [4.55, 18.75], facing: 'E', state: 'sit', need: 'energy' },
             { id: 'eat_1', objId: 'F_DINING_P3', roles: ['human'], approach: [26, 8], target: [26.8, 8.65], facing: 'S', state: 'eat', need: 'hunger' },
             { id: 'eat_2', objId: 'F_DINING_P3', roles: ['human'], approach: [28, 8], target: [28.8, 8.65], facing: 'S', state: 'eat', need: 'hunger' },
             { id: 'sofa_1', objId: 'F_SOFA_P3', roles: ['human'], approach: [27, 20], target: [27.3, 21.8], facing: 'N', state: 'sit', need: 'fun' },
@@ -601,7 +615,7 @@
           { id: 'F_WARDROBE',   kind: 'wardrobe', x: 13, y: 4,  w: 3, h: 2 },
           { id: 'F_DRESSER',    kind: 'dresser',  x: 4,  y: 9,  w: 2, h: 2 },
           { id: 'F_SHOWER',     kind: 'shower',   x: 4,  y: 15, w: 2, h: 3 },
-          { id: 'F_BASIN',      kind: 'sink',     x: 8,  y: 15, w: 2, h: 2 },
+          { id: 'F_BASIN',      kind: 'vanity',   x: 8,  y: 15, w: 2, h: 2 },
           { id: 'F_TOILET',     kind: 'toilet',   x: 4,  y: 19, w: 1, h: 2 },
           { id: 'F_DESK',       kind: 'desk',     x: 13, y: 15, w: 3, h: 2 },
           { id: 'F_OFF_BOOK',   kind: 'bookshelf',x: 16, y: 15, w: 2, h: 2 },
@@ -645,8 +659,9 @@
           { id: 'sleep_hayyan', objId: 'F_KIDS_BED_2', roles: ['hayyan'], approach: [9, 25], target: [11.0, 25.5],facing: 'S', state: 'sleep', need: 'energy' },
           { id: 'wfh_papa',     objId: 'F_DESK',       roles: ['papa'],   approach: [14, 18],target: [14.5, 17.6],facing: 'N', state: 'work',  need: 'fun' },
           { id: 'study_kids',   objId: 'F_KIDS_DESK',  roles: ['isaac', 'hayyan'], approach: [6, 29], target: [6.5, 29.6], facing: 'S', state: 'work', need: 'fun' },
-          { id: 'shower_1',     objId: 'F_SHOWER',     roles: ['human'],  approach: [6, 16], target: [5.2, 16.5], facing: 'W', state: 'idle',  need: 'energy' },
-          { id: 'toilet_1',     objId: 'F_TOILET',     roles: ['human'],  approach: [5, 19], target: [4.5, 19.65],facing: 'E', state: 'sit',   need: 'energy' },
+          { id: 'shower_1',     objId: 'F_SHOWER',     roles: ['human'],  approach: [6, 16], target: [5.0, 16.6], facing: 'E', state: 'bathe', need: 'energy' },
+          { id: 'brush_1',      objId: 'F_BASIN',      roles: ['human'],  approach: [9, 17], target: [9.0, 17.15],facing: 'N', state: 'brush', need: 'energy' },
+          { id: 'toilet_1',     objId: 'F_TOILET',     roles: ['human'],  approach: [5, 19], target: [4.62, 19.82],facing: 'E', state: 'sit',  need: 'energy' },
           { id: 'cook_stove',   objId: 'F_STOVE',      roles: ['mama', 'tokma', 'papa'], approach: [28, 6], target: [28.6, 6.2], facing: 'N', state: 'cook', need: 'hunger' },
           { id: 'snack_fridge', objId: 'F_FRIDGE',     roles: ['human'],  approach: [25, 6], target: [25.0, 6.2], facing: 'N', state: 'eat',   need: 'hunger' },
           { id: 'eat_n1',       objId: 'F_DINING',     roles: ['human'],  approach: [27, 7], target: [27.5, 8.72],facing: 'S', chairIdx: 0, state: 'eat', need: 'hunger' },
@@ -998,6 +1013,7 @@
         }
         case 'counter':
         case 'sink':
+        case 'vanity':
         case 'stove': {
           const bx = x0, by = y0 + 1, bw = fw, bh = fh - 2;
           px(ctx, bx + 1, by + bh, bw - 1, 2, SHADOW);
@@ -1013,9 +1029,16 @@
             px(ctx, bx + 3, by + 3, bw - 6, 11, '#3d454d');
             rpx(ctx, bx + 5, by + 7, 7, 6, '#d97254');
             px(ctx, bx + 6, by + 8, 5, 3, '#f09578');
-          } else if (f.kind === 'sink') {
+          } else if (f.kind === 'sink' || f.kind === 'vanity') {
             px(ctx, bx + 4, by + 4, bw - 8, 10, '#7c91a3');
             px(ctx, bx + 6, by + 5, bw - 12, 8, '#b3d6ed');
+            px(ctx, bx + Math.floor(bw / 2) - 1, by + 2, 2, 4, '#d9e3eb');
+            if (f.kind === 'vanity') {
+              // Toothbrush cup & toothpaste on vanity counter
+              px(ctx, bx + 3, by + 4, 3, 4, '#f29f38');
+              px(ctx, bx + 4, by + 2, 1, 2, '#59b0e3');
+              px(ctx, bx + bw - 6, by + 4, 3, 4, '#e07a94');
+            }
           }
           break;
         }
@@ -1044,10 +1067,28 @@
         }
         case 'shower': {
           const bx = x0 + 1, by = y0 + 1, bw = fw - 2, bh = fh - 2;
+          rpx(ctx, bx + 1, by + bh - 1, bw - 1, 3, SHADOW);
           rpx(ctx, bx, by, bw, bh, OUT);
           px(ctx, bx + 1, by + 1, bw - 2, bh - 2, '#f5fafc');
-          rpx(ctx, bx + 3, by + 4, bw - 6, bh - 8, '#8ec3e3');
-          rpx(ctx, bx + 4, by + 6, bw - 8, bh - 11, '#bde6fc');
+          // Inner porcelain bathtub rim and warm bath water
+          rpx(ctx, bx + 3, by + 3, bw - 6, bh - 6, '#7cb2d4');
+          rpx(ctx, bx + 4, by + 5, bw - 8, bh - 9, '#a6daf7');
+          // Chrome faucet & showerhead at top of tub
+          px(ctx, bx + Math.floor(bw / 2) - 2, by + 1, 4, 3, '#8c9ba8');
+          px(ctx, bx + Math.floor(bw / 2) - 1, by + 4, 2, 2, '#d9e8f2');
+          break;
+        }
+        case 'toilet': {
+          const bx = x0, by = y0 + 2, bw = fw, bh = fh - 4;
+          rpx(ctx, bx + 1, by + bh - 1, bw - 2, 3, SHADOW);
+          // Ceramic tank against left wall
+          rpx(ctx, bx + 1, by, bw - 2, 8, OUT);
+          px(ctx, bx + 2, by + 1, bw - 4, 6, '#ffffff');
+          px(ctx, bx + bw - 4, by + 2, 2, 2, '#b8c4cf');
+          // Open toilet seat & bowl
+          rpx(ctx, bx + 2, by + 8, bw - 4, bh - 8, OUT);
+          rpx(ctx, bx + 3, by + 9, bw - 6, bh - 10, '#f7fbff');
+          rpx(ctx, bx + 5, by + 11, bw - 10, bh - 15, '#9ecce8');
           break;
         }
         case 'toilet': {
@@ -1223,26 +1264,40 @@
       const scaleH = isBaby ? 0.74 : isSmall ? 0.84 : isChild ? 0.92 : 1.04;
 
       const isSeated = ent.state === 'sit' || ent.state === 'eat' || ent.state === 'work';
+      const isInWater = ent.state === 'swim' || ent.state === 'bathe';
       const isSwinging = Boolean(ent.slotId && ent.slotId.startsWith('swing'));
       const bob = ent.state === 'walk' ? Math.round(Math.abs(Math.sin(animTime * 10.5)) * 1.6) :
                   (ent.state === 'play' && !isSwinging) ? Math.round(Math.abs(Math.sin(animTime * 7)) * 1.4) : 0;
       const legSwing = ent.state === 'walk' ? Math.round(Math.sin(animTime * 10.5) * 2) : 0;
 
-      if (ent.state !== 'swim' && !isSeated) {
+      if (!isInWater && !isSeated) {
         ctx.fillStyle = 'rgba(34, 22, 14, 0.24)';
         ctx.beginPath(); ctx.ellipse(x, y, 6.5, 2.5, 0, 0, Math.PI * 2); ctx.fill();
       }
 
       if (ent.state === 'sleep') {
-        rpx(ctx, x - 5, y - 13, 11, 10, OUT);
-        rpx(ctx, x - 4, y - 12, 9, 8, ent.skin);
-        px(ctx, x - 4, y - 12, 9, 3, ent.hijab ? ent.hijabCol : ent.hair);
-        px(ctx, x - 3, y - 7, 2, 1, OUT);
-        px(ctx, x + 2, y - 7, 2, 1, OUT);
+        // Lying vertically in bed: head on pillow, body tucked under cozy blanket
+        const quiltCol = ent.id === 'isaac' ? '#6ba873' : ent.id === 'hayyan' ? '#e8a854' : '#d9846c';
+        const quiltHi = ent.id === 'isaac' ? '#8cc794' : ent.id === 'hayyan' ? '#f5c27a' : '#eb9e88';
+        rpx(ctx, x - 5, y - 4, 11, 14, OUT);
+        rpx(ctx, x - 4, y - 3, 9, 12, quiltCol);
+        px(ctx, x - 4, y - 3, 9, 3, '#fffaf0');
+        px(ctx, x - 4, y, 9, 2, quiltHi);
+        rpx(ctx, x - 5, y - 14, 11, 11, OUT);
+        rpx(ctx, x - 4, y - 13, 9, 9, ent.skin);
+        if (ent.hijab) {
+          px(ctx, x - 4, y - 13, 9, 3, ent.hijabCol);
+          px(ctx, x - 5, y - 10, 2, 6, ent.hijabCol);
+          px(ctx, x + 4, y - 10, 2, 6, ent.hijabCol);
+        } else {
+          px(ctx, x - 4, y - 13, 9, 3, ent.hair);
+        }
+        px(ctx, x - 3, y - 8, 2, 1, OUT);
+        px(ctx, x + 2, y - 8, 2, 1, OUT);
         const zOff = Math.round((animTime * 6) % 8);
         ctx.fillStyle = '#fff9e6';
         ctx.font = '700 7px monospace';
-        ctx.fillText('z', x + 6, y - 13 - zOff);
+        ctx.fillText('z', x + 6, y - 14 - zOff);
         return;
       }
 
@@ -1250,11 +1305,18 @@
       const sitDrop = isSeated ? 3 : 0;
       const headY = y - bodyH - (isSeated ? 11 : 14) - bob + sitDrop;
 
-      if (ent.state === 'swim') {
-        const rip = Math.round(Math.sin(animTime * 5) * 1.5);
-        px(ctx, x - 9 - rip, y - 4, 18 + rip * 2, 2, 'rgba(255,255,255,0.68)');
-        rpx(ctx, x - 6, y - 8, 12, 4, OUT);
-        px(ctx, x - 5, y - 7, 10, 3, ent.shirt);
+      if (isInWater) {
+        if (ent.state === 'bathe') {
+          // Calm bathtub soak (berendam): submerged up to shoulders with zero movement
+          px(ctx, x - 8, y - 4, 16, 2, 'rgba(255,255,255,0.72)');
+          rpx(ctx, x - 6, y - 8, 12, 4, OUT);
+          px(ctx, x - 5, y - 7, 10, 3, ent.skin);
+        } else {
+          const rip = Math.round(Math.sin(animTime * 5) * 1.5);
+          px(ctx, x - 9 - rip, y - 4, 18 + rip * 2, 2, 'rgba(255,255,255,0.75)');
+          rpx(ctx, x - 6, y - 8, 12, 4, OUT);
+          px(ctx, x - 5, y - 7, 10, 3, ent.shirt);
+        }
       } else {
         if (isSeated) {
           const tuckY = isSwinging ? y - 2 : y - 4 + sitDrop;
@@ -1278,7 +1340,8 @@
         rpx(ctx, x - 4, ty + 1, 9, bodyH - 1, ent.shirt);
         px(ctx, x - 4, ty + 1, 9, 2, 'rgba(255,255,255,0.24)');
         px(ctx, x - 4, ty + bodyH - 2, 9, 1, 'rgba(0,0,0,0.16)');
-        const armY = (ent.state === 'cook') ? Math.round(Math.sin(animTime * 8) * 0.6) : 0;
+        const armY = (ent.state === 'cook') ? Math.round(Math.sin(animTime * 8) * 0.6) :
+                     (ent.state === 'brush') ? Math.round(Math.sin(animTime * 14) * 1.2) : 0;
         rpx(ctx, x - 7, ty + 1 + armY, 3, Math.max(5, bodyH - 1), OUT);
         px(ctx, x - 6, ty + 2 + armY, 1, Math.max(2, bodyH - 4), ent.shirt);
         px(ctx, x - 6, ty + Math.max(4, bodyH - 2) + armY, 1, 2, ent.skin);
@@ -1287,7 +1350,8 @@
         px(ctx, x + 6, ty + Math.max(4, bodyH - 2) - armY, 1, 2, ent.skin);
       }
 
-      const hy = ent.state === 'swim' ? y - 17 - Math.round(Math.sin(animTime * 4)) : headY;
+      const hy = ent.state === 'bathe' ? y - 17 :
+                 ent.state === 'swim' ? y - 17 - Math.round(Math.sin(animTime * 4)) : headY;
       rpx(ctx, x - 5, hy, 11, 11, OUT);
       rpx(ctx, x - 4, hy + 1, 9, 9, ent.skin);
 
@@ -1325,6 +1389,11 @@
           px(ctx, x + 2 + eyeOffX, hy + 4, 3, 3, 'rgba(210,240,255,0.45)');
           px(ctx, x - 1 + eyeOffX, hy + 5, 3, 1, OUT);
         }
+      } else if (ent.state === 'brush') {
+        // Toothbrush handle & minty foam peeking while brushing teeth at the mirror
+        const brushShift = Math.round(Math.sin(animTime * 14) * 1.5);
+        px(ctx, x + 4 + brushShift, hy + 6, 4, 1, '#59b0e3');
+        px(ctx, x + 3 + brushShift, hy + 5, 2, 2, '#ffffff');
       }
     }
 
@@ -1371,6 +1440,12 @@
         px(ctx, ix + 2, iy + 4, 6, 1, '#ffffff');
         px(ctx, ix + 3, iy + 1, 1, 2, '#a8b8c8');
         px(ctx, ix + 6, iy + 1, 1, 2, '#a8b8c8');
+      } else if (kind === 'bathe' || kind === 'brush' || kind === 'toilet') {
+        // Sparkling blue water droplet / hygiene icon
+        px(ctx, ix + 4, iy + 1, 2, 2, '#59b0e3');
+        px(ctx, ix + 3, iy + 3, 4, 3, '#59b0e3');
+        px(ctx, ix + 2, iy + 6, 6, 3, '#3b8bc4');
+        px(ctx, ix + 3, iy + 5, 2, 2, '#bce6ff');
       } else if (kind === 'play' || kind === 'swim') {
         px(ctx, ix + 4, iy + 1, 2, 8, '#ebb744');
         px(ctx, ix + 1, iy + 4, 8, 2, '#ebb744');
@@ -1712,8 +1787,10 @@
             px(wctx, cx * TILE + 1, 3 * TILE + 3, 28, 9, '#473326');
             px(wctx, cx * TILE + 2, 3 * TILE + 4, 26, 7, '#c79663');
           }
-          px(wctx, 8 * TILE + 7, 14 * TILE + 3, 18, 10, '#473326');
-          px(wctx, 8 * TILE + 8, 14 * TILE + 4, 16, 8, '#d4effc');
+          // Framed bathroom mirror above the vanity sink (X=8..9, Y=14)
+          px(wctx, 8 * TILE + 3, 14 * TILE + 2, 26, 11, '#473326');
+          px(wctx, 8 * TILE + 4, 14 * TILE + 3, 24, 9, '#cbeafa');
+          px(wctx, 8 * TILE + 6, 14 * TILE + 4, 4, 6, 'rgba(255,255,255,0.65)');
           for (const [fx, fy, c1] of [[11, 3, '#82b570'], [25, 15, '#e8a87c'], [33, 15, '#85b3d9']]) {
             px(wctx, fx * TILE + 3, fy * TILE + 4, 11, 8, '#473326');
             px(wctx, fx * TILE + 4, fy * TILE + 5, 9, 6, '#fffaf0');
@@ -1831,7 +1908,9 @@
                 }
               }
               if (f.kind === 'train_track') {
-                const t = (animTime * 0.45) % 1;
+                const curHour = sim.minutes / 60;
+                const isSleepHours = curHour >= 0 && curHour < 7;
+                const t = isSleepHours ? 0.12 : (animTime * 0.45) % 1;
                 const xMin = f.x * TILE + 8, xMax = (f.x + f.w) * TILE - 14;
                 const yMin = f.y * TILE + 8, yMax = (f.y + f.h) * TILE - 16;
                 let tx = xMin, ty = yMin;
@@ -1854,8 +1933,9 @@
 
         if (map.phase === 4) {
           const curHour = sim.minutes / 60;
+          const isAfter7PM = curHour >= 19 || curHour < 7;
           const lightsOn = this.lightingMode === 'evening' || this.lightingMode === 'golden' ||
-            (this.lightingMode === 'auto' && (curHour >= 17 || curHour < 7));
+            (this.lightingMode === 'auto' && isAfter7PM);
 
           queue.push({ sortY: 5 * TILE + 12, draw: () => {
             drawNightstand(5 * TILE, 4 * TILE, true);
@@ -2000,8 +2080,9 @@
           const isNorthSeated = ent.slotId && (ent.slotId.startsWith('eat_n') || ent.slotId === 'bbq_eat_1' || ent.slotId === 'eat_1' || ent.slotId === 'eat_2');
           const isSouthSeated = ent.slotId && (ent.slotId.startsWith('eat_s') || ent.slotId === 'bbq_eat_2');
           const isToiletSeated = ent.slotId === 'toilet_1';
+          const isBatheInTub = ent.state === 'bathe';
           const isSwingSeated = Boolean(ent.slotId && ent.slotId.startsWith('swing'));
-          const sortAdj = isNorthSeated ? -2 : (isSouthSeated || isToiletSeated || isSwingSeated) ? 6 : 0;
+          const sortAdj = isNorthSeated ? -2 : (isToiletSeated ? 10 : (isSouthSeated || isBatheInTub || isSwingSeated) ? 6 : 0);
 
           queue.push({
             sortY: ey + sortAdj,
@@ -2036,9 +2117,9 @@
         const hour = sim.minutes / 60;
         let phaseLight = this.lightingMode;
         if (phaseLight === 'auto') {
-          if (hour >= 6 && hour < 10) phaseLight = 'morning';
+          if (hour >= 7 && hour < 10) phaseLight = 'morning';
           else if (hour >= 10 && hour < 17) phaseLight = 'day';
-          else if (hour >= 17 && hour < 19.5) phaseLight = 'golden';
+          else if (hour >= 17 && hour < 19) phaseLight = 'golden';
           else phaseLight = 'evening';
         }
 
@@ -2046,13 +2127,22 @@
           ctx.fillStyle = 'rgba(255, 240, 200, 0.08)';
           ctx.fillRect(0, 0, map.width * TILE, map.height * TILE);
         } else if (phaseLight === 'golden') {
-          ctx.fillStyle = 'rgba(235, 135, 55, 0.18)';
+          ctx.fillStyle = 'rgba(235, 135, 55, 0.16)';
           ctx.fillRect(0, 0, map.width * TILE, map.height * TILE);
         } else if (phaseLight === 'evening') {
-          ctx.fillStyle = 'rgba(18, 28, 58, 0.42)';
+          // After 7:00 PM: indoor lights are turned OFF (dark house), outdoor streetlamps glow ON
+          ctx.fillStyle = 'rgba(14, 22, 46, 0.46)';
           ctx.fillRect(0, 0, map.width * TILE, map.height * TILE);
-          ctx.fillStyle = 'rgba(255, 214, 130, 0.16)';
+          ctx.fillStyle = 'rgba(10, 14, 28, 0.22)';
           for (const r of map.rooms) ctx.fillRect(r.x * TILE, r.y * TILE, r.w * TILE, r.h * TILE);
+          for (const lp of map.lamps) {
+            const lx = lp.x * TILE + 8, ly = lp.y * TILE + 6;
+            const grad = ctx.createRadialGradient(lx, ly, 2, lx, ly, 44);
+            grad.addColorStop(0, 'rgba(255, 232, 145, 0.48)');
+            grad.addColorStop(1, 'rgba(255, 232, 145, 0)');
+            ctx.fillStyle = grad;
+            ctx.beginPath(); ctx.arc(lx, ly, 44, 0, Math.PI * 2); ctx.fill();
+          }
         }
 
         ctx.restore();
@@ -2210,25 +2300,37 @@
       const pool = BILINGUAL_LINES[category] || BILINGUAL_LINES.social;
       ent.speech = pool[Math.floor(Math.random() * pool.length)];
       ent.speechCat = category;
-      ent.speechTimer = 3.8;
+      ent.speechTimer = 4.2;
       if (ent.id === sim.selectedId) playSoundCue('bubble');
     }
 
     function releaseEntitySlot(ent) {
       if (ent.slotId) {
-        const lock = slotLocks.get(ent.slotId);
-        if (lock && lock.holderId === ent.id) slotLocks.delete(ent.slotId);
-        const s = currentMap.activitySlots.find(x => x.id === ent.slotId);
-        if (s && ['sleep', 'swim', 'sit', 'work', 'eat'].includes(ent.state)) {
-          ent.x = s.approach[0] + 0.5;
-          ent.y = s.approach[1] + 0.5;
-        }
+        slotLocks.delete(ent.slotId);
         ent.slotId = null;
       }
-      ent.seatProgress = 0;
+    }
+
+    const BATH_SLOT_IDS = new Set(['shower_1', 'bath_1', 'brush_1', 'toilet_1']);
+
+    function isBathroomOccupied(excludeEntId = null) {
+      for (const [sid, lock] of slotLocks.entries()) {
+        if (BATH_SLOT_IDS.has(sid) && lock.holderId !== excludeEntId) return true;
+      }
+      if (!currentMap) return false;
+      const bathRoom = currentMap.rooms.find(r => r.id.startsWith('Z02_BATH'));
+      if (!bathRoom) return false;
+      for (const e of entities) {
+        if (!e.active || e.id === excludeEntId) continue;
+        if (e.x >= bathRoom.x && e.x < bathRoom.x + bathRoom.w && e.y >= bathRoom.y && e.y < bathRoom.y + bathRoom.h) {
+          return true;
+        }
+      }
+      return false;
     }
 
     function claimSlot(ent, slot) {
+      if (BATH_SLOT_IDS.has(slot.id) && isBathroomOccupied(ent.id)) return false;
       releaseEntitySlot(ent);
       slotLocks.set(slot.id, { holderId: ent.id, time: performance.now() });
       ent.slotId = slot.id;
@@ -2236,6 +2338,7 @@
       ent.state = 'walk';
       ent.activityLabel = `HEADING TO ${slot.objId.replace(/^F_|^Z\d+_/, '').replace(/_/g, ' ')}`;
       ent.timer = 14 + Math.random() * 10;
+      return true;
     }
 
     function callFamilyGathering(mode) {
@@ -2311,6 +2414,21 @@
       const hour = sim.minutes / 60;
       const weekday = !isWeekend();
 
+      // Strictly 12:00 AM (00:00) to 7:00 AM (07:00) is family sleep time inside bedrooms
+      const isNightSleepWindow = hour >= 0 && hour < 7;
+      if (isNightSleepWindow) {
+        const curSlot = ent.slotId ? currentMap.activitySlots.find(s => s.id === ent.slotId) : null;
+        if (curSlot && curSlot.state === 'sleep') {
+          ent.timer = 5;
+          return;
+        }
+        const myBed = currentMap.activitySlots.find(s =>
+          !slotLocks.has(s.id) && s.state === 'sleep' &&
+          (s.roles.includes(ent.id) || (s.roles.includes('human') && ent.species === 'human'))
+        );
+        if (myBed && claimSlot(ent, myBed)) return;
+      }
+
       const shouldCommute = weekday && hour >= 8 && hour < 18 &&
         ((ent.id === 'mama') || (ent.id === 'papa' && sim.phase < 4));
       if (shouldCommute && !ent.offScreenWork) {
@@ -2328,12 +2446,11 @@
         if (desk) { claimSlot(ent, desk); return; }
       }
 
-      const isKid = ent.id === 'isaac' || ent.id === 'hayyan';
-      const isParent = ent.id === 'papa' || ent.id === 'mama';
-      const wantSleep = (isKid && (hour >= 21 || hour < 6)) || (isParent && (hour >= 22.5 || hour < 6)) || ent.needs.energy < 28;
+      const wantSleep = isNightSleepWindow || ent.needs.energy < 28;
 
       const eligible = currentMap.activitySlots.filter(s => {
         if (slotLocks.has(s.id)) return false;
+        if (BATH_SLOT_IDS.has(s.id) && isBathroomOccupied(ent.id)) return false;
         if (s.roles.includes(ent.id)) return true;
         if (s.roles.includes('human') && ent.species === 'human') return true;
         return false;
@@ -2372,6 +2489,18 @@
       sim.minutes += simDt * 5;
       const prevHour = Math.floor(prevMin / 60);
       const curHour = Math.floor(sim.minutes / 60);
+
+      // At midnight (12:00 AM), gently recall anyone still outside/awake to go to bed
+      if (prevHour >= 12 && curHour >= 24) {
+        for (const e of entities) {
+          if (!e.active) continue;
+          const curSlot = e.slotId ? currentMap.activitySlots.find(s => s.id === e.slotId) : null;
+          if (!curSlot || curSlot.state !== 'sleep') {
+            releaseEntitySlot(e);
+            e.timer = 0.1;
+          }
+        }
+      }
 
       if (!isWeekend() && prevHour < 18 && curHour >= 18) {
         const econ = PHASE_ECONOMY[sim.phase];
@@ -2447,7 +2576,7 @@
         const isSeated = ent.state === 'sit' || ent.state === 'eat' || ent.state === 'work';
         ent.seatProgress = Math.max(0, Math.min(1, (ent.seatProgress || 0) + (isSeated ? 3.5 : -4.0) * dt));
 
-        ent.needs.energy = Math.max(5, Math.min(100, ent.needs.energy + (ent.state === 'sleep' ? 8 : -0.35) * simDt));
+        ent.needs.energy = Math.max(5, Math.min(100, ent.needs.energy + ((ent.state === 'sleep' || ent.state === 'bathe') ? 8 : -0.35) * simDt));
         ent.needs.hunger = Math.max(5, Math.min(100, ent.needs.hunger + (ent.state === 'eat' ? 12 : -0.45) * simDt));
         ent.needs.fun = Math.max(5, Math.min(100, ent.needs.fun + ((ent.state === 'play' || ent.state === 'swim' || ent.state === 'sit') ? 9 : -0.35) * simDt));
         ent.needs.social = Math.max(5, Math.min(100, ent.needs.social + ((ent.state === 'sit' || ent.state === 'eat') ? 6 : -0.25) * simDt));
@@ -2484,14 +2613,27 @@
               if (s) {
                 ent.x = s.target[0];
                 ent.y = s.target[1];
-                ent.facing = s.facing || 'S';
+                ent.facing = s.facing;
                 ent.state = s.state;
-                ent.activityLabel = `${s.state.toUpperCase()} AT ${s.objId.replace(/^F_|^Z\d+_/, '').replace(/_/g, ' ')}`;
-                if (ent.id === sim.selectedId && (s.state === 'sit' || s.state === 'eat' || s.state === 'work')) {
+                ent.activityLabel = s.id === 'toilet_1' ? 'USING TOILET'
+                  : s.state === 'bathe' ? 'BATHING IN TUB'
+                  : s.state === 'brush' ? 'BRUSHING TEETH'
+                  : `${s.state.toUpperCase()}ING`;
+                if (['sit', 'eat', 'work'].includes(s.state) && ent.id === sim.selectedId) {
                   playSoundCue('seat');
                 }
-                if (Math.random() < 0.45) {
-                  say(ent, ent.species === 'human' ? (s.state === 'eat' ? 'eat' : s.state === 'swim' ? 'swim' : s.state === 'play' ? 'play' : s.state === 'work' ? 'work' : 'social') : 'pet');
+                if (Math.random() < 0.55) {
+                  const cat = ent.species === 'human'
+                    ? (s.id === 'toilet_1' ? 'toilet'
+                      : s.state === 'bathe' ? 'bathe'
+                      : s.state === 'brush' ? 'brush'
+                      : s.state === 'eat' ? 'eat'
+                      : s.state === 'swim' ? 'swim'
+                      : s.state === 'play' ? 'play'
+                      : s.state === 'work' ? 'work'
+                      : 'social')
+                    : 'pet';
+                  say(ent, cat);
                 }
               }
             } else {
@@ -2649,6 +2791,9 @@
             <div style="display:flex;flex-wrap:wrap;gap:5px;margin-top:6px">
               <button class="ui-btn" data-q="eat">Eat Meal</button>
               <button class="ui-btn" data-q="sleep">Rest / Sleep</button>
+              <button class="ui-btn" data-q="bathe">Bathe in Tub</button>
+              <button class="ui-btn" data-q="brush">Brush Teeth</button>
+              <button class="ui-btn" data-q="toilet">Use Toilet</button>
               <button class="ui-btn" data-q="fun">Play / Relax</button>
               <button class="ui-btn" data-q="say">Greet Family</button>
             </div>
@@ -2662,10 +2807,16 @@
             return;
           }
           const slot = currentMap.activitySlots.find(s => !slotLocks.has(s.id) &&
+            !(BATH_SLOT_IDS.has(s.id) && isBathroomOccupied(sel.id)) &&
             (s.roles.includes(sel.id) || (s.roles.includes('human') && sel.species === 'human')) &&
-            ((b.dataset.q === 'eat' && s.need === 'hunger') || (b.dataset.q === 'sleep' && s.state === 'sleep') || (b.dataset.q === 'fun' && s.need === 'fun')));
-          if (slot) { claimSlot(sel, slot); showToast(`${sel.name} is on the way!`); }
-          else showToast('No free slot available right now.');
+            ((b.dataset.q === 'eat' && s.need === 'hunger') ||
+             (b.dataset.q === 'sleep' && s.state === 'sleep') ||
+             (b.dataset.q === 'bathe' && s.state === 'bathe') ||
+             (b.dataset.q === 'brush' && s.state === 'brush') ||
+             (b.dataset.q === 'toilet' && s.id === 'toilet_1') ||
+             (b.dataset.q === 'fun' && s.need === 'fun')));
+          if (slot && claimSlot(sel, slot)) { showToast(`${sel.name} is on the way!`); }
+          else showToast(BATH_SLOT_IDS.has(b.dataset.q === 'bathe' ? 'shower_1' : b.dataset.q === 'brush' ? 'brush_1' : b.dataset.q === 'toilet' ? 'toilet_1' : '') && isBathroomOccupied(sel.id) ? 'Bathroom is currently occupied!' : 'No free slot available right now.');
         }));
       } else if (tab === 'activities') {
         body.innerHTML = `
@@ -2798,8 +2949,8 @@
     const PROP_HINTS = {
       sofa: 'Sit on Sofa', armchair: 'Relax in Armchair', tv: 'Watch TV',
       bed: 'Sleep in Bed', crib: 'Check Baby Crib', dining_table: 'Eat at Dining Table',
-      stove: 'Cook Meal', sink: 'Wash Dishes', fridge: 'Grab a Snack',
-      desk: 'Work at Desk', shower: 'Take a Shower', toilet: 'Use Bathroom',
+      stove: 'Cook Meal', sink: 'Wash Dishes', vanity: 'Brush Teeth at Mirror', fridge: 'Grab a Snack',
+      desk: 'Work at Desk', shower: 'Bathe in Tub', toilet: 'Sit on Toilet',
       train_track: 'Play Toy Train', slide: 'Play on Slide', swing: 'Play on Swing',
       bbq_grill: 'Grill BBQ', picnic_table: 'Eat at BBQ Patio',
       cat_house: 'Visit Tamtam', chicken_coop: 'Visit Ciken'
@@ -2911,15 +3062,28 @@
         const slot = currentMap.activitySlots.find(s => s.objId === sim.hoveredProp.id && !slotLocks.has(s.id) &&
           (s.roles.includes(sel.id) || (s.roles.includes('human') && sel.species === 'human')));
         if (slot) {
-          claimSlot(sel, slot);
-          showToast(`${sel.name}: ${sim.hoveredProp.label}`);
-          return;
+          if (BATH_SLOT_IDS.has(slot.id) && isBathroomOccupied(sel.id)) {
+            showToast('Bathroom is currently in use (1 person at a time)!');
+            return;
+          }
+          if (claimSlot(sel, slot)) {
+            showToast(`${sel.name}: ${sim.hoveredProp.label}`);
+            return;
+          }
         }
       }
 
-      if (currentGrid.isWalkable(Math.floor(tx), Math.floor(ty))) {
+      const targetX = Math.floor(tx), targetY = Math.floor(ty);
+      const bathRoom = currentMap.rooms.find(r => r.id.startsWith('Z02_BATH'));
+      if (bathRoom && targetX >= bathRoom.x && targetX < bathRoom.x + bathRoom.w &&
+          targetY >= bathRoom.y && targetY < bathRoom.y + bathRoom.h && isBathroomOccupied(sel.id)) {
+        showToast('Bathroom is currently in use (1 person at a time)!');
+        return;
+      }
+
+      if (currentGrid.isWalkable(targetX, targetY)) {
         releaseEntitySlot(sel);
-        sel.path = findPathAStar(currentGrid, sel.x, sel.y, Math.floor(tx), Math.floor(ty));
+        sel.path = findPathAStar(currentGrid, sel.x, sel.y, targetX, targetY);
         sel.state = 'walk';
         sel.activityLabel = 'WALKING';
         sel.timer = 8;
