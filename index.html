@@ -38,7 +38,6 @@
     }
     #game-canvas:active { cursor: grabbing; }
 
-    /* Cozy 16-bit Storybook Panels */
     .cozy-panel {
       background: var(--cream-bg);
       border: 3px solid var(--ink);
@@ -63,7 +62,6 @@
     .ui-btn.danger { background: var(--red); color: #fffdf5; }
     .icon-btn { min-width: 24px; padding: 4px 5px; text-align: center; }
 
-    /* Slim Single-Row Top Telemetry Bar */
     #hud-top {
       position: absolute; top: 6px; left: 6px; right: 6px;
       display: flex; flex-wrap: nowrap; align-items: center; justify-content: space-between;
@@ -88,7 +86,6 @@
       background: var(--gold); padding: 6px 10px;
     }
 
-    /* Bottom Dock & Corner Badges */
     #hud-dock {
       position: absolute; bottom: 8px; left: 50%; transform: translateX(-50%);
       display: flex; align-items: center; gap: 5px; padding: 5px 8px; z-index: 20;
@@ -122,7 +119,6 @@
       padding: 6px 10px; font-size: 9px; font-weight: 700; color: var(--wood-dark);
     }
 
-    /* Side Drawer */
     #side-drawer {
       position: absolute; top: 52px; right: 8px; bottom: 58px;
       width: 310px; max-width: calc(100% - 16px);
@@ -138,7 +134,6 @@
       display: flex; flex-direction: column; gap: 8px; font-size: 10px;
     }
 
-    /* Drawer Rows & Bars */
     .entity-row {
       display: flex; align-items: center; justify-content: space-between; gap: 8px;
       padding: 6px 8px; background: #fffaf0; border: 2px solid var(--wood-mid);
@@ -160,7 +155,6 @@
       border-radius: 4px; font-size: 9px; line-height: 1.4;
     }
 
-    /* Dev Bar & Validator */
     #dev-bar {
       position: absolute; top: 52px; left: 8px; z-index: 25;
       display: flex; align-items: center; gap: 5px; padding: 5px 8px; flex-wrap: wrap;
@@ -179,7 +173,6 @@
     .tag-pass { color: #267336; font-weight: 700; }
     .tag-fail { color: #c93b36; font-weight: 700; }
 
-    /* Toast Message Box (No alert()) */
     #toast-box {
       position: absolute; top: 54px; left: 50%; transform: translateX(-50%);
       z-index: 40; padding: 7px 14px; font-size: 10px; font-weight: 700;
@@ -201,7 +194,6 @@
   <div id="viewport">
     <canvas id="game-canvas"></canvas>
 
-    <!-- Cozy 16-Bit Single-Row Top Telemetry Bar -->
     <header id="hud-top" class="cozy-panel">
       <div class="hud-section">
         <span class="game-logo">VIRTUAL FAMILY LIFE</span>
@@ -229,7 +221,6 @@
 
     <button id="btn-expand" class="ui-btn floating-expand hidden" title="Show Top Bar">▼ MENU</button>
 
-    <!-- Selected Character Card -->
     <div id="selected-card" class="cozy-panel" title="Click to center on character">
       <canvas id="selected-avatar" width="24" height="24"></canvas>
       <div class="sel-meta">
@@ -238,7 +229,6 @@
       </div>
     </div>
 
-    <!-- Bottom Navigation Dock -->
     <nav id="hud-dock" class="cozy-panel" aria-label="Main Navigation">
       <button data-tab="family" class="dock-btn">
         <svg class="px-ico" viewBox="0 0 12 12"><rect x="4" y="1" width="4" height="4" fill="#4a3222"/><rect x="2" y="6" width="8" height="5" fill="#3e73b0"/></svg>
@@ -262,10 +252,8 @@
       </button>
     </nav>
 
-    <!-- Zone Indicator -->
     <div id="zone-badge" class="cozy-panel">GARDEN YARD</div>
 
-    <!-- Contextual Side Drawer -->
     <aside id="side-drawer" class="cozy-panel hidden">
       <div class="drawer-head">
         <strong id="drawer-title">FAMILY</strong>
@@ -274,7 +262,6 @@
       <div id="drawer-body"></div>
     </aside>
 
-    <!-- Developer Debug Toolbar (Toggled in Settings) -->
     <div id="dev-bar" class="cozy-panel hidden">
       <span class="dev-tag">DEV</span>
       <span id="phase-badge" class="stat-pill" style="color:#241812">P4 (70×50)</span>
@@ -288,7 +275,6 @@
       <button id="btn-validator" class="ui-btn">AUDIT</button>
     </div>
 
-    <!-- Map Validator Drawer -->
     <aside id="validator-drawer" class="cozy-panel hidden">
       <div class="drawer-head">
         <strong>MAP VALIDATOR AUDIT</strong>
@@ -306,9 +292,7 @@
   (() => {
     'use strict';
 
-    // =========================================================================
-    // 1. CONSTANTS, ECONOMY & 14-ENTITY CAST DEFINITIONS
-    // =========================================================================
+    // Core simulation constants, RM economy rates, and bilingual lines
     const TILE = 16;
     const SAVE_KEY = 'rumah_kita_save_v1';
     const DAYS = ['MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT', 'SUN'];
@@ -330,8 +314,8 @@
       pet:     ['MEOW~ PURR!', 'BAWK BAWK!', 'KWEK KWEK!', '*HAPPY WADDLE*']
     };
 
+    // 14-entity cast: 4 core household members, 7 weekend visitors, and 3 pets
     const CAST_DEFS = [
-      // Core Residents (4)
       { id: 'papa', name: 'Papa', role: 'parent', species: 'human', desc: 'IT Executive (34)', minPhase: 1, size: 'adult',
         skin: '#e8b996', hair: '#2b2019', shirt: '#4c7fb0', pants: '#3b4452', glasses: true,
         home: { 1: [9, 8], 2: [12, 9], 3: [18, 12], 4: [20, 18] } },
@@ -344,7 +328,6 @@
       { id: 'hayyan', name: 'Hayyan', role: 'child', species: 'human', desc: 'Younger Son', minPhase: 3, size: 'small_child',
         skin: '#ecc1a1', hair: '#382920', shirt: '#eb9d4b', pants: '#4f5d70',
         home: { 3: [14, 18], 4: [30, 29] } },
-      // Extended Family Visitors (7 — Phase 4 Sat-Sun 09:00-20:00)
       { id: 'atok', name: 'Atok', role: 'visitor', species: 'human', desc: "Papa's Mother (55)", minPhase: 4, size: 'adult',
         skin: '#e3b391', hair: '#8c8a88', shirt: '#9c7eb8', pants: '#5c4c6e', hijab: true, hijabCol: '#c4aed9',
         home: { 4: [28, 22] } },
@@ -366,7 +349,6 @@
       { id: 'alina', name: 'Alina', role: 'visitor', species: 'human', desc: 'Cousin Girl (5)', minPhase: 4, size: 'small_child',
         skin: '#ecc1a1', hair: '#2e221b', shirt: '#e67e96', pants: '#734c5b', pigtails: true,
         home: { 4: [45, 9] } },
-      // Household Animals (3)
       { id: 'tamtam', name: 'Tamtam', role: 'pet', species: 'cat', desc: 'Family Cat (2yo)', minPhase: 3,
         fur: '#e39e54', accent: '#fff4e0',
         home: { 3: [43, 22], 4: [43, 35] } },
@@ -404,9 +386,7 @@
       toastTimer = setTimeout(() => box.classList.remove('show'), 2600);
     }
 
-    // =========================================================================
-    // 2. PHASE 1-4 ARCHITECTURAL MAP BLUEPRINTS (WITH 1-TO-1 CHAIR SLOTS)
-    // =========================================================================
+    // Phase 1-4 room, outdoor zone, furniture, and 1-to-1 activity slot blueprints
     function buildPhaseMap(phase) {
       if (phase === 1) {
         return {
@@ -421,9 +401,7 @@
             { x: 18, y: 7, w: 1, h: 2, type: 'interior' },
             { x: 11, y: 15, w: 2, h: 1, type: 'front' }
           ],
-          paths: [
-            { x: 11, y: 16, w: 2, h: 5, kind: 'path' }
-          ],
+          paths: [{ x: 11, y: 16, w: 2, h: 5, kind: 'path' }],
           outdoorZones: [],
           pond: null,
           furniture: [
@@ -532,9 +510,7 @@
             { x: 12, y: 31, w: 5, h: 5, kind: 'driveway' },
             { x: 36, y: 14, w: 12, h: 2, kind: 'path' }
           ],
-          outdoorZones: [
-            { id: 'Z09_PLAY_P3', name: 'Playground', kind: 'sand', x: 38, y: 4, w: 11, h: 9 }
-          ],
+          outdoorZones: [{ id: 'Z09_PLAY_P3', name: 'Playground', kind: 'sand', x: 38, y: 4, w: 11, h: 9 }],
           pond: null,
           furniture: [
             { id: 'F_BED_P3', kind: 'bed', x: 6, y: 4, w: 3, h: 3, color: '#4d7cb0' },
@@ -565,13 +541,12 @@
             { id: 'eat_2', objId: 'F_DINING_P3', roles: ['human'], approach: [28, 8], target: [28.8, 8.65], facing: 'S', state: 'eat', need: 'hunger' },
             { id: 'sofa_1', objId: 'F_SOFA_P3', roles: ['human'], approach: [27, 20], target: [27.3, 21.8], facing: 'N', state: 'sit', need: 'fun' },
             { id: 'sofa_2', objId: 'F_SOFA_P3', roles: ['human'], approach: [29, 20], target: [28.8, 21.8], facing: 'N', state: 'sit', need: 'social' },
-            { id: 'swing_1', objId: 'F_SWING_P3', roles: ['isaac', 'hayyan'], approach: [45, 7], target: [45.2, 6.2], facing: 'S', state: 'play', need: 'fun' },
+            { id: 'swing_1', objId: 'F_SWING_P3', roles: ['isaac', 'hayyan'], approach: [45, 7], target: [45.2, 6.4], facing: 'S', state: 'sit', need: 'fun' },
             { id: 'cat_nap', objId: 'F_CAT_P3', roles: ['tamtam'], approach: [41, 22], target: [42, 21.6], facing: 'S', state: 'sleep', need: 'energy' }
           ]
         };
       }
 
-      // PHASE 4: Complete Dream Home (70 x 50 tiles)
       return {
         phase: 4, width: 70, height: 50,
         gateTile: { x: 20, y: 48 },
@@ -617,37 +592,29 @@
         ],
         pond: { id: 'Z12_POND', name: 'Duck Pond', x: 56, y: 35, w: 6, h: 5 },
         furniture: [
-          // Master Bedroom
           { id: 'F_MASTER_BED', kind: 'bed',      x: 6,  y: 4,  w: 3, h: 3, color: '#4d7cb0' },
           { id: 'F_WARDROBE',   kind: 'wardrobe', x: 13, y: 4,  w: 3, h: 2 },
           { id: 'F_DRESSER',    kind: 'dresser',  x: 4,  y: 9,  w: 2, h: 2 },
-          // Bathroom
           { id: 'F_SHOWER',     kind: 'shower',   x: 4,  y: 15, w: 2, h: 3 },
           { id: 'F_BASIN',      kind: 'sink',     x: 8,  y: 15, w: 2, h: 2 },
           { id: 'F_TOILET',     kind: 'toilet',   x: 4,  y: 19, w: 1, h: 2 },
-          // WFH Office
           { id: 'F_DESK',       kind: 'desk',     x: 13, y: 15, w: 3, h: 2 },
           { id: 'F_OFF_BOOK',   kind: 'bookshelf',x: 16, y: 15, w: 2, h: 2 },
-          // Kids Bedroom
           { id: 'F_KIDS_BED_1', kind: 'bed',      x: 5,  y: 24, w: 2, h: 3, color: '#6ba873' },
           { id: 'F_KIDS_BED_2', kind: 'bed',      x: 10, y: 24, w: 2, h: 3, color: '#e8a854' },
           { id: 'F_KIDS_DRESS', kind: 'dresser',  x: 14, y: 24, w: 3, h: 2 },
           { id: 'F_KIDS_DESK',  kind: 'desk',     x: 5,  y: 30, w: 3, h: 2 },
-          // Kitchen & Dining
           { id: 'F_FRIDGE',     kind: 'fridge',   x: 24, y: 4,  w: 2, h: 2 },
           { id: 'F_COUNTER',    kind: 'counter',  x: 26, y: 4,  w: 2, h: 2 },
           { id: 'F_STOVE',      kind: 'stove',    x: 28, y: 4,  w: 2, h: 2 },
           { id: 'F_SINK',       kind: 'sink',     x: 30, y: 4,  w: 2, h: 2 },
           { id: 'F_DINING',     kind: 'dining_table', x: 27, y: 9, w: 4, h: 3 },
-          // Living Room
           { id: 'F_TV',         kind: 'tv',       x: 27, y: 16, w: 4, h: 2 },
           { id: 'F_CHAIR_L',    kind: 'armchair', x: 25, y: 19, w: 1, h: 2 },
           { id: 'F_CHAIR_R',    kind: 'armchair', x: 32, y: 19, w: 1, h: 2 },
           { id: 'F_SOFA',       kind: 'sofa',     x: 27, y: 21, w: 4, h: 2 },
-          // Playroom
           { id: 'F_PLAY_BOOK',  kind: 'bookshelf',   x: 24, y: 27, w: 2, h: 2 },
           { id: 'F_TRAIN',      kind: 'train_track', x: 27, y: 28, w: 4, h: 3 },
-          // Outdoor Facilities
           { id: 'F_SLIDE',      kind: 'slide',        x: 42, y: 5,  w: 3, h: 2 },
           { id: 'F_SWING',      kind: 'swing',        x: 47, y: 5,  w: 4, h: 2 },
           { id: 'F_BBQ',        kind: 'bbq_grill',    x: 42, y: 18, w: 2, h: 2 },
@@ -667,18 +634,14 @@
           { x: 39, y: 16 }, { x: 39, y: 24 }, { x: 23, y: 35 }, { x: 17, y: 47 }
         ],
         activitySlots: [
-          // Beds
           { id: 'sleep_papa',   objId: 'F_MASTER_BED', roles: ['papa'],   approach: [5, 7],  target: [6.7, 5.6],  facing: 'S', state: 'sleep', need: 'energy' },
           { id: 'sleep_mama',   objId: 'F_MASTER_BED', roles: ['mama'],   approach: [9, 6],  target: [8.3, 5.6],  facing: 'S', state: 'sleep', need: 'energy' },
           { id: 'sleep_isaac',  objId: 'F_KIDS_BED_1', roles: ['isaac'],  approach: [7, 25], target: [6.0, 25.5], facing: 'S', state: 'sleep', need: 'energy' },
           { id: 'sleep_hayyan', objId: 'F_KIDS_BED_2', roles: ['hayyan'], approach: [9, 25], target: [11.0, 25.5],facing: 'S', state: 'sleep', need: 'energy' },
-          // WFH & Study
           { id: 'wfh_papa',     objId: 'F_DESK',       roles: ['papa'],   approach: [14, 18],target: [14.5, 17.6],facing: 'N', state: 'work',  need: 'fun' },
           { id: 'study_kids',   objId: 'F_KIDS_DESK',  roles: ['isaac', 'hayyan'], approach: [6, 29], target: [6.5, 29.6], facing: 'S', state: 'work', need: 'fun' },
-          // Bathroom
           { id: 'shower_1',     objId: 'F_SHOWER',     roles: ['human'],  approach: [6, 16], target: [5.2, 16.5], facing: 'W', state: 'idle',  need: 'energy' },
-          { id: 'toilet_1',     objId: 'F_TOILET',     roles: ['human'],  approach: [5, 19], target: [5.0, 19.8], facing: 'W', state: 'sit',   need: 'energy' },
-          // Kitchen & Dining (8 Individual 1-to-1 Chair Slots aligned with the 8 Dining Stools!)
+          { id: 'toilet_1',     objId: 'F_TOILET',     roles: ['human'],  approach: [5, 19], target: [4.5, 19.65],facing: 'E', state: 'sit',   need: 'energy' },
           { id: 'cook_stove',   objId: 'F_STOVE',      roles: ['mama', 'tokma', 'papa'], approach: [28, 6], target: [28.6, 6.2], facing: 'N', state: 'cook', need: 'hunger' },
           { id: 'snack_fridge', objId: 'F_FRIDGE',     roles: ['human'],  approach: [25, 6], target: [25.0, 6.2], facing: 'N', state: 'eat',   need: 'hunger' },
           { id: 'eat_n1',       objId: 'F_DINING',     roles: ['human'],  approach: [27, 7], target: [27.5, 8.72],facing: 'S', chairIdx: 0, state: 'eat', need: 'hunger' },
@@ -689,26 +652,21 @@
           { id: 'eat_s2',       objId: 'F_DINING',     roles: ['human'],  approach: [28, 13],target: [28.5, 12.55],facing:'N', chairIdx: 5, state: 'eat', need: 'hunger' },
           { id: 'eat_s3',       objId: 'F_DINING',     roles: ['human'],  approach: [29, 13],target: [29.5, 12.55],facing:'N', chairIdx: 6, state: 'eat', need: 'hunger' },
           { id: 'eat_s4',       objId: 'F_DINING',     roles: ['human'],  approach: [30, 13],target: [30.5, 12.55],facing:'N', chairIdx: 7, state: 'eat', need: 'hunger' },
-          // Living Room
           { id: 'sofa_1',       objId: 'F_SOFA',       roles: ['human'],  approach: [27, 23],target: [27.6, 22.0],facing: 'N', state: 'sit',   need: 'social' },
           { id: 'sofa_2',       objId: 'F_SOFA',       roles: ['human'],  approach: [29, 23],target: [29.0, 22.0],facing: 'N', state: 'sit',   need: 'fun' },
           { id: 'sofa_3',       objId: 'F_SOFA',       roles: ['human'],  approach: [30, 23],target: [30.3, 22.0],facing: 'N', state: 'sit',   need: 'social' },
           { id: 'chair_l',      objId: 'F_CHAIR_L',    roles: ['human'],  approach: [26, 20],target: [25.6, 20.2],facing: 'E', state: 'sit',   need: 'social' },
           { id: 'chair_r',      objId: 'F_CHAIR_R',    roles: ['human'],  approach: [31, 20],target: [32.4, 20.2],facing: 'W', state: 'sit',   need: 'fun' },
-          // Playroom & Playground
           { id: 'train_1',      objId: 'F_TRAIN',      roles: ['isaac', 'hayyan', 'zaef', 'alina'], approach: [26, 29], target: [26.5, 29.5], facing: 'E', state: 'play', need: 'fun' },
           { id: 'train_2',      objId: 'F_TRAIN',      roles: ['isaac', 'hayyan', 'zaef', 'alina'], approach: [31, 29], target: [31.3, 29.5], facing: 'W', state: 'play', need: 'fun' },
           { id: 'slide_1',      objId: 'F_SLIDE',      roles: ['isaac', 'hayyan', 'zaef', 'alina'], approach: [42, 7],  target: [43.5, 7.2],  facing: 'E', state: 'play', need: 'fun' },
-          { id: 'swing_1',      objId: 'F_SWING',      roles: ['isaac', 'hayyan', 'zaef', 'alina'], approach: [48, 7],  target: [48.2, 6.4],  facing: 'S', state: 'play', need: 'fun' },
-          { id: 'swing_2',      objId: 'F_SWING',      roles: ['isaac', 'hayyan', 'zaef', 'alina'], approach: [50, 7],  target: [50.0, 6.4],  facing: 'S', state: 'play', need: 'fun' },
-          // Swimming Pool
+          { id: 'swing_1',      objId: 'F_SWING',      roles: ['isaac', 'hayyan', 'zaef', 'alina'], approach: [48, 7],  target: [48.1, 6.42], facing: 'S', swingIdx: 0, state: 'sit', need: 'fun' },
+          { id: 'swing_2',      objId: 'F_SWING',      roles: ['isaac', 'hayyan', 'zaef', 'alina'], approach: [50, 7],  target: [49.9, 6.42], facing: 'S', swingIdx: 1, state: 'sit', need: 'fun' },
           { id: 'swim_1',       objId: 'Z10_POOL',     roles: ['human'],  approach: [55, 8], target: [58.0, 9.0], facing: 'E', state: 'swim',  need: 'fun' },
           { id: 'swim_2',       objId: 'Z10_POOL',     roles: ['human'],  approach: [55, 9], target: [60.5, 11.5],facing: 'W', state: 'swim',  need: 'fun' },
-          // BBQ Patio
           { id: 'bbq_chef',     objId: 'F_BBQ',        roles: ['papa', 'tokpa', 'atok_bas'], approach: [42, 20], target: [43.0, 20.2], facing: 'N', state: 'cook', need: 'social' },
           { id: 'bbq_eat_1',    objId: 'F_PICNIC',     roles: ['human'],  approach: [47, 20],target: [47.5, 20.6],facing: 'S', state: 'eat',   need: 'social' },
           { id: 'bbq_eat_2',    objId: 'F_PICNIC',     roles: ['human'],  approach: [48, 24],target: [48.5, 24.4],facing: 'N', state: 'eat',   need: 'hunger' },
-          // Animals
           { id: 'cat_nap',      objId: 'F_CAT_HOUSE',  roles: ['tamtam'], approach: [43, 33],target: [44.0, 32.6],facing: 'S', state: 'sleep', need: 'energy' },
           { id: 'ciken_peck',   objId: 'F_CHICK_COOP', roles: ['ciken'],  approach: [50, 33],target: [50.5, 34.2],facing: 'S', state: 'play',  need: 'fun' },
           { id: 'duck_swim',    objId: 'Z12_POND',     roles: ['kwek_kwek'], approach: [55, 37], target: [58.5, 37.5], facing: 'E', state: 'swim', need: 'fun' }
@@ -716,9 +674,7 @@
       };
     }
 
-    // =========================================================================
-    // 3. COLLISION GRID, A* PATHFINDING & LIVE BFS MAP VALIDATOR
-    // =========================================================================
+    // Tile collision grid and orthogonal A* / BFS reachability checks
     class CollisionGrid {
       constructor(map) {
         this.w = map.width;
@@ -896,9 +852,7 @@
       return { phase: map.phase, passed: allPass, results };
     }
 
-    // =========================================================================
-    // 4. STORYBOOK 2.5D SPRITE FACTORY
-    // =========================================================================
+    // Offscreen 2.5D furniture and tree sprite generators
     const propSpriteCache = new Map();
 
     function getPropSprite(f) {
@@ -926,31 +880,24 @@
           rpx(ctx, bx, by, bw, 9, OUT);
           px(ctx, bx + 1, by + 1, bw - 2, 2, '#d4a373');
           px(ctx, bx + 1, by + 3, bw - 2, 5, '#9e6b43');
-          px(ctx, bx + 4, by + 4, bw - 8, 3, '#875835');
           rpx(ctx, bx, by - 1, 4, 10, OUT);
           px(ctx, bx + 1, by, 2, 8, '#ba8556');
           rpx(ctx, bx + bw - 4, by - 1, 4, 10, OUT);
           px(ctx, bx + bw - 3, by, 2, 8, '#ba8556');
           px(ctx, bx, by + 8, bw, bh - 8, OUT);
           px(ctx, bx + 1, by + 9, bw - 2, bh - 14, '#fffaf0');
-          px(ctx, bx + 1, by + 9, bw - 2, 2, '#e8dfd1');
           const pCount = f.w >= 3 ? 2 : 1;
           const pw = Math.floor((bw - 6 - (pCount - 1) * 2) / pCount);
           for (let i = 0; i < pCount; i++) {
             const px0 = bx + 3 + i * (pw + 2);
             rpx(ctx, px0, by + 10, pw, 8, '#c7b8a3');
             rpx(ctx, px0 + 1, by + 10, pw - 2, 6, '#ffffff');
-            px(ctx, px0 + 2, by + 11, pw - 4, 2, '#f7f1e6');
           }
           px(ctx, bx + 1, by + 18, bw - 2, 4, '#f7f0e4');
-          px(ctx, bx + 1, by + 21, bw - 2, 1, 'rgba(63,44,30,0.22)');
           px(ctx, bx + 1, by + 22, bw - 2, bh - 27, col);
           px(ctx, bx + 1, by + 22, bw - 2, 3, colHi);
           px(ctx, bx + 1, by + bh - 8, bw - 2, 3, colSh);
           px(ctx, bx + 1, by + bh - 5, bw - 2, 4, '#8f5e38');
-          px(ctx, bx + 1, by + bh - 5, bw - 2, 1, '#c79565');
-          px(ctx, bx + 1, by + bh - 1, 3, 2, OUT);
-          px(ctx, bx + bw - 4, by + bh - 1, 3, 2, OUT);
           break;
         }
         case 'crib': {
@@ -960,11 +907,7 @@
           px(ctx, bx + 1, by + 1, bw - 2, 3, '#f2d6ab');
           px(ctx, bx + 1, by + 4, bw - 2, bh - 5, '#d9b280');
           px(ctx, bx + 3, by + 4, bw - 6, bh - 11, '#fffaf0');
-          px(ctx, bx + 4, by + 5, bw - 8, 4, '#ffffff');
           px(ctx, bx + 3, by + 10, bw - 6, bh - 17, '#99cae8');
-          px(ctx, bx + 3, by + 10, bw - 6, 2, '#c2e4fa');
-          px(ctx, bx + 1, by + bh - 8, bw - 2, 2, '#f2d6ab');
-          for (let rx = bx + 3; rx < bx + bw - 3; rx += 4) px(ctx, rx, by + bh - 6, 2, 5, '#ba8e5b');
           break;
         }
         case 'wardrobe': {
@@ -972,16 +915,11 @@
           rpx(ctx, bx + 1, by + bh - 1, bw, 3, SHADOW);
           rpx(ctx, bx, by, bw, bh, OUT);
           px(ctx, bx + 1, by + 1, bw - 2, 5, '#c79363');
-          px(ctx, bx + 1, by + 1, bw - 2, 2, '#e0b080');
-          px(ctx, bx + 1, by + 6, bw - 2, 1, OUT);
           px(ctx, bx + 1, by + 7, bw - 2, bh - 10, '#9c6a42');
           const mid = Math.floor(bx + bw / 2);
           px(ctx, mid, by + 7, 1, bh - 10, OUT);
-          px(ctx, bx + 3, by + 9, mid - bx - 5, bh - 14, '#855735');
-          px(ctx, mid + 2, by + 9, bx + bw - mid - 5, bh - 14, '#855735');
           px(ctx, mid - 3, by + 15, 2, 3, '#f2d072');
           px(ctx, mid + 2, by + 15, 2, 3, '#f2d072');
-          px(ctx, bx + 1, by + bh - 3, bw - 2, 2, '#6e472a');
           break;
         }
         case 'dresser': {
@@ -990,16 +928,8 @@
           rpx(ctx, bx, by, bw, bh, OUT);
           const topH = Math.max(4, Math.floor(bh * 0.42));
           px(ctx, bx + 1, by + 1, bw - 2, topH, '#cc9a6a');
-          px(ctx, bx + 1, by + 1, bw - 2, 2, '#e6b98a');
-          px(ctx, bx + 1, by + topH + 1, bw - 2, 1, OUT);
-          const frontY = by + topH + 2;
-          const frontH = Math.max(3, bh - topH - 3);
-          px(ctx, bx + 1, frontY, bw - 2, frontH, '#996740');
-          if (frontH >= 5) px(ctx, bx + 2, frontY + Math.floor(frontH / 2), bw - 4, 1, '#6e472a');
-          px(ctx, bx + Math.floor(bw * 0.3), frontY + 2, 3, 1, '#f2d072');
-          px(ctx, bx + Math.floor(bw * 0.65), frontY + 2, 3, 1, '#f2d072');
+          px(ctx, bx + 1, by + topH + 2, bw - 2, Math.max(3, bh - topH - 3), '#996740');
           px(ctx, bx + 4, by + 2, 4, 3, '#fffaf0');
-          px(ctx, bx + bw - 8, by + 2, 3, 3, '#e8958a');
           break;
         }
         case 'bookshelf': {
@@ -1007,15 +937,13 @@
           rpx(ctx, bx + 1, by + bh - 1, bw - 1, 3, SHADOW);
           rpx(ctx, bx, by, bw, bh, OUT);
           px(ctx, bx + 1, by + 1, bw - 2, 5, '#c79363');
-          px(ctx, bx + 1, by + 6, bw - 2, 1, OUT);
           px(ctx, bx + 2, by + 7, bw - 4, bh - 9, '#573722');
           const cols = ['#d96459', '#5a94c9', '#6ab075', '#ebc25b', '#a878ba', '#e89754'];
           for (let row = 0; row < 2; row++) {
             const ry = by + 9 + row * 10;
             if (ry + 7 > by + bh - 2) break;
             for (let rx = bx + 3, ci = row * 2; rx < bx + bw - 5; rx += 4, ci++) {
-              const bH = 6 + (ci % 2);
-              px(ctx, rx, ry + (7 - bH), 3, bH, cols[ci % cols.length]);
+              px(ctx, rx, ry + 1, 3, 6, cols[ci % cols.length]);
             }
             px(ctx, bx + 2, ry + 7, bw - 4, 2, '#a87449');
           }
@@ -1026,14 +954,11 @@
           rpx(ctx, bx + 1, by + bh - 1, bw, 3, SHADOW);
           rpx(ctx, bx, by, bw, bh, OUT);
           px(ctx, bx + 1, by + 1, bw - 2, 7, '#d9cbb8');
-          px(ctx, bx + 2, by + 1, bw - 4, 2, '#f2e8da');
           px(ctx, bx + 5, by + 8, bw - 10, bh - 13, '#e8dccb');
-          px(ctx, bx + 5, by + 8, bw - 10, 2, '#faf2e6');
           rpx(ctx, bx + 6, by + 8, 6, 5, '#d97e6a');
           rpx(ctx, bx + bw - 12, by + 8, 6, 5, '#7aa37d');
           rpx(ctx, bx + 1, by + 4, 4, bh - 7, '#cfc0ac');
           rpx(ctx, bx + bw - 5, by + 4, 4, bh - 7, '#cfc0ac');
-          px(ctx, bx + 1, by + bh - 5, bw - 2, 4, '#b8a893');
           break;
         }
         case 'armchair': {
@@ -1043,9 +968,6 @@
           px(ctx, bx + 1, by + 1, bw - 2, 6, '#d9cbb8');
           px(ctx, bx + 4, by + 7, bw - 8, bh - 12, '#e8dccb');
           rpx(ctx, bx + 5, by + 8, bw - 10, 4, '#7aa37d');
-          px(ctx, bx + 1, by + 4, 3, bh - 7, '#cfc0ac');
-          px(ctx, bx + bw - 4, by + 4, 3, bh - 7, '#cfc0ac');
-          px(ctx, bx + 1, by + bh - 5, bw - 2, 4, '#b8a893');
           break;
         }
         case 'tv': {
@@ -1054,12 +976,9 @@
           rpx(ctx, bx, by + 10, bw, bh - 10, OUT);
           px(ctx, bx + 1, by + 11, bw - 2, 6, '#c79363');
           px(ctx, bx + 1, by + 17, bw - 2, bh - 18, '#96653e');
-          px(ctx, bx + 15, by + 19, bw - 30, bh - 22, '#52341e');
           rpx(ctx, bx + 4, by, bw - 8, 13, OUT);
           px(ctx, bx + 5, by + 1, bw - 10, 11, '#2f3842');
           px(ctx, bx + 6, by + 2, bw - 12, 9, '#455566');
-          px(ctx, bx + 8, by + 3, 12, 2, '#698099');
-          px(ctx, bx + bw - 8, by + 11, 2, 1, '#e8685a');
           break;
         }
         case 'fridge': {
@@ -1067,9 +986,7 @@
           rpx(ctx, bx + 1, by + bh - 1, bw, 3, SHADOW);
           rpx(ctx, bx, by, bw, bh, OUT);
           px(ctx, bx + 1, by + 1, bw - 2, 5, '#f5f8fa');
-          px(ctx, bx + 1, by + 6, bw - 2, 1, '#9fb0bd');
           px(ctx, bx + 1, by + 7, bw - 2, bh - 9, '#dce6ed');
-          px(ctx, bx + 1, by + 17, bw - 2, 2, '#9fb0bd');
           px(ctx, bx + bw - 5, by + 9, 2, 6, '#6e808f');
           px(ctx, bx + bw - 5, by + 20, 2, 7, '#6e808f');
           break;
@@ -1082,23 +999,18 @@
           px(ctx, bx, by, bw, bh, OUT);
           px(ctx, bx + 1, by + 1, bw - 2, 2, '#d9d2c5');
           px(ctx, bx + 1, by + 3, bw - 2, 12, '#f5f2eb');
-          px(ctx, bx + 1, by + 15, bw - 2, 1, '#c4bdb0');
           px(ctx, bx + 1, by + 16, bw - 2, bh - 17, '#c7b8a3');
-          px(ctx, bx + 3, by + 19, bw - 6, bh - 23, '#d6c8b4');
           if (f.kind === 'counter') {
             rpx(ctx, bx + 3, by + 3, 14, 9, OUT);
             px(ctx, bx + 4, by + 4, 9, 7, '#4d5b69');
             rpx(ctx, bx + 19, by + 5, 9, 7, '#c7905b');
-            px(ctx, bx + 20, by + 6, 7, 5, '#e0b07e');
           } else if (f.kind === 'stove') {
             px(ctx, bx + 3, by + 3, bw - 6, 11, '#3d454d');
             rpx(ctx, bx + 5, by + 7, 7, 6, '#d97254');
             px(ctx, bx + 6, by + 8, 5, 3, '#f09578');
-            px(ctx, bx + 4, by + 19, bw - 8, 8, '#343b42');
           } else if (f.kind === 'sink') {
             px(ctx, bx + 4, by + 4, bw - 8, 10, '#7c91a3');
             px(ctx, bx + 6, by + 5, bw - 12, 8, '#b3d6ed');
-            px(ctx, bx + Math.floor(bw / 2) - 1, by + 2, 2, 5, '#eef5fa');
           }
           break;
         }
@@ -1110,7 +1022,6 @@
           rpx(ctx, bx, by, bw, bh - 3, OUT);
           px(ctx, bx + 1, by + 1, bw - 2, bh - 8, '#c99663');
           px(ctx, bx + 2, by + 2, bw - 4, 2, '#e3b686');
-          // 4 North + 4 South Place-Setting Plates aligned 1-to-1 with the 8 chairs
           const plates = Math.max(2, Math.floor(bw / 15));
           for (let i = 0; i < plates; i++) {
             const pxp = bx + 5 + i * 15;
@@ -1119,13 +1030,10 @@
             rpx(ctx, pxp, by + bh - 14, 6, 5, '#d6cfc2');
             px(ctx, pxp + 1, by + bh - 13, 4, 3, '#ffffff');
           }
-          // Centerpiece salad & fruit platter
           const midX = bx + Math.floor(bw / 2), midY = by + Math.floor((bh - 8) / 2);
           rpx(ctx, midX - 6, midY - 3, 12, 8, '#d9d0c1');
           rpx(ctx, midX - 5, midY - 2, 10, 6, '#ffffff');
           px(ctx, midX - 4, midY - 1, 8, 4, '#6eb05a');
-          px(ctx, midX - 2, midY, 2, 2, '#e8685a');
-          px(ctx, midX + 2, midY - 1, 2, 2, '#f2c955');
           px(ctx, bx + 1, by + bh - 7, bw - 2, 3, '#96653e');
           break;
         }
@@ -1135,7 +1043,6 @@
           px(ctx, bx + 1, by + 1, bw - 2, bh - 2, '#f5fafc');
           rpx(ctx, bx + 3, by + 4, bw - 6, bh - 8, '#8ec3e3');
           rpx(ctx, bx + 4, by + 6, bw - 8, bh - 11, '#bde6fc');
-          px(ctx, bx + Math.floor(bw / 2) - 3, by + 2, 6, 3, '#7c8e9e');
           break;
         }
         case 'toilet': {
@@ -1152,15 +1059,11 @@
           rpx(ctx, bx + 1, by + bh - 1, bw, 3, SHADOW);
           rpx(ctx, bx, by, bw, bh, OUT);
           px(ctx, bx + 1, by + 1, bw - 2, 13, '#c79363');
-          px(ctx, bx + 2, by + 2, bw - 4, 2, '#e0b080');
-          px(ctx, bx + 1, by + 14, bw - 2, 1, OUT);
           px(ctx, bx + 1, by + 15, bw - 2, bh - 16, '#664126');
-          px(ctx, bx + 2, by + 15, 11, bh - 16, '#996740');
           rpx(ctx, bx + 6, by + 1, 13, 9, OUT);
           px(ctx, bx + 7, by + 2, 11, 7, '#5a99cc');
           rpx(ctx, bx + 21, by + 1, 13, 9, OUT);
           px(ctx, bx + 22, by + 2, 11, 7, '#64b078');
-          px(ctx, bx + 13, by + 11, 14, 2, '#38414a');
           break;
         }
         case 'train_track': {
@@ -1169,13 +1072,10 @@
           rpx(ctx, bx, by, bw, bh, OUT);
           px(ctx, bx + 1, by + 1, bw - 2, bh - 5, '#cc9a6a');
           px(ctx, bx + 3, by + 3, bw - 6, bh - 9, '#93c771');
-          px(ctx, bx + 1, by + bh - 4, bw - 2, 3, '#96653e');
           ctx.strokeStyle = '#6e492d'; ctx.lineWidth = 4;
           ctx.strokeRect(bx + 8, by + 8, bw - 16, bh - 19);
           ctx.strokeStyle = '#e6c899'; ctx.lineWidth = 2;
           ctx.strokeRect(bx + 8, by + 8, bw - 16, bh - 19);
-          rpx(ctx, bx + 15, by + 14, 11, 8, '#64a154');
-          rpx(ctx, bx + 30, by + 15, 11, 7, '#68b0de');
           break;
         }
         case 'slide': {
@@ -1185,9 +1085,7 @@
           px(ctx, bx + 1, by + 2, 9, bh - 5, '#4c8bc2');
           for (let ry = by + 7; ry < by + bh - 4; ry += 5) px(ctx, bx + 2, ry, 7, 2, '#f5d273');
           rpx(ctx, bx + 10, by + 3, bw - 11, bh - 7, OUT);
-          px(ctx, bx + 11, by + 4, bw - 13, 3, '#de9e2f');
           px(ctx, bx + 11, by + 7, bw - 13, bh - 14, '#fad55f');
-          px(ctx, bx + 11, by + 8, bw - 13, 2, '#fff2b3');
           break;
         }
         case 'swing': {
@@ -1210,8 +1108,6 @@
           px(ctx, bx + 4, by + 5, 5, 4, '#ed693e');
           px(ctx, bx + 10, by + 5, 5, 4, '#f7b245');
           px(ctx, bx + 1, by + 13, bw - 2, bh - 19, '#343b42');
-          px(ctx, bx + 2, by + bh - 6, 3, 6, OUT);
-          px(ctx, bx + bw - 5, by + bh - 6, 3, 6, OUT);
           break;
         }
         case 'picnic_table': {
@@ -1223,8 +1119,6 @@
           px(ctx, bx + 3, by + bh - 5, bw - 6, 3, '#cc9562');
           rpx(ctx, bx, by + 7, bw, bh - 14, OUT);
           px(ctx, bx + 1, by + 8, bw - 2, bh - 18, '#d49f6c');
-          px(ctx, bx + 2, by + 8, bw - 4, 2, '#ebbc8c');
-          px(ctx, bx + 1, by + bh - 10, bw - 2, 2, '#94633a');
           break;
         }
         case 'cat_house': {
@@ -1243,36 +1137,25 @@
           const coopW = Math.floor(bw * 0.62);
           px(ctx, bx + 2, by + 10, coopW - 4, bh - 13, OUT);
           px(ctx, bx + 3, by + 11, coopW - 6, bh - 15, '#cf9963');
-          px(ctx, bx + 6, by + 14, 7, 10, '#3b2418');
-          px(ctx, bx + 7, by + 23, 5, 6, '#e3b884');
           rpx(ctx, bx, by + 1, coopW, 11, OUT);
           px(ctx, bx + 1, by + 2, coopW - 2, 9, '#bd5946');
           const rx = bx + coopW, rw = bw - coopW;
           px(ctx, rx, by + 10, rw, bh - 12, OUT);
           px(ctx, rx + 1, by + 11, rw - 2, bh - 14, 'rgba(225, 200, 155, 0.45)');
-          for (let wx = rx + 3; wx < rx + rw - 1; wx += 4) px(ctx, wx, by + 11, 1, bh - 14, '#7d634a');
           break;
         }
         case 'car': {
           const bx = x0 + 4, by = y0 + 2, bw = fw - 8, bh = fh - 4;
           rpx(ctx, bx + 2, by + 3, bw + 1, bh - 1, SHADOW);
-          for (const ty of [by + 8, by + bh - 17]) {
-            rpx(ctx, bx - 2, ty, 3, 9, OUT);
-            rpx(ctx, bx + bw - 1, ty, 3, 9, OUT);
-          }
           rpx(ctx, bx, by, bw, bh, OUT);
           rpx(ctx, bx + 1, by + 1, bw - 2, bh - 2, '#b8ad99');
           rpx(ctx, bx + 2, by + 2, bw - 4, bh - 6, '#d9cfbe');
-          rpx(ctx, bx + 3, by + bh - 13, bw - 6, 7, '#e8e0d1');
           rpx(ctx, bx + 3, by + bh - 6, 6, 3, '#fff9cc');
           rpx(ctx, bx + bw - 9, by + bh - 6, 6, 3, '#fff9cc');
-          px(ctx, bx + 3, by + 2, 6, 2, '#d9534f');
-          px(ctx, bx + bw - 9, by + 2, 6, 2, '#d9534f');
           const rx = bx + 4, rw = bw - 8;
           rpx(ctx, rx, by + 11, rw, bh - 25, OUT);
           px(ctx, rx + 1, by + 12, rw - 2, 6, '#849fb3');
           px(ctx, rx + 1, by + 18, rw - 2, bh - 39, '#e6dfd1');
-          px(ctx, rx + 1, by + bh - 21, rw - 2, 7, '#99b8cc');
           break;
         }
         default: {
@@ -1296,9 +1179,7 @@
       ctx.beginPath(); ctx.ellipse(26, 51, 16, 5, 0, 0, Math.PI * 2); ctx.fill();
 
       px(ctx, 21, 34, 10, 18, '#4a311e');
-      px(ctx, 19, 48, 14, 4, '#4a311e');
       px(ctx, 22, 35, 8, 16, '#875c3a');
-      px(ctx, 23, 35, 3, 15, '#a87850');
 
       const drawLeafCluster = (cx, cy, r, outCol, darkCol, midCol, hiCol) => {
         ctx.fillStyle = outCol;
@@ -1319,20 +1200,16 @@
         drawLeafCluster(17, 25, 11, '#5e3440', '#b8637a', '#db849b', '#f2a7bc');
         drawLeafCluster(35, 25, 11, '#5e3440', '#b8637a', '#db849b', '#f2a7bc');
         drawLeafCluster(26, 17, 13, '#5e3440', '#b8637a', '#e38fa6', '#f7b7c9');
-        drawLeafCluster(26, 28, 10, '#5e3440', '#b8637a', '#db849b', '#f2a7bc');
       } else {
         drawLeafCluster(16, 26, 11, '#314d28', '#48753b', '#62964f', '#7eb865');
         drawLeafCluster(36, 26, 11, '#314d28', '#48753b', '#62964f', '#7eb865');
         drawLeafCluster(26, 16, 13, '#314d28', '#48753b', '#669c52', '#87c26d');
-        drawLeafCluster(26, 29, 10, '#314d28', '#48753b', '#62964f', '#7eb865');
       }
       treeSpriteCache.set(kind, c);
       return c;
     }
 
-    // =========================================================================
-    // 5. STORYBOOK 2.5D CHIBI CHARACTER & ANIMAL RENDERER
-    // =========================================================================
+    // Chibi human & animal rendering with seated posture, steady hands, and bubble icons
     function drawHumanSprite(ctx, ent, x, y, animTime, phase) {
       const OUT = '#3b281c';
       const isBaby = ent.id === 'isaac' && phase === 2;
@@ -1341,8 +1218,9 @@
       const scaleH = isBaby ? 0.74 : isSmall ? 0.84 : isChild ? 0.92 : 1.04;
 
       const isSeated = ent.state === 'sit' || ent.state === 'eat' || ent.state === 'work';
+      const isSwinging = Boolean(ent.slotId && ent.slotId.startsWith('swing'));
       const bob = ent.state === 'walk' ? Math.round(Math.abs(Math.sin(animTime * 10.5)) * 1.6) :
-                  ent.state === 'play' ? Math.round(Math.abs(Math.sin(animTime * 7)) * 1.4) : 0;
+                  (ent.state === 'play' && !isSwinging) ? Math.round(Math.abs(Math.sin(animTime * 7)) * 1.4) : 0;
       const legSwing = ent.state === 'walk' ? Math.round(Math.sin(animTime * 10.5) * 2) : 0;
 
       if (ent.state !== 'swim' && !isSeated) {
@@ -1373,10 +1251,15 @@
         rpx(ctx, x - 6, y - 8, 12, 4, OUT);
         px(ctx, x - 5, y - 7, 10, 3, ent.shirt);
       } else {
-        // Legs & Shoes (tucked bent knees when seated on chair/sofa)
         if (isSeated) {
-          rpx(ctx, x - 4, y - 4 + sitDrop, 9, 4, OUT);
-          px(ctx, x - 3, y - 3 + sitDrop, 7, 2, ent.pants);
+          const tuckY = isSwinging ? y - 2 : y - 4 + sitDrop;
+          rpx(ctx, x - 4, tuckY, 9, 4, OUT);
+          px(ctx, x - 3, tuckY + 1, 7, 2, ent.pants);
+          if (isSwinging) {
+            const kick = Math.round(Math.sin(animTime * 3.2) * 1.5);
+            px(ctx, x - 3, tuckY + 3 + kick, 2, 2, '#543c2c');
+            px(ctx, x + 2, tuckY + 3 - kick, 2, 2, '#543c2c');
+          }
         } else {
           rpx(ctx, x - 4, y - 6 + legSwing, 3, 6, OUT);
           px(ctx, x - 3, y - 5 + legSwing, 2, 3, ent.pants);
@@ -1385,13 +1268,11 @@
           px(ctx, x + 1, y - 5 - legSwing, 2, 3, ent.pants);
           px(ctx, x + 1, y - 2 - legSwing, 2, 1, '#543c2c');
         }
-        // Rounded chibi torso
         const ty = y - bodyH - (isSeated ? 2 : 5) - bob + sitDrop;
         rpx(ctx, x - 5, ty, 11, bodyH + 1, OUT);
         rpx(ctx, x - 4, ty + 1, 9, bodyH - 1, ent.shirt);
         px(ctx, x - 4, ty + 1, 9, 2, 'rgba(255,255,255,0.24)');
         px(ctx, x - 4, ty + bodyH - 2, 9, 1, 'rgba(0,0,0,0.16)');
-        // Steady arms when seated/eating/working (only subtle cooking motion at stove)
         const armY = (ent.state === 'cook') ? Math.round(Math.sin(animTime * 8) * 0.6) : 0;
         rpx(ctx, x - 7, ty + 1 + armY, 3, Math.max(5, bodyH - 1), OUT);
         px(ctx, x - 6, ty + 2 + armY, 1, Math.max(2, bodyH - 4), ent.shirt);
@@ -1401,7 +1282,6 @@
         px(ctx, x + 6, ty + Math.max(4, bodyH - 2) - armY, 1, 2, ent.skin);
       }
 
-      // Rounded Storybook Chibi Head
       const hy = ent.state === 'swim' ? y - 17 - Math.round(Math.sin(animTime * 4)) : headY;
       rpx(ctx, x - 5, hy, 11, 11, OUT);
       rpx(ctx, x - 4, hy + 1, 9, 9, ent.skin);
@@ -1507,9 +1387,7 @@
       }
     }
 
-    // =========================================================================
-    // 6. CAMERA (16:9 FIT ZOOM CEILING, PINCH, DRAG PAN, FOLLOW)
-    // =========================================================================
+    // Camera with fit-to-property zoom ceiling, drag pan, pinch zoom, and follow
     class Camera {
       constructor(canvas) {
         this.canvas = canvas;
@@ -1585,9 +1463,7 @@
       }
     }
 
-    // =========================================================================
-    // 7. STORYBOOK 2.5D WORLD RENDERER (CONTINUOUS WALLS + CHAIR PULL-OUT)
-    // =========================================================================
+    // Offscreen floor/wall baking and Y-sorted 2.5D renderer
     class WorldRenderer {
       constructor(canvas) {
         this.canvas = canvas;
@@ -1606,7 +1482,6 @@
         const fctx = this.floorCanvas.getContext('2d');
         const wctx = this.wallCanvas.getContext('2d');
 
-        // 1. Soft Sage-Meadow Grass with Wildflowers
         px(fctx, 0, 0, W, H, '#87b569');
         for (let y = 0; y < map.height; y++) {
           for (let x = 0; x < map.width; x++) {
@@ -1625,7 +1500,6 @@
           }
         }
 
-        // 2. Outdoor Zones
         for (const z of map.outdoorZones) {
           const zx = z.x * TILE, zy = z.y * TILE, zw = z.w * TILE, zh = z.h * TILE;
           if (z.kind === 'sand') {
@@ -1655,7 +1529,6 @@
           }
         }
 
-        // 3. Organic Storybook Duck Pond
         if (map.pond) {
           const pd = map.pond;
           const cx = (pd.x + pd.w / 2) * TILE;
@@ -1677,7 +1550,6 @@
           px(fctx, cx + 18, cy + 10, 4, 3, '#f7b2cc');
         }
 
-        // 4. Beveled Cobblestone & Driveway Paths
         for (const p of map.paths) {
           for (let y = p.y; y < p.y + p.h; y++) {
             for (let x = p.x; x < p.x + p.w; x++) {
@@ -1704,7 +1576,6 @@
           }
         }
 
-        // 5. Interior Floors & Rugs
         for (const r of map.rooms) {
           for (let y = r.y; y < r.y + r.h; y++) {
             for (let x = r.x; x < r.x + r.w; x++) {
@@ -1749,7 +1620,6 @@
           fctx.beginPath(); fctx.ellipse(33 * TILE, 30 * TILE + 7, 15, 11, 0, 0, Math.PI * 2); fctx.fill();
         }
 
-        // 6. Doorways
         for (const d of map.doorways) {
           for (let y = d.y; y < d.y + d.h; y++) {
             for (let x = d.x; x < d.x + d.w; x++) {
@@ -1765,7 +1635,6 @@
           }
         }
 
-        // 7. Perimeter Picket Fence & Gate Pillars
         for (let x = 0; x < map.width; x++) {
           for (const fy of [0, map.height - 1]) {
             if (fy === map.height - 1 && Math.abs(x - map.gateTile.x) <= 1) continue;
@@ -1791,7 +1660,6 @@
           rpx(wctx, gx * TILE, gy - 3, 16, 4, '#e3ddd0');
         }
 
-        // 8. Continuous Neighbor-Aware Cutaway Walls
         for (let y = 1; y < map.height - 1; y++) {
           for (let x = 1; x < map.width - 1; x++) {
             if (!grid.isWall(x, y)) continue;
@@ -1811,7 +1679,6 @@
           }
         }
 
-        // North Interior Wall Elevations + Curtained Windows
         for (const r of map.rooms) {
           const ny = r.y - 1;
           for (let x = r.x; x < r.x + r.w; x++) {
@@ -1872,7 +1739,6 @@
         ctx.drawImage(this.floorCanvas, 0, 0);
         ctx.drawImage(this.wallCanvas, 0, 0);
 
-        // Pool & Pond Ripples
         for (const z of map.outdoorZones) {
           if (z.kind === 'pool') {
             for (let i = 0; i < 6; i++) {
@@ -1941,7 +1807,6 @@
           }
         };
 
-        // Furniture + Animated Swing Seats + Train
         for (const f of map.furniture) {
           const sp = getPropSprite(f);
           queue.push({
@@ -1982,7 +1847,6 @@
           });
         }
 
-        // Phase 4 Interior & Backyard Details + 8 Individual Pull-Out Dining Chairs (1-to-1 with eat_n1..4 & eat_s1..4)
         if (map.phase === 4) {
           const curHour = sim.minutes / 60;
           const lightsOn = this.lightingMode === 'evening' || this.lightingMode === 'golden' ||
@@ -1995,14 +1859,12 @@
           queue.push({ sortY: 5 * TILE + 14, draw: () => drawLeafyPlant(16 * TILE, 4 * TILE) });
           queue.push({ sortY: 17 * TILE + 14, draw: () => drawLeafyPlant(12 * TILE, 15 * TILE) });
 
-          // 8 Dining Stools (4 North + 4 South) aligned 1-to-1 with eat_n1..4 and eat_s1..4 + tarik kerusi pull-out!
           for (let i = 0; i < 4; i++) {
             const sx = (27 + i) * TILE + 1;
             const occN = entities.find(e => e.active && e.slotId === `eat_n${i + 1}`);
             const occS = entities.find(e => e.active && e.slotId === `eat_s${i + 1}`);
             const pullN = occN ? Math.round((occN.seatProgress || 0) * 3) : 0;
             const pullS = occS ? Math.round((occS.seatProgress || 0) * 3) : 0;
-            // North row (Tokma's row) keeps current Y-sort; South row (Mummy Ngah & Atok's row) sorts underneath seated characters
             queue.push({ sortY: 8 * TILE + 5 - pullN, draw: () => drawStool(sx, 8 * TILE + 1 - pullN, true) });
             queue.push({ sortY: 12 * TILE + 2 + pullS, draw: () => drawStool(sx, 12 * TILE + 1 + pullS, false) });
           }
@@ -2015,7 +1877,6 @@
           }});
           queue.push({ sortY: 13 * TILE + 12, draw: () => drawLeafyPlant(34 * TILE, 12 * TILE) });
 
-          // Living Room Plants, Lamps & Coffee Table
           queue.push({ sortY: 17 * TILE + 14, draw: () => {
             drawLeafyPlant(25 * TILE + 4, 16 * TILE + 2);
             drawLeafyPlant(31 * TILE + 6, 16 * TILE + 2);
@@ -2032,7 +1893,6 @@
             px(ctx, cx + 15, cy + 3, 7, 5, '#5fa3b8');
           }});
 
-          // Foyer Welcome Mat & Porch Plants
           queue.push({ sortY: 32 * TILE + 6, draw: () => {
             const mx = 19 * TILE + 2, my = 32 * TILE + 6;
             rpx(ctx, mx, my, 28, 9, '#473326');
@@ -2041,7 +1901,6 @@
             drawLeafyPlant(22 * TILE, 34 * TILE - 4);
           }});
 
-          // Seesaw & Sandbox
           queue.push({ sortY: 13 * TILE + 4, draw: () => {
             const sx = 46 * TILE + 2, sy = 12 * TILE + 4;
             const tilt = Math.sin(animTime * 2.2) * 1.5;
@@ -2052,7 +1911,6 @@
             px(ctx, sx + 17, sy + 3 - tilt, 13, 1, '#4c88b8');
           }});
 
-          // Poolside Sun Loungers & Umbrella
           queue.push({ sortY: 5 * TILE + 12, draw: () => {
             for (const lx of [58 * TILE, 62 * TILE]) {
               rpx(ctx, lx, 4 * TILE + 4, 24, 10, '#473326');
@@ -2062,7 +1920,6 @@
             px(ctx, 61 * TILE + 3, 4 * TILE + 1, 9, 9, '#fffaf0');
           }});
 
-          // BBQ String Lights & Garden Beds
           queue.push({ sortY: 27 * TILE, draw: () => {
             const lx = 41 * TILE + 4, ly = 16 * TILE + 6, span = 11 * TILE;
             px(ctx, lx, ly, span, 1, '#473326');
@@ -2083,7 +1940,6 @@
             }
           }});
 
-          // Front Planters & Bushes
           queue.push({ sortY: 35 * TILE + 2, draw: () => {
             for (const fx of [5, 8, 11, 24, 27, 30, 33]) {
               rpx(ctx, fx * TILE, 34 * TILE + 2, 28, 12, '#6e492d');
@@ -2101,7 +1957,6 @@
           }
         }
 
-        // Shade Trees
         for (const t of map.trees) {
           const sp = getTreeSprite(t.kind);
           const sway = Math.round(Math.sin(animTime * 1.4 + t.x * 0.2) * 0.7);
@@ -2111,7 +1966,6 @@
           });
         }
 
-        // Garden Lamp Posts
         for (const lp of map.lamps) {
           queue.push({
             sortY: (lp.y + 1) * TILE,
@@ -2124,19 +1978,25 @@
           });
         }
 
-        // Humans & Animals (Seated characters render ON TOP of chair seat and behind dining tabletop!)
         for (const ent of entities) {
           if (!ent.active) continue;
           let pullOffset = 0;
+          let swingShiftX = 0;
           if (ent.slotId && ent.slotId.startsWith('eat_n')) pullOffset = -Math.round((ent.seatProgress || 0) * 3);
           else if (ent.slotId && ent.slotId.startsWith('eat_s')) pullOffset = Math.round((ent.seatProgress || 0) * 3);
+          else if (ent.slotId && ent.slotId.startsWith('swing')) {
+            const sw = Math.sin(animTime * 3.2) * 2.5;
+            swingShiftX = Math.round(ent.slotId === 'swing_1' ? sw : -sw);
+            pullOffset = 2;
+          }
 
-          const ex = Math.round(ent.x * TILE);
+          const ex = Math.round(ent.x * TILE) + swingShiftX;
           const ey = Math.round(ent.y * TILE) + pullOffset;
           const isNorthSeated = ent.slotId && (ent.slotId.startsWith('eat_n') || ent.slotId === 'bbq_eat_1' || ent.slotId === 'eat_1' || ent.slotId === 'eat_2');
           const isSouthSeated = ent.slotId && (ent.slotId.startsWith('eat_s') || ent.slotId === 'bbq_eat_2');
-          // North diners (Tokma) keep current sortAdj (-2); South diners (Mummy Ngah & Atok) sort cleanly above south stool (12*TILE+2)
-          const sortAdj = isNorthSeated ? -2 : isSouthSeated ? 4 : (ent.state === 'play' && ent.slotId && ent.slotId.startsWith('swing')) ? 6 : 0;
+          const isToiletSeated = ent.slotId === 'toilet_1';
+          const isSwingSeated = Boolean(ent.slotId && ent.slotId.startsWith('swing'));
+          const sortAdj = isNorthSeated ? -2 : (isSouthSeated || isToiletSeated || isSwingSeated) ? 6 : 0;
 
           queue.push({
             sortY: ey + sortAdj,
@@ -2157,7 +2017,6 @@
         queue.sort((a, b) => a.sortY - b.sortY);
         for (const item of queue) item.draw();
 
-        // Debug Grid Overlay
         if (this.showGrid) {
           for (let y = 0; y < grid.h; y++) {
             for (let x = 0; x < grid.w; x++) {
@@ -2169,7 +2028,6 @@
           }
         }
 
-        // Dynamic Lighting
         const hour = sim.minutes / 60;
         let phaseLight = this.lightingMode;
         if (phaseLight === 'auto') {
@@ -2194,7 +2052,6 @@
 
         ctx.restore();
 
-        // Screen-Space Anti-Overlap Nameplates & Clamped Speech Bubbles with Icons
         ctx.save();
         ctx.setTransform(1, 0, 0, 1, 0, 0);
         ctx.textAlign = 'center';
@@ -2255,9 +2112,7 @@
       }
     }
 
-    // =========================================================================
-    // 8. SIMULATION ENGINE (UTILITY AI, SCHEDULES, ECONOMY, SAVE/LOAD)
-    // =========================================================================
+    // Simulation engine, Utility AI, schedules, economy, and save/load state
     const canvas = document.getElementById('game-canvas');
     const camera = new Camera(canvas);
     const renderer = new WorldRenderer(canvas);
@@ -2561,9 +2416,7 @@
       }
     }
 
-    // =========================================================================
-    // 9. SAVE / LOAD (LOCAL-FIRST + JSON EXPORT / IMPORT)
-    // =========================================================================
+    // Local-first save/load and JSON export/import helpers
     function buildSavePayload() {
       return {
         schemaVersion: 1,
@@ -2620,9 +2473,7 @@
       }
     }
 
-    // =========================================================================
-    // 10. HUD, DRAWERS & INTERACTIVE HOVER TOOLTIPS
-    // =========================================================================
+    // HUD telemetry pills, side drawers, and pointer/keyboard interactions
     function getZoneName(x, y) {
       if (!currentMap) return 'GARDEN YARD';
       for (const r of currentMap.rooms) {
@@ -2818,9 +2669,6 @@
       }
     }
 
-    // =========================================================================
-    // 11. INPUT CONTROLS (PAN, PINCH/WHEEL ZOOM, CLICK-TO-INTERACT, HOVER)
-    // =========================================================================
     function screenToWorld(clientX, clientY) {
       const rect = canvas.getBoundingClientRect();
       const sx = clientX - rect.left;
@@ -3095,9 +2943,7 @@
       e.target.value = '';
     });
 
-    // =========================================================================
-    // 12. MAIN LOOP & BOOTSTRAP
-    // =========================================================================
+    // Main render and simulation loop bootstrap
     function resizeCanvas() {
       canvas.width = window.innerWidth;
       canvas.height = window.innerHeight;
