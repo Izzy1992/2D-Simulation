@@ -1819,6 +1819,79 @@
           }
         }
 
+        // 5b. Phase 4 Cozy Floor Runners, Play Mats & Backyard Landscaping (Baked Static Layer)
+        if (map.phase === 4) {
+          // Main Hallway Woven Runner Rug (x=19..21, y=6..30)
+          const hx = 19 * TILE + 8, hy = 6 * TILE, hw = 2 * TILE, hh = 24 * TILE;
+          px(fctx, hx, hy, hw, hh, 'rgba(36,24,14,0.16)');
+          px(fctx, hx + 1, hy + 1, hw - 2, hh - 2, '#b86f5c');
+          px(fctx, hx + 4, hy + 4, hw - 8, hh - 8, '#d99e84');
+          for (let ry = hy + 12; ry < hy + hh - 10; ry += 20) {
+            px(fctx, hx + 8, ry, hw - 16, 4, '#f2dfb8');
+            px(fctx, hx + 11, ry + 1, hw - 22, 2, '#9e5342');
+          }
+
+          // Bathroom Striped Bath Mat (x=6..8, y=16..18)
+          px(fctx, 6 * TILE + 4, 16 * TILE + 4, 24, 14, 'rgba(20,40,60,0.14)');
+          px(fctx, 6 * TILE + 5, 16 * TILE + 5, 22, 12, '#6ea8cf');
+          px(fctx, 6 * TILE + 7, 16 * TILE + 7, 18, 2, '#dff2fc');
+          px(fctx, 6 * TILE + 7, 16 * TILE + 12, 18, 2, '#dff2fc');
+
+          // Playroom Colorful Patchwork Play Mat under Train Track (x=26..32, y=27..32)
+          const pmx = 26 * TILE + 4, pmy = 27 * TILE + 6, pmw = 6 * TILE - 8, pmh = 5 * TILE - 8;
+          px(fctx, pmx, pmy, pmw, pmh, 'rgba(30,18,10,0.14)');
+          px(fctx, pmx + 1, pmy + 1, pmw - 2, pmh - 2, '#e8c468');
+          px(fctx, pmx + 4, pmy + 4, pmw - 8, pmh - 8, '#f5e1a4');
+          px(fctx, pmx + 6, pmy + 6, 12, 12, '#8ac4d0');
+          px(fctx, pmx + pmw - 18, pmy + 6, 12, 12, '#e8958a');
+          px(fctx, pmx + 6, pmy + pmh - 18, 12, 12, '#95c98a');
+          px(fctx, pmx + pmw - 18, pmy + pmh - 18, 12, 12, '#b89cd9');
+
+          // Backyard Stepping Stones linking BBQ Patio -> Coop -> Duck Pond
+          const stones = [
+            [45, 30], [47, 30], [51, 30], [53, 31], [54, 33], [54, 35], [54, 37],
+            [53, 25], [55, 25], [57, 25], [59, 25], [59, 27], [59, 29], [59, 31], [59, 33]
+          ];
+          for (const [sx, sy] of stones) {
+            px(fctx, sx * TILE + 3, sy * TILE + 4, 10, 8, '#8a8579');
+            px(fctx, sx * TILE + 4, sy * TILE + 5, 8, 6, '#d4cfc2');
+            px(fctx, sx * TILE + 5, sy * TILE + 5, 5, 2, '#ece8dc');
+          }
+
+          // Raised Wooden Vegetable & Herb Garden Beds in East Backyard (x=56..63, y=19..24)
+          for (const by of [19, 22]) {
+            const gx = 56 * TILE, gy = by * TILE, gw = 7 * TILE, gh = 2 * TILE;
+            px(fctx, gx + 2, gy + gh, gw - 2, 3, 'rgba(20,30,15,0.22)');
+            px(fctx, gx, gy, gw, gh, '#4a2e1b');
+            px(fctx, gx + 1, gy + 1, gw - 2, gh - 2, '#9c683e');
+            px(fctx, gx + 3, gy + 3, gw - 6, gh - 7, '#5c402c'); // rich soil
+            px(fctx, gx + 3, gy + 4, gw - 6, 2, '#473020');
+            // Leafy crops & ripe tomatoes/carrots
+            for (let cx = gx + 7; cx < gx + gw - 10; cx += 14) {
+              px(fctx, cx, gy + 6, 9, 8, '#3f7a38');
+              px(fctx, cx + 1, gy + 5, 7, 6, '#5ea84f');
+              px(fctx, cx + 2, gy + 6, 3, 2, '#82cc6e');
+              if (by === 19) {
+                px(fctx, cx + 4, gy + 8, 2, 2, '#d9483b'); // ripe tomatoes
+              } else {
+                px(fctx, cx + 3, gy + 9, 3, 2, '#eb8c34'); // carrots/marigolds
+              }
+            }
+          }
+
+          // Lush South-Wall Flowerbeds framing the Front of the House
+          for (const [fx, fw] of [[4, 10], [24, 12]]) {
+            const bx = fx * TILE, by = 34 * TILE + 2, bw = fw * TILE, bh = 12;
+            px(fctx, bx, by, bw, bh, '#4a2e1b');
+            px(fctx, bx + 1, by + 1, bw - 2, bh - 2, '#63432d');
+            for (let px0 = bx + 4; px0 < bx + bw - 6; px0 += 10) {
+              px(fctx, px0, by + 2, 7, 6, '#48873d');
+              px(fctx, px0 + 1, by + 1, 5, 4, '#64ad55');
+              px(fctx, px0 + 2, by + 2, 2, 2, (px0 % 20 === 4) ? '#f598b2' : '#fce074');
+            }
+          }
+        }
+
         // 6. Seamless Doorway Floor Thresholds (Fixes Grass Bleeding Through Doors)
         for (const d of map.doorways) {
           for (let y = d.y; y < d.y + d.h; y++) {
@@ -1875,16 +1948,35 @@
             px(wctx, wx, wy + 4, TILE, 12, r.wallCol || '#f2e6cf');
             px(wctx, wx, wy + 14, TILE, 2, '#b8a890'); // baseboard skirting
           }
-          // Curtained Windows (12x9px) on North Walls
+          // Wide 2.5D Double-Pane Curtained Windows (24x9px) on North Walls
           if (r.w >= 6) {
             const winX = (r.x + Math.floor(r.w / 2)) * TILE;
             const winY = ny * TILE + 4;
-            px(wctx, winX - 6, winY, 12, 9, '#4a2e1b');
-            px(wctx, winX - 5, winY + 1, 10, 7, '#a8daf5');
-            px(wctx, winX - 4, winY + 2, 3, 2, '#ffffff');
+            const winW = r.w >= 10 ? 24 : 16;
+            const halfW = Math.floor(winW / 2);
+            px(wctx, winX - halfW, winY, winW, 9, '#4a2e1b');
+            px(wctx, winX - halfW + 1, winY + 1, winW - 2, 7, '#a8daf5');
+            px(wctx, winX - 1, winY + 1, 2, 7, '#5c3c24'); // center mullion
+            px(wctx, winX - halfW + 3, winY + 2, 4, 2, '#ffffff');
+            px(wctx, winX + 3, winY + 2, 4, 2, '#ffffff');
             // Curtains
-            px(wctx, winX - 5, winY + 1, 2, 7, '#e8958a');
-            px(wctx, winX + 3, winY + 1, 2, 7, '#e8958a');
+            px(wctx, winX - halfW + 1, winY + 1, 3, 7, '#e8958a');
+            px(wctx, winX + halfW - 4, winY + 1, 3, 7, '#e8958a');
+            px(wctx, winX - halfW, winY - 1, winW, 1, '#784c2e'); // curtain rod
+          }
+          // Upper Wall Decor (Kitchen Cabinets & Framed Family Art)
+          if (map.phase === 4 && r.id === 'Z05_KITCHEN') {
+            for (const cx of [26, 28, 30]) {
+              px(wctx, cx * TILE + 2, ny * TILE + 4, 14, 7, '#4a2e1b');
+              px(wctx, cx * TILE + 3, ny * TILE + 5, 12, 5, '#b57e50');
+              px(wctx, cx * TILE + 8, ny * TILE + 8, 2, 1, '#f2c96b');
+            }
+          }
+          if (map.phase === 4 && (r.id === 'Z06_LIVING' || r.id === 'Z01_MASTER' || r.id === 'Z04_KIDS_BED')) {
+            const ax = (r.x + 2) * TILE;
+            px(wctx, ax, ny * TILE + 5, 10, 7, '#4a2e1b');
+            px(wctx, ax + 1, ny * TILE + 6, 8, 5, '#fffaf0');
+            px(wctx, ax + 2, ny * TILE + 7, 6, 3, r.id === 'Z06_LIVING' ? '#6ea8cf' : r.id === 'Z01_MASTER' ? '#d98a7c' : '#7bc263');
           }
         }
 
@@ -2164,6 +2256,246 @@
             px(ctx, sx + 1, sy + 1, 30, 8, '#c7905b');
             px(ctx, sx + 3, sy + 4, 26, 2, '#5c361a');
           }});
+
+          // ===================================================================
+          // COZY DENSITY & LANDSCAPING PASS (100% NON-BLOCKING 2.5D ACCENTS)
+          // ===================================================================
+          const drawPottedPlant = (px0, py0, tall = false) => {
+            px(ctx, px0 + 2, py0 + 13, 10, 3, 'rgba(20,14,10,0.22)');
+            px(ctx, px0 + 3, py0 + 8, 8, 6, '#4a2e1b');
+            px(ctx, px0 + 4, py0 + 9, 6, 4, '#b86246');
+            px(ctx, px0 + 3, py0 + 8, 8, 2, '#cf795b');
+            const topY = tall ? py0 - 4 : py0 + 1;
+            px(ctx, px0 + 2, topY, 10, tall ? 12 : 8, '#2b4d24');
+            px(ctx, px0 + 3, topY + 1, 8, tall ? 10 : 6, '#4f9446');
+            px(ctx, px0 + 4, topY + 2, 4, 4, '#77bd66');
+          };
+
+          const drawBush = (bx, by, hasFlowers = true) => {
+            px(ctx, bx + 1, by + 11, 14, 4, 'rgba(20,30,15,0.22)');
+            px(ctx, bx, by + 3, 16, 10, '#2b4d24');
+            px(ctx, bx + 2, by + 1, 12, 11, '#2b4d24');
+            px(ctx, bx + 1, by + 4, 14, 8, '#46823b');
+            px(ctx, bx + 3, by + 2, 10, 7, '#5fa34e');
+            px(ctx, bx + 4, by + 3, 5, 3, '#7cc466');
+            if (hasFlowers) {
+              px(ctx, bx + 4, by + 5, 2, 2, '#f7a1bc');
+              px(ctx, bx + 10, by + 7, 2, 2, '#ffe37d');
+            }
+          };
+
+          const drawWoodBench = (bx, by) => {
+            px(ctx, bx + 2, by + 12, 28, 3, 'rgba(20,14,10,0.22)');
+            px(ctx, bx, by + 2, 32, 10, '#4a2e1b');
+            px(ctx, bx + 1, by + 3, 30, 3, '#b88354');
+            px(ctx, bx + 1, by + 7, 30, 4, '#c7905b');
+            px(ctx, bx + 2, by + 11, 3, 3, '#4a2e1b');
+            px(ctx, bx + 27, by + 11, 3, 3, '#4a2e1b');
+          };
+
+          // 1. Master Bedroom: Reading Armchair + Warm Floor Lamp + Corner Plant
+          queue.push({ sortY: 11 * TILE + 10, draw: () => {
+            const ax = 15 * TILE, ay = 10 * TILE;
+            px(ctx, ax + 1, ay + 18, 18, 3, 'rgba(24,16,10,0.22)');
+            px(ctx, ax, ay, 20, 18, '#241812');
+            px(ctx, ax + 1, ay + 1, 18, 5, '#b8685c');
+            px(ctx, ax + 3, ay + 6, 14, 8, '#d48274');
+            px(ctx, ax + 1, ay + 4, 3, 10, '#a3564b');
+            px(ctx, ax + 16, ay + 4, 3, 10, '#a3564b');
+            px(ctx, ax + 1, ay + 14, 18, 3, '#8c473d');
+            // Standing warm floor lamp beside armchair
+            px(ctx, ax + 22, ay + 3, 2, 14, '#4a2e1b');
+            px(ctx, ax + 19, ay - 3, 8, 6, '#4a2e1b');
+            px(ctx, ax + 20, ay - 2, 6, 4, '#fae39c');
+          }});
+          queue.push({ sortY: 5 * TILE + 12, draw: () => drawPottedPlant(16 * TILE + 4, 4 * TILE + 2, true) });
+
+          // 2. Bathroom: Woven Laundry Hamper
+          queue.push({ sortY: 21 * TILE, draw: () => {
+            const lx = 9 * TILE + 4, ly = 19 * TILE + 6;
+            px(ctx, lx + 1, ly + 13, 11, 2, 'rgba(20,14,10,0.2)');
+            px(ctx, lx, ly, 12, 14, '#4a2e1b');
+            px(ctx, lx + 1, ly + 1, 10, 4, '#deb985');
+            px(ctx, lx + 1, ly + 5, 10, 8, '#bd9560');
+            px(ctx, lx + 2, ly + 7, 8, 1, '#8c6b40');
+            px(ctx, lx + 2, ly + 10, 8, 1, '#8c6b40');
+          }});
+
+          // 3. WFH Office: Ergonomic Swivel Chair + Corner Plant
+          queue.push({ sortY: 18 * TILE + 4, draw: () => {
+            const cx = 14 * TILE + 2, cy = 17 * TILE + 2;
+            px(ctx, cx + 2, cy + 12, 10, 3, 'rgba(20,14,10,0.22)');
+            px(ctx, cx + 1, cy + 1, 12, 11, '#241812');
+            px(ctx, cx + 2, cy + 2, 10, 5, '#465463');
+            px(ctx, cx + 2, cy + 7, 10, 4, '#2f3942');
+          }});
+          queue.push({ sortY: 16 * TILE + 10, draw: () => drawPottedPlant(12 * TILE + 1, 15 * TILE + 2, false) });
+
+          // 4. Kids Bedroom: Wooden Toy Chest with Teddy Bear + Study Chair
+          queue.push({ sortY: 31 * TILE + 4, draw: () => {
+            const tx = 14 * TILE + 6, ty = 30 * TILE;
+            px(ctx, tx + 2, ty + 15, 24, 3, 'rgba(20,14,10,0.22)');
+            px(ctx, tx, ty + 2, 26, 14, '#241812');
+            px(ctx, tx + 1, ty + 3, 24, 5, '#e8a848');
+            px(ctx, tx + 1, ty + 8, 24, 7, '#c78332');
+            px(ctx, tx + 11, ty + 9, 4, 2, '#f7e08a');
+            // Plush teddy bear sitting on toy chest
+            px(ctx, tx + 4, ty - 4, 7, 7, '#4a2e1b');
+            px(ctx, tx + 5, ty - 3, 5, 5, '#b87a4b');
+            px(ctx, tx + 6, ty - 1, 3, 2, '#e8c49e');
+            // Study chair by kids desk
+            px(ctx, 6 * TILE + 2, 29 * TILE + 2, 12, 10, '#4a2e1b');
+            px(ctx, 6 * TILE + 3, 29 * TILE + 3, 10, 8, '#6ea8cf');
+          }});
+
+          // 5. Main Hallway: Wooden Shoe Rack & Potted Foyer Plant
+          queue.push({ sortY: 32 * TILE + 4, draw: () => {
+            px(ctx, 19 * TILE + 1, 30 * TILE + 4, 14, 16, '#4a2e1b');
+            px(ctx, 19 * TILE + 2, 30 * TILE + 5, 12, 14, '#9c683e');
+            px(ctx, 19 * TILE + 3, 30 * TILE + 7, 4, 3, '#4c7fb0'); // tiny shoes
+            px(ctx, 19 * TILE + 8, 30 * TILE + 7, 4, 3, '#d9534f');
+            px(ctx, 19 * TILE + 3, 30 * TILE + 13, 4, 3, '#58a665');
+            drawPottedPlant(21 * TILE + 1, 30 * TILE + 4, false);
+          }});
+
+          // 6. Kitchen & Dining: East Coffee Bar / Pantry + Potted Herb Plant
+          queue.push({ sortY: 9 * TILE, draw: () => {
+            const kx = 34 * TILE + 4, ky = 5 * TILE + 4;
+            px(ctx, kx + 2, ky + 38, 16, 3, 'rgba(20,14,10,0.22)');
+            px(ctx, kx, ky, 18, 38, '#241812');
+            px(ctx, kx + 1, ky + 1, 16, 36, '#b88354');
+            px(ctx, kx + 2, ky + 2, 14, 34, '#e8dfd0'); // marble counter top
+            // Espresso machine & mugs
+            px(ctx, kx + 4, ky + 5, 10, 9, '#2b3138');
+            px(ctx, kx + 6, ky + 7, 6, 4, '#566473');
+            px(ctx, kx + 5, ky + 19, 4, 4, '#d9534f');
+            px(ctx, kx + 10, ky + 24, 4, 4, '#4c8fc4');
+          }});
+          queue.push({ sortY: 12 * TILE + 10, draw: () => drawPottedPlant(34 * TILE + 6, 11 * TILE + 6, false) });
+
+          // 7. Living Room: Side End-Tables with Warm Lamps + NE Corner Palm
+          queue.push({ sortY: 22 * TILE + 12, draw: () => {
+            for (const ex of [25 * TILE + 2, 32 * TILE + 2]) {
+              const ey = 22 * TILE;
+              px(ctx, ex + 1, ey + 11, 11, 2, 'rgba(20,14,10,0.2)');
+              px(ctx, ex, ey + 1, 12, 10, '#4a2e1b');
+              px(ctx, ex + 1, ey + 2, 10, 5, '#bd8759');
+              px(ctx, ex + 1, ey + 7, 10, 3, '#875730');
+              px(ctx, ex + 4, ey - 3, 4, 5, '#4a2e1b');
+              px(ctx, ex + 3, ey - 4, 6, 4, '#fae39c');
+            }
+          }});
+          queue.push({ sortY: 17 * TILE + 10, draw: () => drawPottedPlant(34 * TILE + 4, 16 * TILE + 2, true) });
+
+          // 8. Playroom: Children's Art Easel, Plush Basket & Building Blocks
+          queue.push({ sortY: 29 * TILE + 12, draw: () => {
+            const ex = 33 * TILE + 4, ey = 27 * TILE + 6;
+            px(ctx, ex + 2, ey + 18, 14, 3, 'rgba(20,14,10,0.2)');
+            px(ctx, ex + 3, ey + 12, 2, 8, '#5c3c24');
+            px(ctx, ex + 13, ey + 12, 2, 8, '#5c3c24');
+            px(ctx, ex + 1, ey, 16, 14, '#4a2e1b');
+            px(ctx, ex + 2, ey + 1, 14, 12, '#fffdf5'); // drawing canvas
+            px(ctx, ex + 4, ey + 3, 4, 4, '#f7cd52'); // painted sun
+            px(ctx, ex + 3, ey + 8, 10, 4, '#5ea84f'); // painted grass
+          }});
+          queue.push({ sortY: 31 * TILE + 10, draw: () => {
+            // Toy basket + scattered blocks
+            px(ctx, 32 * TILE + 4, 30 * TILE + 4, 16, 12, '#4a2e1b');
+            px(ctx, 32 * TILE + 5, 30 * TILE + 5, 14, 10, '#d49d6e');
+            px(ctx, 32 * TILE + 7, 30 * TILE + 3, 5, 5, '#e87a8c');
+            px(ctx, 32 * TILE + 13, 30 * TILE + 4, 4, 4, '#68a4d6');
+            px(ctx, 24 * TILE + 4, 30 * TILE + 8, 5, 5, '#d9534f');
+            px(ctx, 24 * TILE + 11, 30 * TILE + 10, 5, 5, '#f2c96b');
+            px(ctx, 25 * TILE + 2, 30 * TILE + 6, 5, 5, '#4c8fc4');
+          }});
+
+          // 9. Playground: Wooden Sandbox with Bucket & Shovel + Parent's Bench
+          queue.push({ sortY: 12 * TILE + 12, draw: () => {
+            const sx = 42 * TILE + 2, sy = 10 * TILE + 2;
+            px(ctx, sx, sy, 36, 26, '#5c3c24');
+            px(ctx, sx + 2, sy + 2, 32, 22, '#c48f5c');
+            px(ctx, sx + 5, sy + 5, 26, 16, '#f2d99b'); // bright play sand
+            px(ctx, sx + 9, sy + 9, 6, 6, '#e85d4a'); // red bucket
+            px(ctx, sx + 10, sy + 10, 4, 2, '#ff9c8f');
+            px(ctx, sx + 20, sy + 12, 8, 3, '#4c8fc4'); // blue shovel
+          }});
+          queue.push({ sortY: 13 * TILE + 8, draw: () => drawWoodBench(49 * TILE + 4, 12 * TILE + 2) });
+
+          // 10. BBQ Patio: Outdoor Prep Counter & Ice Cooler + 4 Corner Patio Palms
+          queue.push({ sortY: 25 * TILE + 6, draw: () => {
+            const cx = 42 * TILE, cy = 23 * TILE + 4;
+            px(ctx, cx + 1, cy + 16, 28, 3, 'rgba(20,14,10,0.25)');
+            px(ctx, cx, cy, 28, 16, '#241812');
+            px(ctx, cx + 1, cy + 1, 26, 7, '#d9e3eb'); // stainless prep top
+            px(ctx, cx + 1, cy + 8, 26, 7, '#7d502e');
+            // Blue ice cooler next to prep counter
+            px(ctx, cx + 2, cy + 18, 16, 11, '#241812');
+            px(ctx, cx + 3, cy + 19, 14, 3, '#ffffff');
+            px(ctx, cx + 3, cy + 22, 14, 6, '#4c8fc4');
+          }});
+          for (const [pxt, pyt] of [[41, 17], [51, 17], [41, 26], [51, 26]]) {
+            queue.push({ sortY: pyt * TILE + 12, draw: () => drawPottedPlant(pxt * TILE + 1, pyt * TILE, false) });
+          }
+
+          // 11. Front Porch & Driveway: Red Bicycle, Clothesline, Porch Chairs & Door Planters
+          queue.push({ sortY: 42 * TILE, draw: () => {
+            // Red Family Bicycle beside car (x=11, y=40)
+            const bx = 11 * TILE, by = 40 * TILE + 4;
+            px(ctx, bx + 2, by + 11, 24, 3, 'rgba(20,25,15,0.22)');
+            px(ctx, bx + 2, by + 5, 7, 7, '#241812');
+            px(ctx, bx + 4, by + 7, 3, 3, '#c4cfd9');
+            px(ctx, bx + 18, by + 5, 7, 7, '#241812');
+            px(ctx, bx + 20, by + 7, 3, 3, '#c4cfd9');
+            px(ctx, bx + 6, by + 3, 14, 3, '#d9483b');
+            px(ctx, bx + 16, by + 1, 4, 2, '#241812'); // handlebars
+            px(ctx, bx + 8, by + 1, 4, 2, '#5c3c24');  // seat
+          }});
+          queue.push({ sortY: 44 * TILE, draw: () => {
+            // Outdoor Clothesline with Hanging Laundry (x=27..31, y=42)
+            const lx = 27 * TILE, ly = 42 * TILE;
+            px(ctx, lx, ly + 2, 3, 16, '#4a2e1b');
+            px(ctx, lx + 64, ly + 2, 3, 16, '#4a2e1b');
+            px(ctx, lx + 2, ly + 4, 64, 1, '#5c4b3c');
+            const shirts = ['#7bb5e3', '#f5a6bc', '#f7d969', '#8bc983', '#ffffff'];
+            for (let i = 0; i < shirts.length; i++) {
+              const sway = Math.round(Math.sin(animTime * 2.5 + i) * 1);
+              px(ctx, lx + 8 + i * 11 + sway, ly + 5, 8, 9, '#241812');
+              px(ctx, lx + 9 + i * 11 + sway, ly + 6, 6, 7, shirts[i]);
+            }
+          }});
+          queue.push({ sortY: 35 * TILE + 12, draw: () => {
+            // Front Porch Chairs & Flanking Door Planters
+            px(ctx, 15 * TILE + 4, 34 * TILE + 4, 14, 12, '#4a2e1b');
+            px(ctx, 15 * TILE + 5, 34 * TILE + 5, 12, 10, '#c7905b');
+            px(ctx, 16 * TILE + 6, 34 * TILE + 4, 14, 12, '#4a2e1b');
+            px(ctx, 16 * TILE + 7, 34 * TILE + 5, 12, 10, '#c7905b');
+            drawPottedPlant(18 * TILE + 1, 34 * TILE + 2, false);
+            drawPottedPlant(22 * TILE + 1, 34 * TILE + 2, false);
+          }});
+
+          // 12. Backyard Sanctuary: Pondside Bench, Hay Bale & Clustered Flowering Bushes
+          queue.push({ sortY: 42 * TILE + 12, draw: () => drawWoodBench(57 * TILE + 4, 41 * TILE + 6) });
+          queue.push({ sortY: 33 * TILE + 12, draw: () => {
+            // Golden Hay Bale beside Chicken Coop
+            const hx = 53 * TILE, hy = 31 * TILE + 6;
+            px(ctx, hx + 1, hy + 12, 16, 3, 'rgba(20,30,15,0.22)');
+            px(ctx, hx, hy, 18, 13, '#5c3c24');
+            px(ctx, hx + 1, hy + 1, 16, 11, '#e8c458');
+            px(ctx, hx + 1, hy + 1, 16, 3, '#fae084');
+            px(ctx, hx + 5, hy + 1, 2, 11, '#8c5a34');
+            px(ctx, hx + 11, hy + 1, 2, 11, '#8c5a34');
+          }});
+
+          // Clustered Flowering Garden Bushes across Empty Lawn Margins
+          const bushes = [
+            [40, 3], [52, 3], [65, 12], [65, 15], [64, 24], [65, 29], [64, 36],
+            [53, 42], [44, 43], [46, 44], [36, 44], [10, 45], [4, 37], [5, 38],
+            [40, 35], [41, 36], [56, 26], [62, 26]
+          ];
+          for (let i = 0; i < bushes.length; i++) {
+            const [bx, by] = bushes[i];
+            queue.push({ sortY: by * TILE + 13, draw: () => drawBush(bx * TILE, by * TILE, i % 2 === 0) });
+          }
         }
 
         // Shade, Blossom & Cypress Trees
