@@ -731,7 +731,6 @@
       g.fillRect(Math.round(x), Math.round(y), Math.round(w), Math.round(h));
     }
 
-    // Rounded pixel rectangle helper for storybook 2.5D furniture silhouettes
     function rpx(g, x, y, w, h, color) {
       if (w < 4 || h < 4) {
         px(g, x, y, w, h, color);
@@ -775,13 +774,11 @@
       }
 
       const [c, g] = makeCanvas(44, 48);
-      // Soft ground shadow
       g.fillStyle = 'rgba(24, 34, 18, 0.24)';
       g.beginPath();
       g.ellipse(22, 41, 13, 5.5, 0, 0, Math.PI * 2);
       g.fill();
 
-      // Trunk with roots
       px(g, 19, 27, 6, 13, '#6e472b');
       px(g, 17, 37, 10, 3, '#54351e');
       px(g, 20, 27, 2, 12, '#8c5d3c');
@@ -855,22 +852,19 @@
       px(g, x0 + 2, y0 + 3, fw, fh, 'rgba(28, 18, 12, 0.22)');
 
       switch (f.kind) {
+        /* ---------- LOCKED BEDROOM & LIVING ROOM DESIGNS ---------- */
         case 'bed': {
           const isDouble = f.w >= 3;
           const blanket = f.color || '#5c8ec4';
-          // Outer rounded wood frame + legs
           px(g, x0 + 2, y0 + fh - 1, 4, 3, '#3b2416');
           px(g, x0 + fw - 6, y0 + fh - 1, 4, 3, '#3b2416');
           rpx(g, x0, y0 - 2, fw, fh + 2, PAL.selOutWood);
           rpx(g, x0 + 1, y0 - 1, fw - 2, fh, '#8f5d38');
-          // 2.5D Sculpted Headboard + Corner Posts
           px(g, x0 + 1, y0 - 3, 4, 9, '#5e3920');
           px(g, x0 + fw - 5, y0 - 3, 4, 9, '#5e3920');
           px(g, x0 + 4, y0 - 2, fw - 8, 7, '#6e4528');
           px(g, x0 + 5, y0 - 1, fw - 10, 3, '#b57e50');
-          // Mattress sheet base
           px(g, x0 + 3, y0 + 6, fw - 6, fh - 10, '#f5efe2');
-          // Puffy Pillows with 1px sel-out
           const pCount = isDouble ? 2 : 1;
           const pw = Math.floor((fw - 10 - (pCount - 1) * 3) / pCount);
           for (let i = 0; i < pCount; i++) {
@@ -879,12 +873,10 @@
             rpx(g, pxPos, y0 + 8, pw, 5, '#fffdf9');
             px(g, pxPos + 1, y0 + 8, pw - 2, 2, '#ffffff');
           }
-          // Folded Sheet Collar + Quilted Comforter
           px(g, x0 + 3, y0 + 15, fw - 6, 3, '#fffdf8');
           px(g, x0 + 3, y0 + 18, fw - 6, fh - 22, blanket);
           px(g, x0 + 4, y0 + 19, fw - 8, 2, 'rgba(255,255,255,0.28)');
           px(g, x0 + 3, y0 + fh - 6, fw - 6, 2, 'rgba(0,0,0,0.18)');
-          // 2.5D Footboard Rail
           px(g, x0 + 1, y0 + fh - 4, fw - 2, 4, '#6e4528');
           px(g, x0 + 2, y0 + fh - 4, fw - 4, 1, '#b57e50');
           break;
@@ -904,10 +896,8 @@
           px(g, x0 + 3, y0 + fh - 1, 4, 2, '#3b2416');
           px(g, x0 + fw - 7, y0 + fh - 1, 4, 2, '#3b2416');
           rpx(g, x0, y0 - 3, fw, fh + 3, PAL.selOutWood);
-          // 2.5D Top Roof Plane
           px(g, x0 + 1, y0 - 2, fw - 2, 5, '#b37a4c');
           px(g, x0 + 2, y0 - 1, fw - 4, 2, '#cf9665');
-          // Front Doors & Brass Knobs
           px(g, x0 + 1, y0 + 3, fw - 2, fh - 4, '#7d502d');
           const mid = x0 + Math.floor(fw / 2);
           px(g, x0 + 3, y0 + 5, mid - x0 - 4, fh - 8, '#694123');
@@ -920,10 +910,8 @@
           px(g, x0 + 3, y0 + fh - 1, 4, 2, '#3b2416');
           px(g, x0 + fw - 7, y0 + fh - 1, 4, 2, '#3b2416');
           rpx(g, x0, y0 - 1, fw, fh + 1, PAL.selOutWood);
-          // 2.5D Tabletop Plane
           px(g, x0 + 1, y0, fw - 2, 5, '#c48a5a');
           px(g, x0 + 2, y0 + 1, fw - 4, 2, '#deb083');
-          // Front Drawers
           px(g, x0 + 1, y0 + 5, fw - 2, fh - 6, '#8c5a34');
           px(g, x0 + 3, y0 + 7, fw - 6, 4, '#a66f44');
           px(g, x0 + 3, y0 + 13, fw - 6, 4, '#a66f44');
@@ -938,11 +926,9 @@
           px(g, x0 + fw - 9, y0 + fh - 2, 5, 3, '#49301f');
           rpx(g, x0, y0, fw, fh, PAL.outline);
           rpx(g, x0 + 1, y0 + 1, fw - 2, fh - 2, '#68452f');
-          // 2.5D Raised Backrest
           px(g, x0 + 3, y0 + 2, fw - 6, 8, '#365c82');
           px(g, x0 + 4, y0 + 2, fw - 8, 2, 'rgba(255,255,255,0.34)');
           px(g, x0 + 4, y0 + 8, fw - 8, 2, 'rgba(0,0,0,0.22)');
-          // Three Plump Cushions
           px(g, x0 + 5, y0 + 11, innerW - 6, fh - 14, '#2d3b4a');
           const seatW = Math.floor((fw - 18) / 3);
           for (let i = 0; i < 3; i++) {
@@ -950,7 +936,6 @@
             px(g, sx, y0 + 12, seatW, Math.max(5, fh - 17), col);
             px(g, sx + 1, y0 + 13, Math.max(1, seatW - 2), 2, 'rgba(255,255,255,0.28)');
           }
-          // Padded Armrests + Contrast Throw Pillows
           px(g, x0 + 1, y0 + 4, 5, fh - 7, '#3a6087');
           px(g, x0 + 2, y0 + 5, 2, fh - 10, 'rgba(255,255,255,0.22)');
           px(g, x0 + fw - 6, y0 + 4, 5, fh - 7, '#3a6087');
@@ -974,7 +959,6 @@
           break;
         }
         case 'tv': {
-          // 2.5D Timber Media Console + Upright Flat-Screen TV
           rpx(g, x0 + 3, y0 + fh - 10, fw - 6, 9, PAL.selOutWood);
           px(g, x0 + 4, y0 + fh - 9, fw - 8, 7, '#946138');
           px(g, x0 + 5, y0 + fh - 8, fw - 10, 2, '#c78f5c');
@@ -984,6 +968,7 @@
           px(g, x0 + fw - 9, y0 + fh - 11, 2, 2, '#f0c454');
           break;
         }
+        /* ---------- OTHER ROOMS & NEW 2.5D PLAYROOM TOYS ---------- */
         case 'bookshelf': {
           rpx(g, x0, y0 - 2, fw, fh + 2, PAL.selOutWood);
           px(g, x0 + 1, y0 - 1, fw - 2, 4, '#a66f44');
@@ -1003,6 +988,84 @@
           }
           break;
         }
+        case 'train_track': {
+          // Low-profile 2.5D wooden play mat & oval train tracks (characters sort cleanly in front)
+          rpx(g, x0 + 1, y0 + 2, fw - 2, fh - 3, '#9c6b3e');
+          rpx(g, x0 + 2, y0 + 3, fw - 4, fh - 5, '#e8cfa0');
+          px(g, x0 + 6, y0 + 6, fw - 12, fh - 11, '#694429');
+          px(g, x0 + 9, y0 + 9, fw - 18, fh - 17, '#edd5a6');
+          // Colored building blocks in center
+          px(g, x0 + 22, y0 + 21, 5, 5, '#d9534f');
+          px(g, x0 + 29, y0 + 23, 5, 5, '#4b89c2');
+          px(g, x0 + 25, y0 + 17, 5, 4, '#f0c454');
+          break;
+        }
+        case 'art_easel': {
+          // 2.5D Wooden Art & Drawing Easel with Painted Rainbow Canvas & Paint Tray
+          px(g, x0 + 5, y0 + fh - 4, 2, 5, '#54351e');
+          px(g, x0 + fw - 7, y0 + fh - 4, 2, 5, '#54351e');
+          px(g, x0 + Math.floor(fw / 2) - 1, y0 + fh - 3, 2, 4, '#3d2514');
+          px(g, x0 + 6, y0 + 2, 2, fh - 5, '#8f5d34');
+          px(g, x0 + fw - 8, y0 + 2, 2, fh - 5, '#8f5d34');
+          // White Canvas Board
+          rpx(g, x0 + 3, y0 - 1, fw - 6, fh - 7, PAL.selOutWood);
+          px(g, x0 + 4, y0, fw - 8, fh - 9, '#fffdf7');
+          // Painted rainbow & green hill sketch
+          px(g, x0 + 6, y0 + 3, fw - 12, 2, '#e85d56');
+          px(g, x0 + 7, y0 + 5, fw - 14, 2, '#f2c444');
+          px(g, x0 + 8, y0 + 7, fw - 16, 2, '#5aa366');
+          px(g, x0 + 5, y0 + 12, fw - 10, 4, '#82b865');
+          // Wooden Paint Tray + Paint Pots
+          rpx(g, x0 + 2, y0 + fh - 9, fw - 4, 4, PAL.selOutWood);
+          px(g, x0 + 3, y0 + fh - 8, fw - 6, 2, '#bd8555');
+          px(g, x0 + 5, y0 + fh - 10, 2, 2, '#d9534f');
+          px(g, x0 + 9, y0 + fh - 10, 2, 2, '#4b89c2');
+          px(g, x0 + 13, y0 + fh - 10, 2, 2, '#f0c454');
+          break;
+        }
+        case 'toy_chest': {
+          // 2.5D Wooden Toy Chest + Overflowing Blocks + Brown Teddy Bear + Striped Beach Ball
+          rpx(g, x0 + 1, y0 + 5, fw - 14, fh - 6, PAL.selOutWood);
+          px(g, x0 + 2, y0 + 6, fw - 16, fh - 8, '#a86e40');
+          px(g, x0 + 3, y0 + 7, fw - 18, 3, '#cf9665');
+          // Colorful blocks peeking inside open chest
+          px(g, x0 + 4, y0 + 4, 4, 4, '#d9534f');
+          px(g, x0 + 9, y0 + 3, 4, 5, '#4b89c2');
+          px(g, x0 + 14, y0 + 4, 4, 4, '#67ab65');
+          // Cute 2.5D Brown Teddy Bear sitting beside chest
+          const bx = x0 + fw - 12;
+          const by = y0 + 6;
+          rpx(g, bx, by + 4, 8, 8, PAL.selOutWood);
+          px(g, bx + 1, by + 5, 6, 6, '#9c6338');
+          px(g, bx + 2, by + 6, 4, 4, '#c78c5c');
+          rpx(g, bx + 1, by, 6, 5, PAL.selOutWood);
+          px(g, bx + 2, by + 1, 4, 3, '#9c6338');
+          px(g, bx + 1, by - 1, 2, 2, '#7d4c27');
+          px(g, bx + 5, by - 1, 2, 2, '#7d4c27');
+          // Striped Beach Ball
+          rpx(g, x0 + fw - 11, y0 + fh - 8, 8, 8, '#2b3036');
+          px(g, x0 + fw - 10, y0 + fh - 7, 6, 6, '#f2c444');
+          px(g, x0 + fw - 8, y0 + fh - 7, 2, 6, '#e85d56');
+          break;
+        }
+        case 'craft_table': {
+          // 2.5D Kids Building-Blocks & Craft Table with Mini Stools & Lego/Blocks on Top
+          rpx(g, x0 + 6, y0 - 2, 8, 4, PAL.selOutWood);
+          px(g, x0 + 7, y0 - 1, 6, 2, '#e8899c');
+          rpx(g, x0 + fw - 14, y0 - 2, 8, 4, PAL.selOutWood);
+          px(g, x0 + fw - 13, y0 - 1, 6, 2, '#689cd4');
+          // Table surface
+          rpx(g, x0 + 1, y0 + 2, fw - 2, fh - 4, PAL.selOutWood);
+          px(g, x0 + 2, y0 + 3, fw - 4, fh - 7, '#e6c28a');
+          px(g, x0 + 3, y0 + 4, fw - 6, 2, '#f7dfb5');
+          px(g, x0 + 2, y0 + fh - 4, fw - 4, 2, '#a87444');
+          // Colorful blocks & crayons on tabletop
+          px(g, x0 + 7, y0 + 7, 4, 4, '#d9534f');
+          px(g, x0 + 12, y0 + 8, 4, 4, '#4b89c2');
+          px(g, x0 + 18, y0 + 6, 5, 4, '#5aa366');
+          px(g, x0 + 26, y0 + 8, 6, 4, '#fffdf7');
+          break;
+        }
         case 'fridge': {
           rpx(g, x0, y0 - 3, fw, fh + 3, PAL.selOutStone);
           px(g, x0 + 1, y0 - 2, fw - 2, 4, '#f2f6fa');
@@ -1010,7 +1073,6 @@
           px(g, x0 + 1, y0 + 11, fw - 2, fh - 12, '#cfd9e3');
           px(g, x0 + 3, y0 + 4, 2, 4, '#7a8896');
           px(g, x0 + 3, y0 + 13, 2, 7, '#7a8896');
-          // Fridge magnets
           px(g, x0 + fw - 7, y0 + 5, 2, 2, '#d9534f');
           px(g, x0 + fw - 10, y0 + 6, 2, 2, '#f0c454');
           break;
@@ -1018,7 +1080,6 @@
         case 'counter':
         case 'sink': {
           rpx(g, x0, y0, fw, fh, PAL.selOutWood);
-          // 2.5D Front Cabinet Elevation + Cream Countertop
           px(g, x0 + 1, y0 + 1, fw - 2, 8, '#f0e8d5');
           px(g, x0 + 2, y0 + 1, fw - 4, 2, '#fffdf7');
           px(g, x0 + 1, y0 + 9, fw - 2, fh - 10, '#8f5d34');
@@ -1028,7 +1089,6 @@
             px(g, x0 + 7, y0 + 3, Math.max(6, fw - 14), 3, '#bce0f2');
             px(g, x0 + Math.floor(fw / 2) - 1, y0 + 1, 2, 3, '#e8f0f5');
           } else {
-            // Kettle & wooden cutting board
             px(g, x0 + 4, y0 + 3, 5, 4, '#c78c52');
             px(g, x0 + 5, y0 + 4, 2, 2, '#679c4b');
             px(g, x0 + fw - 9, y0 + 2, 4, 5, '#d9534f');
@@ -1043,37 +1103,30 @@
               px(g, bx, by, 4, 2, '#141414');
             }
           }
-          // Simmering cooking pot on front-left burner
           rpx(g, x0 + 4, y0 + 4, 7, 5, '#c4cdd6');
           px(g, x0 + 5, y0 + 5, 5, 3, '#e89643');
-          // Oven window front elevation
           px(g, x0 + 1, y0 + 9, fw - 2, fh - 10, '#52565e');
           px(g, x0 + 4, y0 + 11, fw - 8, fh - 14, '#292b30');
           break;
         }
         case 'dining_table': {
-          // 2.5D Dining Table + 6 Integrated Chairs around top/bottom/sides
           const chairCols = ['#b57b4a', '#a86e40'];
-          // Top chairs
           for (let i = 0; i < 3; i++) {
             const cx = x0 + 8 + i * 22;
             rpx(g, cx, y0 - 4, 10, 6, PAL.selOutWood);
             px(g, cx + 1, y0 - 3, 8, 4, chairCols[0]);
           }
-          // Bottom chairs
           for (let i = 0; i < 3; i++) {
             const cx = x0 + 8 + i * 22;
             rpx(g, cx, y0 + fh - 2, 10, 6, PAL.selOutWood);
             px(g, cx + 1, y0 + fh - 1, 8, 4, chairCols[1]);
           }
-          // Table legs & 2.5D apron
           px(g, x0 + 4, y0 + fh - 2, 4, 4, '#4a2e1b');
           px(g, x0 + fw - 8, y0 + fh - 2, 4, 4, '#4a2e1b');
           rpx(g, x0, y0, fw, fh - 2, PAL.selOutWood);
           px(g, x0 + 1, y0 + 1, fw - 2, fh - 6, '#bd8555');
           px(g, x0 + 2, y0 + 2, fw - 4, 2, '#dba879');
           px(g, x0 + 1, y0 + fh - 5, fw - 2, 3, '#8c5a34');
-          // Table runner, plates & meal bowl
           px(g, x0 + Math.floor(fw / 2) - 5, y0 + 1, 10, fh - 6, '#f2e8d5');
           px(g, x0 + 9, y0 + 4, 5, 4, '#fffdf9');
           px(g, x0 + fw - 14, y0 + 4, 5, 4, '#fffdf9');
@@ -1083,7 +1136,6 @@
           break;
         }
         case 'shower': {
-          // Walk-in Bathtub / Shower with Porcelain Rim, Warm Bathwater & Faucet
           rpx(g, x0, y0, fw, fh, PAL.selOutStone);
           px(g, x0 + 1, y0 + 1, fw - 2, fh - 2, '#f5f9fc');
           px(g, x0 + 3, y0 + 4, fw - 6, fh - 7, '#7ec2e0');
@@ -1100,20 +1152,16 @@
           break;
         }
         case 'desk': {
-          // 2.5D Executive WFH Desk + Dual Glowing Monitors + Keyboard + Ergonomic Chair
           rpx(g, x0, y0, fw, fh - 3, PAL.selOutWood);
           px(g, x0 + 1, y0 + 1, fw - 2, 10, '#bd8555');
           px(g, x0 + 2, y0 + 2, fw - 4, 2, '#d9a777');
           px(g, x0 + 1, y0 + 11, fw - 2, fh - 14, '#875732');
-          // Dual Monitors
           px(g, x0 + 6, y0 - 2, 11, 7, '#22272e');
           px(g, x0 + 7, y0 - 1, 9, 5, '#63a9de');
           px(g, x0 + 21, y0 - 2, 11, 7, '#22272e');
           px(g, x0 + 22, y0 - 1, 9, 5, '#72c288');
-          // Keyboard & Mug
           px(g, x0 + 14, y0 + 7, 10, 3, '#e4e9f0');
           px(g, x0 + 35, y0 + 6, 3, 3, '#d9534f');
-          // Ergonomic Chair tucked in front
           rpx(g, x0 + 15, y0 + fh - 4, 10, 7, '#262b33');
           px(g, x0 + 16, y0 + fh - 3, 8, 5, '#4c759e');
           break;
@@ -1123,29 +1171,16 @@
           px(g, x0 + 3, y0 + 3, fw - 6, fh - 6, f.color || '#56789c');
           break;
         }
-        case 'train_track': {
-          rpx(g, x0 + 2, y0 + 2, fw - 4, fh - 4, 'rgba(235, 196, 125, 0.35)');
-          px(g, x0 + 6, y0 + 6, fw - 12, fh - 12, '#694429');
-          px(g, x0 + 8, y0 + 8, fw - 16, fh - 16, '#edd5a6');
-          // Colored building blocks in center
-          px(g, x0 + 20, y0 + 20, 5, 5, '#d9534f');
-          px(g, x0 + 27, y0 + 22, 5, 5, '#4b89c2');
-          px(g, x0 + 23, y0 + 16, 5, 4, '#f0c454');
-          break;
-        }
         case 'slide': {
-          // 2.5D Playground Slide with Ladder Platform & Yellow Chute
           rpx(g, x0 + 2, y0, fw - 4, fh, '#2b3e4d');
           px(g, x0 + 3, y0 + 1, fw - 6, 12, '#4c88b8');
           px(g, x0 + 4, y0 + 12, fw - 8, fh - 14, '#f2c444');
           px(g, x0 + 6, y0 + 13, fw - 12, fh - 16, '#ffe382');
-          // Side rails
           px(g, x0 + 3, y0 + 11, 2, fh - 12, '#d9534f');
           px(g, x0 + fw - 5, y0 + 11, 2, fh - 12, '#d9534f');
           break;
         }
         case 'swing': {
-          // 2.5D A-Frame Swing Set Top Crossbar & Posts
           px(g, x0 + 2, y0 + 2, 4, fh - 2, '#3c4752');
           px(g, x0 + fw - 6, y0 + 2, 4, fh - 2, '#3c4752');
           rpx(g, x0, y0 + 1, fw, 5, '#262d36');
@@ -1162,7 +1197,6 @@
           break;
         }
         case 'picnic_table': {
-          // Top & bottom integrated benches + 2.5D timber tabletop
           rpx(g, x0 + 3, y0, fw - 6, 4, PAL.selOutWood);
           px(g, x0 + 4, y0 + 1, fw - 8, 2, '#a67042');
           rpx(g, x0 + 3, y0 + fh - 4, fw - 6, 4, PAL.selOutWood);
@@ -1171,13 +1205,11 @@
           px(g, x0 + 1, y0 + 6, fw - 2, fh - 13, '#bd8555');
           px(g, x0 + 2, y0 + 7, fw - 4, 2, '#dba879');
           px(g, x0 + 1, y0 + fh - 7, fw - 2, 2, '#875732');
-          // Picnic plates
           px(g, x0 + 10, y0 + 10, 4, 4, '#fffdf9');
           px(g, x0 + fw - 14, y0 + 10, 4, 4, '#fffdf9');
           break;
         }
         case 'cat_house': {
-          // 2.5D Pitched Roof Cat House with Arched Entry
           rpx(g, x0 + 2, y0 + 6, fw - 4, fh - 6, PAL.selOutWood);
           px(g, x0 + 3, y0 + 7, fw - 6, fh - 8, '#c78f5c');
           rpx(g, x0, y0, fw, 8, '#54241e');
@@ -1188,27 +1220,22 @@
           break;
         }
         case 'chicken_coop': {
-          // 2.5D Elevated Timber Chicken Coop with Shingle Roof & Ramp
           rpx(g, x0 + 1, y0 + 6, fw - 2, fh - 6, PAL.selOutWood);
           px(g, x0 + 2, y0 + 7, fw - 4, fh - 8, '#cf9b68');
           rpx(g, x0, y0, fw, 8, PAL.selOutWood);
           px(g, x0 + 1, y0 + 1, fw - 2, 6, '#875532');
           px(g, x0 + 2, y0 + 2, fw - 4, 2, '#a86f46');
           px(g, x0 + 5, y0 + 11, 7, 7, '#2b1b10');
-          // Slatted ramp
           px(g, x0 + 14, y0 + 13, 12, 4, '#b88252');
           break;
         }
         case 'car': {
-          // 2.5D Family Sedan with Windshield, Rear Glass, Side Mirrors & Headlights
           rpx(g, x0 + 2, y0 + 1, fw - 4, fh - 2, '#1f252b');
           rpx(g, x0 + 3, y0 + 2, fw - 6, fh - 4, '#e3eaf2');
-          // Cabin roof & windows
           px(g, x0 + 5, y0 + 8, fw - 10, 6, '#5882a8');
           px(g, x0 + 6, y0 + 9, fw - 12, 2, '#9cd2f5');
           px(g, x0 + 5, y0 + 15, fw - 10, fh - 26, '#f5f8fc');
           px(g, x0 + 5, y0 + fh - 10, fw - 10, 4, '#44688a');
-          // Side mirrors & headlights
           px(g, x0 + 1, y0 + 12, 2, 3, '#cfd8e3');
           px(g, x0 + fw - 3, y0 + 12, 2, 3, '#cfd8e3');
           px(g, x0 + 4, y0 + 2, 4, 2, '#fff3a1');
@@ -1252,7 +1279,6 @@
       const r = ent.isBaby ? 5 : 6;
       const out = PAL.outline;
 
-      // 1px Dark Perimeter Outline around Head
       px(g, hx - r, hy - r - 1, r * 2, r * 2 + 2, out);
       px(g, hx - r - 1, hy - r + 1, r * 2 + 2, (r - 1) * 2, out);
 
@@ -1270,7 +1296,6 @@
         return;
       }
 
-      // Rounded chibi head silhouette
       px(g, hx - r + 1, hy - r, (r - 1) * 2, r * 2, skin);
       px(g, hx - r, hy - r + 2, r * 2, (r - 2) * 2, skin);
 
@@ -1310,7 +1335,6 @@
         }
       }
 
-      // Expressive Eyes with Shine
       const eyeShift = dir === 'left' ? -2 : dir === 'right' ? 2 : 0;
       const blink = ent.state === 'sleep' || Math.sin(performance.now() * 0.002 + hx) > 0.985;
       if (dir !== 'left') {
@@ -1347,7 +1371,6 @@
       const shirt = isNightWear ? (ent.pajamaTop || '#9bc2e6') : (ent.shirt || '#4a7cb5');
       const pants = isNightWear ? (ent.pajamaBot || '#7aa5cf') : (ent.pants || '#3b4a5e');
 
-      // Lying-down tucked-in sleep pose in Night Pajamas
       if (ent.state === 'sleep') {
         px(g, x - 10, y - 5, 20, 10, PAL.outline);
         px(g, x - 9, y - 4, 18, 8, shirt);
@@ -1356,30 +1379,26 @@
         return;
       }
 
-      // Swimming / Bathtub Soaking Water-Clipped Pose
       if (ent.state === 'swim' || ent.state === 'bath') {
         const wave = Math.sin(animTime * 5 + ent.id.length) * 1.2;
         const bodyY = y - 8 + wave * 0.5;
         px(g, x - 5, bodyY, 10, 5, PAL.outline);
         px(g, x - 4, bodyY + 1, 8, 4, ent.state === 'bath' ? skin : shirt);
         drawHead(g, ent, x, bodyY - 4, dir);
-        // Water ripple band clipping lower body
         px(g, x - 8, y - 3, 16, 4, ent.state === 'bath' ? 'rgba(181, 227, 247, 0.88)' : 'rgba(82, 170, 223, 0.88)');
         px(g, x - 6 + wave, y - 3, 12, 1, 'rgba(255,255,255,0.75)');
         return;
       }
 
-      // Ground contact shadow
       g.fillStyle = 'rgba(24, 18, 12, 0.28)';
       g.beginPath();
       g.ellipse(x, y + 1, 7, 3.2, 0, 0, Math.PI * 2);
       g.fill();
 
-      const sitting = ent.state === 'sit' || ent.state === 'eat' || ent.state === 'work';
+      const sitting = ent.state === 'sit' || ent.state === 'eat' || ent.state === 'work' || ent.state === 'play';
       const legOffsetY = sitting ? -2 : 0;
       const bodyY = y - 10 - bob + (sitting ? 2 : 0);
 
-      // Outlined Legs & Shoes
       if (!ent.isBaby) {
         const lSwing = moving ? stride * 3 : 0;
         const rSwing = moving ? -stride * 3 : 0;
@@ -1395,22 +1414,20 @@
         px(g, x + 1, y - 4, 2, 4, pants);
       }
 
-      // Outlined Torso + Collar Highlight
       const torsoW = dir === 'left' || dir === 'right' ? 7 : (ent.isBaby ? 7 : 9);
       const torsoX = x - Math.floor(torsoW / 2);
       px(g, torsoX - 1, bodyY - 1, torsoW + 2, 8, PAL.outline);
       px(g, torsoX, bodyY, torsoW, 6, shirt);
       px(g, torsoX + 2, bodyY, Math.max(2, torsoW - 4), 1, 'rgba(255,255,255,0.35)');
 
-      // Outlined Arms & Hands
       const armSwing = moving ? -stride * 2.5 : 0;
       let leftArmY = bodyY + 1 + armSwing * 0.5;
       let rightArmY = bodyY + 1 - armSwing * 0.5;
       let leftArmX = torsoX - 3;
       let rightArmX = torsoX + torsoW;
 
-      if (ent.state === 'work' || ent.state === 'cook') {
-        const tap = Math.sin(animTime * 14) * 1.5;
+      if (ent.state === 'work' || ent.state === 'cook' || ent.state === 'play') {
+        const tap = Math.sin(animTime * 12) * 1.4;
         leftArmX = torsoX - 1; rightArmX = torsoX + torsoW - 2;
         leftArmY = bodyY + 1 + tap; rightArmY = bodyY + 1 - tap;
       } else if (ent.state === 'eat') {
@@ -1432,7 +1449,6 @@
         px(g, rightArmX, rightArmY + 3, 3, 2, skin);
       }
 
-      // Head
       drawHead(g, ent, x, bodyY - (ent.isBaby ? 4 : 5), dir);
     }
 
@@ -1447,7 +1463,6 @@
       g.fill();
 
       if (ent.species === 'cat') {
-        // Outlined Orange/White Tabby Cat (Tamtam)
         px(g, x - 6, y - 8 - hop, 12, 7, out);
         px(g, x - 4, y - 13 - hop, 9, 6, out);
         px(g, x - 4, y - 3 - hop * 0.4, 2, 3, '#c97a38');
@@ -1460,7 +1475,6 @@
         px(g, x + 2, y - 9 - hop, 1, 1, '#1c1410');
         px(g, x + 5, y - 8 - hop * 0.6, 3, 2, '#d98841');
       } else if (ent.species === 'chicken') {
-        // Outlined Chicken (Ciken)
         px(g, x - 5, y - 8 - hop, 10, 7, out);
         px(g, x + 1, y - 11 - hop, 6, 5, out);
         px(g, x - 3, y - 3 - hop * 0.5, 1, 3, '#e89b3c');
@@ -1470,7 +1484,6 @@
         px(g, x + 3, y - 13 - hop, 2, 3, '#d9483b');
         px(g, x + 6, y - 9 - hop, 2, 1, '#e89b3c');
       } else {
-        // Outlined Duck (Kwek Kwek)
         px(g, x - 5, y - 7 - hop * 0.4, 10, 6, out);
         px(g, x + 1, y - 10 - hop * 0.4, 6, 5, out);
         px(g, x - 4, y - 6 - hop * 0.4, 8, 5, '#f5ebd6');
@@ -1620,7 +1633,7 @@
         };
       }
 
-      // Phase 4 — Complete Dream Home (Canonical 70x50 Layout)
+      // Phase 4 — Complete Dream Home (Canonical 70x50 Layout; Bedrooms & Living Room Strictly Locked)
       return {
         phase: 4,
         W: 70,
@@ -1652,31 +1665,37 @@
           { id: 'Z13_ANIMALS',    name: 'ANIMAL SANCTUARY', x: 40, y: 28, w: 26, h: 18, kind: 'grass' }
         ],
         furniture: [
-          { id: 'F_MASTER_BED', kind: 'bed',          x: 5,  y: 4,  w: 4, h: 3, color: '#6b9ac9', room: 'Z01_MASTER' },
-          { id: 'F_WARDROBE',   kind: 'wardrobe',     x: 12, y: 4,  w: 2, h: 2, room: 'Z01_MASTER' },
-          { id: 'F_SHOWER',     kind: 'shower',       x: 5,  y: 14, w: 2, h: 3, room: 'Z02_BATH' },
-          { id: 'F_TOILET',     kind: 'toilet',       x: 9,  y: 14, w: 2, h: 2, room: 'Z02_BATH' },
-          { id: 'F_KIDS_BED_1', kind: 'bed',          x: 5,  y: 24, w: 2, h: 3, color: '#5689bd', room: 'Z03_KIDS' },
-          { id: 'F_KIDS_BED_2', kind: 'bed',          x: 12, y: 24, w: 2, h: 3, color: '#69a36b', room: 'Z03_KIDS' },
-          { id: 'F_DRESSER',    kind: 'dresser',      x: 5,  y: 30, w: 3, h: 2, room: 'Z03_KIDS' },
-          { id: 'F_DESK',       kind: 'desk',         x: 17, y: 14, w: 3, h: 2, room: 'Z04_OFFICE' },
-          { id: 'F_FRIDGE',     kind: 'fridge',       x: 24, y: 4,  w: 2, h: 2, room: 'Z05_KITCHEN' },
-          { id: 'F_STOVE',      kind: 'stove',        x: 27, y: 4,  w: 3, h: 2, room: 'Z05_KITCHEN' },
-          { id: 'F_SINK',       kind: 'sink',         x: 31, y: 4,  w: 3, h: 2, room: 'Z05_KITCHEN' },
-          { id: 'F_DINING',     kind: 'dining_table', x: 27, y: 9,  w: 5, h: 3, room: 'Z05_KITCHEN' },
-          { id: 'F_TV',         kind: 'tv',           x: 28, y: 17, w: 4, h: 2, room: 'Z06_LIVING' },
-          { id: 'F_SOFA',       kind: 'sofa',         x: 28, y: 21, w: 4, h: 2, color: '#5582b5', room: 'Z06_LIVING' },
-          { id: 'F_CHAIR_L',    kind: 'armchair',     x: 25, y: 19, w: 2, h: 2, color: '#6d9c68', room: 'Z06_LIVING' },
-          { id: 'F_CHAIR_R',    kind: 'armchair',     x: 33, y: 19, w: 2, h: 2, color: '#6d9c68', room: 'Z06_LIVING' },
-          { id: 'F_BOOKSHELF',  kind: 'bookshelf',    x: 24, y: 28, w: 3, h: 2, room: 'Z07_PLAYROOM' },
-          { id: 'F_TRAIN',      kind: 'train_track',  x: 28, y: 29, w: 5, h: 4, room: 'Z07_PLAYROOM' },
-          { id: 'F_SLIDE',      kind: 'slide',        x: 42, y: 6,  w: 2, h: 4, room: 'Z10_PLAYGROUND' },
-          { id: 'F_SWING',      kind: 'swing',        x: 46, y: 6,  w: 4, h: 2, room: 'Z10_PLAYGROUND' },
-          { id: 'F_BBQ',        kind: 'bbq_grill',    x: 42, y: 17, w: 2, h: 2, room: 'Z11_BBQ' },
-          { id: 'F_PICNIC',     kind: 'picnic_table', x: 46, y: 19, w: 4, h: 3, room: 'Z11_BBQ' },
-          { id: 'F_CAT_HOUSE',  kind: 'cat_house',    x: 42, y: 31, w: 2, h: 2, room: 'Z13_ANIMALS' },
-          { id: 'F_COOP',       kind: 'chicken_coop', x: 47, y: 31, w: 3, h: 2, room: 'Z13_ANIMALS' },
-          { id: 'F_CAR',        kind: 'car',          x: 16, y: 41, w: 3, h: 4, room: 'FRONT_YARD' }
+          // Locked Master Bedroom, Bathroom, Kids Bedroom, Office, Kitchen & Living Room
+          { id: 'F_MASTER_BED',  kind: 'bed',          x: 5,  y: 4,  w: 4, h: 3, color: '#6b9ac9', room: 'Z01_MASTER' },
+          { id: 'F_WARDROBE',    kind: 'wardrobe',     x: 12, y: 4,  w: 2, h: 2, room: 'Z01_MASTER' },
+          { id: 'F_SHOWER',      kind: 'shower',       x: 5,  y: 14, w: 2, h: 3, room: 'Z02_BATH' },
+          { id: 'F_TOILET',      kind: 'toilet',       x: 9,  y: 14, w: 2, h: 2, room: 'Z02_BATH' },
+          { id: 'F_KIDS_BED_1',  kind: 'bed',          x: 5,  y: 24, w: 2, h: 3, color: '#5689bd', room: 'Z03_KIDS' },
+          { id: 'F_KIDS_BED_2',  kind: 'bed',          x: 12, y: 24, w: 2, h: 3, color: '#69a36b', room: 'Z03_KIDS' },
+          { id: 'F_DRESSER',     kind: 'dresser',      x: 5,  y: 30, w: 3, h: 2, room: 'Z03_KIDS' },
+          { id: 'F_DESK',        kind: 'desk',         x: 17, y: 14, w: 3, h: 2, room: 'Z04_OFFICE' },
+          { id: 'F_FRIDGE',      kind: 'fridge',       x: 24, y: 4,  w: 2, h: 2, room: 'Z05_KITCHEN' },
+          { id: 'F_STOVE',       kind: 'stove',        x: 27, y: 4,  w: 3, h: 2, room: 'Z05_KITCHEN' },
+          { id: 'F_SINK',        kind: 'sink',         x: 31, y: 4,  w: 3, h: 2, room: 'Z05_KITCHEN' },
+          { id: 'F_DINING',      kind: 'dining_table', x: 27, y: 9,  w: 5, h: 3, room: 'Z05_KITCHEN' },
+          { id: 'F_TV',          kind: 'tv',           x: 28, y: 17, w: 4, h: 2, room: 'Z06_LIVING' },
+          { id: 'F_SOFA',        kind: 'sofa',         x: 28, y: 21, w: 4, h: 2, color: '#5582b5', room: 'Z06_LIVING' },
+          { id: 'F_CHAIR_L',     kind: 'armchair',     x: 25, y: 19, w: 2, h: 2, color: '#6d9c68', room: 'Z06_LIVING' },
+          { id: 'F_CHAIR_R',     kind: 'armchair',     x: 33, y: 19, w: 2, h: 2, color: '#6d9c68', room: 'Z06_LIVING' },
+          // Upgraded 2.5D Playroom (West doorway [23, 31..32] completely clear)
+          { id: 'F_BOOKSHELF',   kind: 'bookshelf',    x: 24, y: 28, w: 3, h: 2, room: 'Z07_PLAYROOM' },
+          { id: 'F_TRAIN',       kind: 'train_track',  x: 28, y: 29, w: 5, h: 4, room: 'Z07_PLAYROOM' },
+          { id: 'F_EASEL',       kind: 'art_easel',    x: 34, y: 28, w: 2, h: 2, room: 'Z07_PLAYROOM' },
+          { id: 'F_TOY_CHEST',   kind: 'toy_chest',    x: 34, y: 32, w: 3, h: 2, room: 'Z07_PLAYROOM' },
+          { id: 'F_CRAFT_TABLE', kind: 'craft_table',  x: 24, y: 32, w: 3, h: 2, room: 'Z07_PLAYROOM' },
+          // Outdoor Playground, BBQ, Animal Sanctuary & Carport
+          { id: 'F_SLIDE',       kind: 'slide',        x: 42, y: 6,  w: 2, h: 4, room: 'Z10_PLAYGROUND' },
+          { id: 'F_SWING',       kind: 'swing',        x: 46, y: 6,  w: 4, h: 2, room: 'Z10_PLAYGROUND' },
+          { id: 'F_BBQ',         kind: 'bbq_grill',    x: 42, y: 17, w: 2, h: 2, room: 'Z11_BBQ' },
+          { id: 'F_PICNIC',      kind: 'picnic_table', x: 46, y: 19, w: 4, h: 3, room: 'Z11_BBQ' },
+          { id: 'F_CAT_HOUSE',   kind: 'cat_house',    x: 42, y: 31, w: 2, h: 2, room: 'Z13_ANIMALS' },
+          { id: 'F_COOP',        kind: 'chicken_coop', x: 47, y: 31, w: 3, h: 2, room: 'Z13_ANIMALS' },
+          { id: 'F_CAR',         kind: 'car',          x: 16, y: 41, w: 3, h: 4, room: 'FRONT_YARD' }
         ],
         trees: [
           { x: 2,  y: 8,  type: 'fruit' },
@@ -1723,7 +1742,7 @@
         {
           id: 'isaac', name: 'Isaac', role: 'Playing with Train',
           trait: 'Active & Brave Big Brother',
-          x: phase === 2 ? 6.0 : 30.5, y: phase === 2 ? 10.5 : 31.5,
+          x: phase === 2 ? 6.0 : 27.3, y: phase === 2 ? 10.5 : 31.4,
           shirt: '#e69d3c', pants: '#3d5c82', hair: '#382518',
           pajamaTop: '#f0b865', pajamaBot: '#c78a36',
           isBaby: phase === 2,
@@ -1731,9 +1750,9 @@
           minPhase: 2
         },
         {
-          id: 'hayyan', name: 'Hayyan', role: 'Exploring Playroom',
+          id: 'hayyan', name: 'Hayyan', role: 'Drawing at Easel',
           trait: 'Cheerful Animal Lover',
-          x: 26.5, y: 31.5,
+          x: 27.3, y: 32.7,
           shirt: '#5aa366', pants: '#4f463b', hair: '#2e1e14',
           pajamaTop: '#85c78f', pajamaBot: '#599463',
           bedPos: phase === 3 ? { x: 11.0, y: 26.0 } : { x: 13.0, y: 25.5 },
@@ -1774,8 +1793,8 @@
         .map((r) => ({
           ...r,
           active: true,
-          dir: 'down',
-          state: 'idle',
+          dir: r.id === 'isaac' || r.id === 'hayyan' ? 'right' : 'down',
+          state: r.id === 'isaac' ? 'play' : 'idle',
           sleepwear: false,
           thought: 'Enjoying cozy family life at Rumah Kita.',
           slotId: null,
@@ -1806,7 +1825,6 @@
 
       build(map) {
         this.cells.fill(0);
-        // Perimeter fence
         for (let x = 0; x < this.W; x++) {
           this.cells[x] = 1;
           this.cells[(this.H - 1) * this.W + x] = 1;
@@ -1819,7 +1837,6 @@
           this.cells[(this.H - 1) * this.W + map.gateTile.x] = 0;
         }
 
-        // House outer walls & interior partitions
         const hr = map.houseRect;
         for (let x = hr.x; x < hr.x + hr.w; x++) {
           this.mark(x, hr.y, 1);
@@ -1831,7 +1848,6 @@
         }
 
         if (map.phase === 1) {
-          // Front door & attached bathroom doorway
           this.mark(11, 15, 0);
           this.mark(12, 15, 0);
           for (let x = 4; x <= 8; x++) this.mark(x, 11, 1);
@@ -1866,7 +1882,6 @@
             if (x !== 29 && x !== 30) this.mark(x, 15, 1);
           }
         } else if (map.phase === 4) {
-          // Front door & garden doors
           this.mark(19, 34, 0);
           this.mark(20, 34, 0);
           this.mark(37, 21, 0);
@@ -2082,15 +2097,12 @@
               }
             }
           } else if (z.kind === 'pool') {
-            // 2.5D Swimming Pool: beveled stone coping + recessed tiled inner north wall + chrome ladder
             px(fg, z.x * TILE, z.y * TILE + 3, z.w * TILE, z.h * TILE, 'rgba(20, 32, 44, 0.25)');
             px(fg, z.x * TILE, z.y * TILE, z.w * TILE, z.h * TILE, '#ded7ca');
             px(fg, z.x * TILE + 1, z.y * TILE + 1, z.w * TILE - 2, 2, '#f7f3eb');
             px(fg, (z.x + 1) * TILE, (z.y + 1) * TILE, (z.w - 2) * TILE, (z.h - 2) * TILE, PAL.waterPool);
-            // Recessed 2.5D tiled inner north pool wall
             px(fg, (z.x + 1) * TILE, (z.y + 1) * TILE, (z.w - 2) * TILE, 6, '#3988bd');
             px(fg, (z.x + 1) * TILE, (z.y + 1) * TILE + 6, (z.w - 2) * TILE, 2, '#2d72a1');
-            // Chrome ladder on west coping
             px(fg, (z.x + 1) * TILE - 2, (z.y + 3) * TILE, 6, 2, '#eef4f8');
             px(fg, (z.x + 1) * TILE - 2, (z.y + 3) * TILE + 6, 6, 2, '#eef4f8');
           }
@@ -2140,10 +2152,21 @@
           }
         }
 
-        // Bathroom Mat & Vanity Mirror / Towel Accents (Phase 4)
+        // Bathroom Mat & Playroom Colorful Hopscotch / ABC Play Rug (Phase 4)
         if (map.phase === 4) {
           px(fg, 5 * TILE + 2, 17 * TILE + 2, 26, 12, '#6c9ec4');
           px(fg, 5 * TILE + 4, 17 * TILE + 4, 22, 8, '#95c2e3');
+
+          // Playroom Pastel Rainbow Border Play Rug ([24, 28, 13, 6])
+          const prX = 24 * TILE + 2, prY = 28 * TILE + 4;
+          const prW = 13 * TILE - 4, prH = 6 * TILE - 6;
+          px(fg, prX + 2, prY + 2, prW, prH, 'rgba(36, 24, 18, 0.14)');
+          rpx(fg, prX, prY, prW, prH, '#e896a4');
+          rpx(fg, prX + 3, prY + 3, prW - 6, prH - 6, '#f7e5b7');
+          const hopCols = ['#689cd4', '#f2c444', '#72bd7d', '#e8899c'];
+          for (let i = 0; i < 4; i++) {
+            px(fg, prX + 10 + i * 11, prY + prH - 18, 8, 8, hopCols[i]);
+          }
         }
 
         // Organic 2.5D Cobblestone Duck Pond
@@ -2159,11 +2182,9 @@
           fg.beginPath(); fg.ellipse(cx, cy, rx + 3, ry + 3, 0, 0, Math.PI * 2); fg.fill();
           fg.fillStyle = PAL.waterPond;
           fg.beginPath(); fg.ellipse(cx, cy, rx, ry, 0, 0, Math.PI * 2); fg.fill();
-          // Lily pads & lotus blossom
-          px(gOrFg(fg), cx - 12, cy - 5, 6, 4, '#6bb872');
-          px(gOrFg(fg), cx + 9, cy + 5, 6, 4, '#6bb872');
-          px(gOrFg(fg), cx + 10, cy + 5, 2, 2, '#f7a6ba');
-          // Cattail reeds on bank
+          px(fg, cx - 12, cy - 5, 6, 4, '#6bb872');
+          px(fg, cx + 9, cy + 5, 6, 4, '#6bb872');
+          px(fg, cx + 10, cy + 5, 2, 2, '#f7a6ba');
           px(fg, cx - rx + 4, cy - 10, 2, 8, '#4a7a38');
           px(fg, cx - rx + 4, cy - 12, 2, 3, '#6e472b');
         }
@@ -2189,38 +2210,46 @@
                 px(wg, x * TILE + 4, y * TILE + 1, 8, TILE - 2, '#9c673e');
                 px(wg, x * TILE, y * TILE + 6, TILE, 2, '#825432');
               } else {
-                // Brick Gate Pillars
                 px(wg, (x - 1) * TILE + 10, y * TILE, 6, 14, '#8f4738');
                 px(wg, (x + 1) * TILE, y * TILE, 6, 14, '#8f4738');
               }
               continue;
             }
 
-            // House wall top cap + bevel
             px(wg, x * TILE, y * TILE, TILE, TILE, PAL.wallCap);
             px(wg, x * TILE + 1, y * TILE + 1, TILE - 2, 3, PAL.wallBevel);
 
-            // Tall 14px North-Facing Interior Wall Elevation + Baseboard + Curtained Windows
             if (y + 1 < grid.H && grid.isWalkable(x, y + 1)) {
               const room = map.rooms.find(rm => x >= rm.x && x < rm.x + rm.w && (y + 1) >= rm.y && (y + 1) < rm.y + rm.h);
               if (room) {
                 const wy = (y + 1) * TILE - 8;
                 px(wg, x * TILE, wy, TILE, 12, room.wallTint || PAL.wallInner);
-                // Baseboard & floor ambient occlusion shadow
                 px(wg, x * TILE, wy + 10, TILE, 2, '#9e8468');
                 px(wg, x * TILE, wy + 12, TILE, 2, 'rgba(32, 20, 12, 0.16)');
 
-                // Framed Curtained Windows
                 if ((x - room.x) % 4 === 2 && x > room.x && x < room.x + room.w - 1) {
                   px(wg, x * TILE + 2, wy + 1, 12, 9, '#4a2e1b');
                   px(wg, x * TILE + 3, wy + 2, 10, 7, '#a8dbf7');
                   px(wg, x * TILE + 7, wy + 2, 2, 7, '#fffdf7');
-                  // Soft curtains
                   px(wg, x * TILE + 2, wy + 1, 2, 9, '#e896a4');
                   px(wg, x * TILE + 12, wy + 1, 2, 9, '#e896a4');
                 }
               }
             }
+          }
+        }
+
+        // Festive Playroom Wall Bunting along North Playroom Wall (Phase 4)
+        if (map.phase === 4) {
+          const buntY = 27 * TILE + 5;
+          const buntCols = ['#e85d56', '#f2c444', '#5aa366', '#4b89c2', '#e8899c'];
+          px(wg, 31 * TILE, buntY, 6 * TILE, 1, '#54351e');
+          for (let i = 0; i < 12; i++) {
+            const bx = 31 * TILE + 3 + i * 8;
+            const col = buntCols[i % buntCols.length];
+            px(wg, bx, buntY + 1, 5, 2, col);
+            px(wg, bx + 1, buntY + 3, 3, 2, col);
+            px(wg, bx + 2, buntY + 5, 1, 1, col);
           }
         }
 
@@ -2252,13 +2281,12 @@
         ctx.drawImage(this.floorCanvas, 0, 0);
         ctx.drawImage(this.wallCanvas, 0, 0);
 
-        // Animated water shimmer on Swimming Pool & Duck Pond
+        // Animated water shimmer on Swimming Pool
         for (const z of map.outdoorZones) {
           if (z.kind === 'pool') {
             const rippleOffset = Math.sin(animTime * 2.5) * 3;
             px(ctx, (z.x + 2) * TILE + rippleOffset, (z.y + 3) * TILE, 14, 2, 'rgba(255,255,255,0.32)');
             px(ctx, (z.x + 5) * TILE - rippleOffset, (z.y + 7) * TILE, 18, 2, 'rgba(255,255,255,0.24)');
-            // Poolside striped umbrella & floatie
             px(ctx, (z.x + 9) * TILE, (z.y + 2) * TILE, 12, 12, '#e85d56');
             px(ctx, (z.x + 9) * TILE + 3, (z.y + 2) * TILE + 2, 6, 8, '#fffdf7');
             px(ctx, (z.x + 3) * TILE + rippleOffset, (z.y + 5) * TILE, 7, 7, '#ff9ebb');
@@ -2283,9 +2311,8 @@
         const hour = sim.minutes / 60;
         const isSleepHours = hour >= 0 && hour < 7;
 
-        // Non-blocking 2.5D cozy room accents (Phase 4)
+        // Locked Master Bedroom & Living Room Cozy Accents (Phase 4)
         if (map.phase === 4) {
-          // Master Bedroom bedside nightstand + glowing lamp
           queue.push({
             sortY: 6 * TILE,
             draw: () => {
@@ -2294,7 +2321,6 @@
               px(ctx, 4 * TILE + 5, 4 * TILE + 2, 6, 4, '#ffe99e');
             }
           });
-          // Living Room 2.5D coffee table with mugs & open book
           queue.push({
             sortY: 20 * TILE + 6,
             draw: () => {
@@ -2305,7 +2331,6 @@
               px(ctx, 28 * TILE + 10, 19 * TILE + 8, 2, 2, '#d9534f');
             }
           });
-          // Animal Sanctuary pet food & water bowls
           queue.push({
             sortY: 34 * TILE,
             draw: () => {
@@ -2315,15 +2340,15 @@
           });
         }
 
-        // Furniture & Animated Props
+        // Furniture & Animated Props (train_track sorts as low floor play mat so Isaac & Hayyan are clearly visible)
         for (const f of map.furniture) {
           const sp = getPropSprite(f);
+          const propSortY = f.kind === 'train_track' ? (f.y * TILE + 2) : ((f.y + f.h) * TILE);
           queue.push({
-            sortY: (f.y + f.h) * TILE,
+            sortY: propSortY,
             draw: () => {
               ctx.drawImage(sp.canvas, Math.round(f.x * TILE - sp.ox), Math.round(f.y * TILE - sp.oy));
 
-              // Animated Toy Train in Playroom (Pauses during 12:00 AM - 7:00 AM sleep hours)
               if (f.kind === 'train_track') {
                 const t = isSleepHours ? 0.15 : (animTime * 0.45) % 1;
                 const rx = f.x * TILE + 9, ry = f.y * TILE + 8;
@@ -2346,7 +2371,6 @@
                 px(ctx, tx - 1, ty - 5, 2, 2, '#2b211a');
               }
 
-              // Animated Pendulum Swing Seats
               if (f.kind === 'swing') {
                 const swingY = Math.sin(animTime * 3.2) * 3;
                 px(ctx, f.x * TILE + 12, f.y * TILE + 6, 1, 12 + swingY, '#262d36');
@@ -2354,7 +2378,6 @@
                 px(ctx, f.x * TILE + 11, f.y * TILE + 17 + swingY, 11, 3, '#f0c454');
               }
 
-              // Animated BBQ Smoke & Stove Steam
               if (f.kind === 'bbq_grill' || f.kind === 'stove') {
                 for (let s = 0; s < 3; s++) {
                   const ph = (animTime * 0.8 + s * 0.33) % 1;
@@ -2440,7 +2463,7 @@
           }
         }
 
-        // Layer 5: Evening/Night Lighting (After 7:00 PM indoor rooms dim while outdoor lamps & BBQ string lights glow)
+        // Layer 5: Evening/Night Lighting
         if (isEvening) {
           ctx.save();
           ctx.fillStyle = 'rgba(18, 28, 56, 0.44)';
@@ -2463,7 +2486,6 @@
             }
           }
 
-          // BBQ Patio Overhead String Lights Glow (Phase 4)
           if (map.phase === 4) {
             const bbqColors = ['#ffe07d', '#ff9ebb', '#9ce6a8', '#8ad2ff'];
             for (let i = 0; i < 6; i++) {
@@ -2484,7 +2506,7 @@
           ctx.fillRect(0, 0, map.W * TILE, map.H * TILE);
         }
 
-        // Dynamic Rain Weather Pass (Exterior Raindrops)
+        // Dynamic Rain Weather Pass
         if (sim.weather === 'rain') {
           ctx.fillStyle = 'rgba(42, 66, 98, 0.22)';
           ctx.fillRect(0, 0, map.W * TILE, map.H * TILE);
@@ -2512,7 +2534,7 @@
 
         ctx.restore();
 
-        // Layer 6: Screen-Space Anti-Overlap Nameplates & Speech Bubbles
+        // Layer 6: Screen-Space Anti-Overlap Nameplates & Speech Bubbles (Raised above head so sprites are never hidden)
         const placedBoxes = [];
         ctx.save();
         ctx.setTransform(1, 0, 0, 1, 0, 0);
@@ -2523,7 +2545,7 @@
         for (const ent of entities) {
           if (!ent.active) continue;
           const sx = Math.round(w / 2 + (ent.x * TILE - cam.x) * cam.zoom);
-          let sy = Math.round(h / 2 + ((ent.y * TILE - 22) - cam.y) * cam.zoom);
+          let sy = Math.round(h / 2 + ((ent.y * TILE - 27) - cam.y) * cam.zoom);
           if (sx < -40 || sx > w + 40 || sy < -20 || sy > h + 20) continue;
 
           const labelW = Math.max(36, Math.round(ctx.measureText(ent.name).width + 10));
@@ -2569,10 +2591,8 @@
       }
     }
 
-    function gOrFg(fg) { return fg; }
-
     /* ========================================================================
-     * 7. CAMERA CONTROLLER (16:9 Fit-to-Property & Clamped Zoom/Pan)
+     * 7. CAMERA CONTROLLER (Smooth Zoom, Cursor Anchor, Pinch & 16:9 Fit)
      * ======================================================================== */
     class Camera {
       constructor(canvas) {
@@ -2602,14 +2622,35 @@
         this.clamp();
       }
 
-      stepZoom(delta) {
+      setZoom(nextZoom, anchorClientX = null, anchorClientY = null) {
+        const vw = this.canvas.width || 1280;
+        const vh = this.canvas.height || 720;
         const minZ = Math.max(0.25, this.fitZoom);
-        const steps = [minZ, 0.75, 1, 1.5, 2, 3, 4].filter((z, i, arr) => z >= minZ - 0.001 && arr.indexOf(z) === i);
-        let idx = steps.findIndex(z => Math.abs(z - this.zoom) < 0.03);
-        if (idx === -1) idx = 0;
-        idx = Math.max(0, Math.min(steps.length - 1, idx + delta));
-        this.zoom = steps[idx];
+        const maxZ = 4.0;
+        const clampedZ = Math.max(minZ, Math.min(maxZ, nextZoom));
+
+        if (anchorClientX !== null && anchorClientY !== null) {
+          const rect = this.canvas.getBoundingClientRect();
+          if (rect.width > 0 && rect.height > 0) {
+            const sx = ((anchorClientX - rect.left) / rect.width) * vw;
+            const sy = ((anchorClientY - rect.top) / rect.height) * vh;
+            const worldBeforeX = (sx - vw / 2) / this.zoom + this.x;
+            const worldBeforeY = (sy - vh / 2) / this.zoom + this.y;
+            this.zoom = clampedZ;
+            this.x = worldBeforeX - (sx - vw / 2) / this.zoom;
+            this.y = worldBeforeY - (sy - vh / 2) / this.zoom;
+            this.clamp();
+            return;
+          }
+        }
+
+        this.zoom = clampedZ;
         this.clamp();
+      }
+
+      stepZoom(delta, anchorClientX = null, anchorClientY = null) {
+        const factor = delta > 0 ? 1.25 : 0.8;
+        this.setZoom(this.zoom * factor, anchorClientX, anchorClientY);
       }
 
       clamp() {
@@ -2650,7 +2691,7 @@
       funds: 30000,
       weather: 'sunny',
       weatherTimer: 180,
-      weekendVisitorsEnabled: false, // Excluded by default per specification
+      weekendVisitorsEnabled: false,
       selectedId: 'papa',
       hoveredEntity: null,
       walkRing: null,
@@ -2660,7 +2701,7 @@
       slotLocks: new Map(),
       memories: [
         'Day 1: Moved into our Complete Dream Home (Phase 4)!',
-        'Morning 09:00: Papa working in WFH Office while Mama prepares meals.'
+        'Morning 09:00: Isaac playing with the toy train while Hayyan paints at the easel.'
       ]
     };
 
@@ -2690,7 +2731,7 @@
         ];
       }
 
-      // Phase 4 Complete Dream Home Activity Slots (Includes 6 Separated Pool Lanes & Single-Occupant Bathroom)
+      // Phase 4 Complete Dream Home Activity Slots (Includes Playroom Easel, Toy Chest, Craft Table & Perimeter Train Slots)
       return [
         { id: 'wfh_papa', kind: 'work', x: 18.5, y: 16.2, dir: 'up',    label: 'Working at WFH Office', indoor: true },
         { id: 'cook_1',   kind: 'cook', x: 28.5, y: 6.5,  dir: 'up',    label: 'Cooking at Stove',      indoor: true },
@@ -2703,8 +2744,11 @@
         { id: 'sofa_2',   kind: 'sit',  x: 30.8, y: 21.8, dir: 'up',    label: 'Relaxing on Sofa',      indoor: true },
         { id: 'chair_l',  kind: 'sit',  x: 26.0, y: 20.0, dir: 'right', label: 'Sitting in Armchair',   indoor: true },
         { id: 'chair_r',  kind: 'sit',  x: 34.0, y: 20.0, dir: 'left',  label: 'Sitting in Armchair',   indoor: true },
-        { id: 'train_1',  kind: 'play', x: 27.2, y: 31.0, dir: 'right', label: 'Playing Toy Train',     indoor: true },
-        { id: 'train_2',  kind: 'play', x: 33.8, y: 31.0, dir: 'left',  label: 'Playing Toy Train',     indoor: true },
+        // Playroom Perimeter Play Slots (Never overlapping train_track)
+        { id: 'train_1',  kind: 'play', x: 27.3, y: 31.4, dir: 'right', label: 'Playing Toy Train',     indoor: true },
+        { id: 'train_2',  kind: 'play', x: 33.4, y: 31.4, dir: 'left',  label: 'Playing Toy Train',     indoor: true },
+        { id: 'easel_1',  kind: 'play', x: 33.4, y: 29.0, dir: 'right', label: 'Painting at Easel',     indoor: true },
+        { id: 'craft_1',  kind: 'play', x: 27.3, y: 32.8, dir: 'left',  label: 'Building Blocks',       indoor: true },
         // Single-Occupant Bathroom Slots
         { id: 'bath_tub', kind: 'bath', x: 6.0,  y: 15.5, dir: 'down',  label: 'Mandi in Bathtub',      indoor: true, isBath: true },
         { id: 'bath_wc',  kind: 'sit',  x: 10.0, y: 16.2, dir: 'down',  label: 'Using Toilet',          indoor: true, isBath: true },
@@ -2716,7 +2760,7 @@
         { id: 'picnic_1', kind: 'eat',  x: 47.5, y: 18.5, dir: 'down',  label: 'Eating at BBQ Patio',   indoor: false },
         { id: 'picnic_2', kind: 'eat',  x: 49.0, y: 22.5, dir: 'up',    label: 'Chatting at BBQ Patio', indoor: false },
         { id: 'pet_1',    kind: 'pet',  x: 43.5, y: 34.0, dir: 'up',    label: 'Petting Tamtam',        indoor: false },
-        // 6 Separated Swimming Pool Lanes (swim_1..6)
+        // 6 Separated Swimming Pool Lanes
         { id: 'swim_1',   kind: 'swim', x: 56.5, y: 6.5,  dir: 'right', label: 'Swimming Lane 1',       indoor: false, isPool: true },
         { id: 'swim_2',   kind: 'swim', x: 59.5, y: 6.5,  dir: 'left',  label: 'Swimming Lane 2',       indoor: false, isPool: true },
         { id: 'swim_3',   kind: 'swim', x: 62.5, y: 6.5,  dir: 'down',  label: 'Swimming Lane 3',       indoor: false, isPool: true },
@@ -2762,7 +2806,6 @@
       speaker.speech = chosen[0];
       speaker.speechTimer = 4.2;
 
-      // Find nearest human listener within 7 tiles for call-and-response reply
       let nearest = null;
       let bestDist = 7;
       for (const other of entities) {
@@ -2820,8 +2863,10 @@
           for (const savedEnt of data.entities) {
             const target = entities.find(e => e.id === savedEnt.id);
             if (target && typeof savedEnt.x === 'number' && typeof savedEnt.y === 'number') {
-              target.x = savedEnt.x;
-              target.y = savedEnt.y;
+              if (currentGrid && currentGrid.isWalkable(savedEnt.x, savedEnt.y)) {
+                target.x = savedEnt.x;
+                target.y = savedEnt.y;
+              }
               if (savedEnt.dir) target.dir = savedEnt.dir;
               if (savedEnt.state) target.state = savedEnt.state;
               if (savedEnt.needs) target.needs = { ...target.needs, ...savedEnt.needs };
@@ -3102,7 +3147,6 @@
     function assignAutonomousActivity(ent, isSleepHours) {
       releaseEntitySlot(ent);
 
-      // 1. Strict 12:00 AM - 7:00 AM Sleep Schedule: Everyone returns indoors to bed
       if (isSleepHours) {
         ent.sleepwear = true;
         if (ent.bedPos) {
@@ -3131,11 +3175,9 @@
         return;
       }
 
-      // Waking up after 7:00 AM -> back to daytime attire
       ent.sleepwear = false;
       if (ent.state === 'sleep') ent.state = 'idle';
 
-      // Animals stay in their habitat zones
       if (ent.isAnimal) {
         const near = currentGrid.findNearestWalkable(
           ent.x + (Math.random() * 5 - 2.5),
@@ -3148,22 +3190,18 @@
         return;
       }
 
-      // 2. Daytime / Evening Activity Slot Selection
       const hour = sim.minutes / 60;
       const dow = (sim.day - 1) % 7;
       const isWeekday = dow >= 2;
 
       let preferred = activitySlots.filter(s => !sim.slotLocks.has(s.id));
-      // During rain, keep family indoors
       if (sim.weather === 'rain') {
         preferred = preferred.filter(s => s.indoor !== false);
       }
-      // Enforce single-occupant bathroom rule
       if (sim.bathroomOccupant && sim.bathroomOccupant !== ent.id) {
         preferred = preferred.filter(s => !s.isBath);
       }
 
-      // Papa weekday WFH priority (08:00 - 18:00)
       if (ent.id === 'papa' && isWeekday && hour >= 8 && hour < 18) {
         const desk = preferred.find(s => s.id === 'wfh_papa');
         if (desk) preferred = [desk];
@@ -3188,7 +3226,6 @@
         }
       }
 
-      // Fallback random walkable stroll
       const near = currentGrid.findNearestWalkable(
         ent.x + (Math.random() * 8 - 4),
         ent.y + (Math.random() * 8 - 4)
@@ -3202,7 +3239,6 @@
     function updateSimulation(dt) {
       if (sim.speed <= 0 || !currentMap || !currentGrid) return;
       const prevMinutes = sim.minutes;
-      // 1 real second = 5 virtual minutes at 1x
       sim.minutes += dt * 5 * sim.speed;
       if (sim.minutes >= 1440) {
         sim.minutes -= 1440;
@@ -3215,13 +3251,11 @@
         }
       }
 
-      // Dynamic Sunny <-> Rain Weather Cycle
       sim.weatherTimer -= dt * sim.speed;
       if (sim.weatherTimer <= 0) {
         toggleWeather();
       }
 
-      // Weekday 18:00 salary credit (combined monthly salary / 22 working days)
       const dow = (sim.day - 1) % 7;
       if (dow >= 2 && prevMinutes < 18 * 60 && sim.minutes >= 18 * 60) {
         const daily = Math.round(PHASE_ECONOMY[sim.phase].salaryMo / 22);
@@ -3243,7 +3277,6 @@
           if (ent.speechTimer === 0) ent.speech = null;
         }
 
-        // Need updates
         if (ent.state === 'sleep') {
           ent.needs.Energy = Math.min(100, ent.needs.Energy + dt * 1.4 * sim.speed);
         } else {
@@ -3309,7 +3342,6 @@
             }
           }
         } else {
-          // Force immediate sleep routing at midnight
           if (isSleepHours && ent.state !== 'sleep') {
             assignAutonomousActivity(ent, true);
             continue;
@@ -3352,19 +3384,45 @@
       return 'GARDEN YARD';
     }
 
-    // Pointer pan & click-to-select / click-to-walk
+    // Multi-touch Pinch-to-Zoom, Pointer Pan & Click-to-Select / Click-to-Walk
+    const activePointers = new Map();
     let dragStart = null;
     let camStart = null;
     let movedDist = 0;
+    let pinchStartDist = 0;
+    let pinchStartZoom = 1;
 
     canvas.addEventListener('pointerdown', (e) => {
       canvas.setPointerCapture(e.pointerId);
-      dragStart = { x: e.clientX, y: e.clientY };
-      camStart = { x: camera.x, y: camera.y };
-      movedDist = 0;
+      activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+
+      if (activePointers.size === 2) {
+        const pts = Array.from(activePointers.values());
+        pinchStartDist = Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y);
+        pinchStartZoom = camera.zoom;
+        dragStart = null;
+      } else {
+        dragStart = { x: e.clientX, y: e.clientY };
+        camStart = { x: camera.x, y: camera.y };
+        movedDist = 0;
+      }
     });
 
     canvas.addEventListener('pointermove', (e) => {
+      if (activePointers.has(e.pointerId)) {
+        activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      }
+
+      if (activePointers.size === 2 && pinchStartDist > 0) {
+        const pts = Array.from(activePointers.values());
+        const curDist = Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y);
+        const midX = (pts[0].x + pts[1].x) / 2;
+        const midY = (pts[0].y + pts[1].y) / 2;
+        camera.setZoom(pinchStartZoom * (curDist / pinchStartDist), midX, midY);
+        updateHUD();
+        return;
+      }
+
       const { wx, wy } = screenToWorld(e.clientX, e.clientY);
       const tx = wx / TILE;
       const ty = wy / TILE;
@@ -3403,6 +3461,9 @@
       if (canvas.hasPointerCapture(e.pointerId)) {
         canvas.releasePointerCapture(e.pointerId);
       }
+      activePointers.delete(e.pointerId);
+      if (activePointers.size < 2) pinchStartDist = 0;
+
       const wasClick = dragStart && movedDist <= 4;
       dragStart = null;
       camStart = null;
@@ -3441,13 +3502,15 @@
       if (canvas.hasPointerCapture(e.pointerId)) {
         canvas.releasePointerCapture(e.pointerId);
       }
+      activePointers.delete(e.pointerId);
+      pinchStartDist = 0;
       dragStart = null;
       camStart = null;
     });
 
     canvas.addEventListener('wheel', (e) => {
       e.preventDefault();
-      camera.stepZoom(e.deltaY < 0 ? 1 : -1);
+      camera.stepZoom(e.deltaY < 0 ? 1 : -1, e.clientX, e.clientY);
       updateHUD();
     }, { passive: false });
 
